@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 21: Cultura DevOps e Feedback Contínuo - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">4º Bimestre &bull; Semana 21 (S21)</span>
+            <h1>Cultura DevOps e feedback contínuo</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="../index.html">1º Bimestre</a>
+                <a href="../2b/index.html">2º Bimestre</a>
+                <a href="../3b/index.html">3º Bimestre</a>
+                <a href="index.html" class="active">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="index.html">&larr; Voltar para o Índice do 4º Bimestre</a>
+            <span><strong>Semana 21 de 26</strong></span>
+            <a href="semana22.html">Próxima: Semana 22 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: Origem do DevOps e CALMS</a></li>
+                <li><a href="#aula2">Aula 2: Pipeline de feedback</a></li>
+                <li><a href="#aula3">Aula 3: Métricas DevOps (DORA)</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>Origem do DevOps e CALMS</h2>
+            </div>
+
+            <p>
+                Durante anos, o desenvolvimento de software avançou com ciclos mais curtos e entregas frequentes, enquanto as equipes de operação (<em>Ops</em>) permaneciam focadas em estabilidade máxima, mudanças controladas e prevenção de indisponibilidades. Entre esses dois mundos formou-se o chamado <strong>"Wall of Confusion" (Muro da Confusão)</strong>: desenvolvedores ("joguem o pacote por cima do muro e virem-se em produção") e operadores ("qualquer mudança quebra o ambiente estável") passaram a operar com incentivos desalinhados e pouca empatia mútua.
+            </p>
+
+            <p>
+                O movimento <strong>DevOps</strong> (impulsionado a partir de encontros e comunidades técnicas por volta de 2008–2009, como o <em>devopsdays</em>) surgiu para derrubar esse muro, unindo pessoas, processos e tecnologia sob uma responsabilidade compartilhada pelo ciclo de vida completo do software — da ideia até a operação em produção.
+            </p>
+
+            <h3>O Framework CALMS</h3>
+            <p>
+                Para avaliar e orientar a adoção prática de DevOps sem reduzi-lo a apenas comprar uma ferramenta, utiliza-se o acrônimo <strong>CALMS</strong>:
+            </p>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dimensão CALMS</th>
+                            <th>Significado</th>
+                            <th>Aplicação Prática na Engenharia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>C — Culture</strong></td>
+                            <td>Cultura de colaboração, confiança e aprendizado</td>
+                            <td>Quebra de silos entre Dev, Ops, QA e Segurança; retrospectivas sem caça às bruxas (<em>blameless</em>).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>A — Automation</strong></td>
+                            <td>Automação repetível e confiável</td>
+                            <td>Pipelines de build/teste, provisionamento de infraestrutura, empacotamento e deploys automatizados.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>L — Lean</strong></td>
+                            <td>Fluxo enxuto e eliminação de desperdícios</td>
+                            <td>Limitar trabalho em progresso (WIP), reduzir lotes grandes, eliminar esperas e etapas redundantes.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>M — Measurement</strong></td>
+                            <td>Mensuração objetiva e telemetria</td>
+                            <td>Acompanhar métricas de fluxo, confiabilidade, latência e tempo de recuperação em vez de achismos.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>S — Sharing</strong></td>
+                            <td>Compartilhamento de conhecimento e transparência</td>
+                            <td>Documentação viva, <em>post-mortems</em> abertos, <em>pair programming</em>, <em>runbooks</em> e guilds internas.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Cultura Antes da Ferramenta</span>
+                Instalar pipelines, contêineres ou painéis de monitoramento não resolve o <em>Wall of Confusion</em> sozinho: ferramentas amplificam a cultura existente. Se o ambiente é punitivo e isolado, automação mal aplicada apenas acelera erros em escala maior.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Pipeline de feedback</h2>
+            </div>
+
+            <p>
+                Em sistemas complexos, não basta entregar rápido — é preciso descobrir rapidamente se aquilo que foi alterado ou entregue funciona bem, atende ao usuário e mantém a saúde do ambiente. O <strong>Pipeline de Feedback</strong> é o circuito contínuo de sinais que informa a equipe sobre o estado do código, da arquitetura e do produto desde o momento em que uma linha é escrita até o comportamento em produção.
+            </p>
+
+            <h3>Camadas de Feedback ao Longo do Ciclo</h3>
+            <ol>
+                <li><strong>Feedback Imediato no Posto de Trabalho (Segundos a Minutos):</strong> <em>Linters</em>, tipagem estática, testes unitários locais e verificação de sintaxe antes mesmo do <em>push</em>.</li>
+                <li><strong>Feedback de Integração e Build (Minutos):</strong> Execução automatizada de compilação, testes unitários e de integração no pipeline de CI a cada <em>commit</em> ou <em>Pull Request</em>.</li>
+                <li><strong>Feedback de Ambiente de Teste / Staging (Dezenas de Minutos):</strong> Validação integrada, testes de contrato/API, testes de aceitação e revisão funcional em ambiente espelho.</li>
+                <li><strong>Feedback de Produção e Usuários (Contínuo / Tempo Real):</strong> Monitoramento de métricas, logs, rastreamento distribuído, alertas de erro, uso real de funcionalidades e feedback de clientes.</li>
+            </ol>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Efeito de Loops Curtos vs. Loops Longos</span>
+                <ul>
+                    <li><strong>Loop Curto:</strong> Um erro de lógica ou regressão é sinalizado em 4 minutos no pipeline, enquanto o contexto mental do desenvolvedor ainda está fresco.</li>
+                    <li><strong>Loop Longo:</strong> Um problema só é percebido 3 semanas depois em produção por reclamação de usuários, exigindo investigação demorada, rollback urgente e perda de confiança.</li>
+                </ul>
+            </div>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Feedback Bidirecional</span>
+                O feedback não flui apenas de <em>Dev &rarr; Ops</em> (ex.: código e configurações). Ele também volta de <em>Ops &rarr; Dev</em> (ex.: latência alta em consultas de banco, falhas de memória ou gargalos de rede) para que o design do software evolua com base na realidade operacional.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Métricas DevOps (DORA)</h2>
+            </div>
+
+            <p>
+                Popularizadas pelos estudos de pesquisa e engenharia de software (<em>Accelerate / DORA — DevOps Research and Assessment</em>), as <strong>Métricas DORA</strong> oferecem um conjunto enxuto e objetivo de indicadores para avaliar a performance da entrega de software e a estabilidade operacional de um time.
+            </p>
+
+            <h3>As 4 Métricas Clássicas DORA</h3>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Métrica DORA</th>
+                            <th>O que Mede</th>
+                            <th>O que Indica na Prática</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Deployment Frequency (Frequência de Deploy)</strong></td>
+                            <td>Com que frequência o código é implantado com sucesso em produção (ou disponibilizado aos usuários).</td>
+                            <td>Reflete lotes menores de trabalho e capacidade de liberar valor de forma regular e previsível.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lead Time for Changes (Lead Time de Mudança)</strong></td>
+                            <td>Tempo decorrido entre o <em>commit</em> de uma alteração no código e sua chegada em produção.</td>
+                            <td>Expõe gargalos no pipeline, revisões lentas, testes manuais pesados ou aprovações burocráticas.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Change Failure Rate (Taxa de Falha de Mudança)</strong></td>
+                            <td>Percentual de implantações em produção que resultam em degradação, incidente ou exigem correção imediata/<em>rollback</em>.</td>
+                            <td>Mede a qualidade da verificação, segurança da entrega e resiliência das mudanças.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Failed Deployment Recovery Time / MTTR (Tempo de Recuperação)</strong></td>
+                            <td>Quanto tempo o sistema leva para voltar a operar normalmente após uma falha ou incidente em produção.</td>
+                            <td>Mostra a eficácia de observabilidade, alertas, <em>rollback</em> automatizado e capacidade de resposta do time.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Equilíbrio Entre Velocidade e Estabilidade</span>
+                Um mito comum é achar que entregar rápido sempre piora a estabilidade. As métricas DORA mostram que equipes de alta performance se destacam tanto em <strong>velocidade/fluxo</strong> (<em>Deployment Frequency</em> e <em>Lead Time</em>) quanto em <strong>estabilidade/resiliência</strong> (baixa <em>Change Failure Rate</em> e recuperação rápida). Além disso, métricas devem guiar melhorias de processo — nunca virar ranking punitivo individual.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 21</h3>
+            <p>Resolva as questões abaixo para consolidar cultura DevOps, pipeline de feedback e métricas DORA:</p>
+            
+            <ol>
+                <li>
+                    <strong>Do "Wall of Confusion" ao DevOps:</strong> Descreva o conflito típico representado pelo <em>"Wall of Confusion"</em> entre equipes de desenvolvimento e operação e explique como a cultura DevOps ajuda a superá-lo.
+                </li>
+                <li>
+                    <strong>Aplicando o Framework CALMS:</strong> Escolha <strong>três letras</strong> do acrônimo <strong>CALMS</strong> (por exemplo: <em>Culture</em>, <em>Automation</em>, <em>Lean</em>, <em>Measurement</em> ou <em>Sharing</em>) e explique como cada prática contribui para uma entrega de software mais confiável.
+                </li>
+                <li>
+                    <strong>Pipeline de Feedback:</strong> Por que ter sinais de feedback rápidos ainda durante o desenvolvimento e no pipeline de CI é mais vantajoso do que descobrir falhas apenas semanas após o deploy em produção?
+                </li>
+                <li>
+                    <strong>Leitura das Métricas DORA:</strong> Um time reduziu o tempo de correção de incidentes em produção (<em>Tempo de Recuperação</em>), mas percebeu que o <em>Lead Time for Changes</em> continua alto porque cada alteração espera 4 dias por uma aprovação manual em planilha. Qual métrica DORA evidencia esse gargalo de fluxo e o que o pipeline precisa melhorar?
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="index.html">&larr; Voltar para o Índice do 4º Bimestre</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="semana22.html">Próxima: Semana 22 &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

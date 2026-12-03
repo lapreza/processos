@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 24: Kubernetes Essentials - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">4º Bimestre &bull; Semana 24 (S24)</span>
+            <h1>Kubernetes Essentials</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="../index.html">1º Bimestre</a>
+                <a href="../2b/index.html">2º Bimestre</a>
+                <a href="../3b/index.html">3º Bimestre</a>
+                <a href="index.html" class="active">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana23.html">&larr; Anterior: Semana 23</a>
+            <span><strong>Semana 24 de 26</strong></span>
+            <a href="semana25.html">Próxima: Semana 25 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: Arquitetura Master/Worker e API Objects</a></li>
+                <li><a href="#aula2">Aula 2: Deployment, Service e ConfigMap</a></li>
+                <li><a href="#aula3">Aula 3: Oficina – Escalabilidade e Rollout</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>Arquitetura Master/Worker e API Objects</h2>
+            </div>
+
+            <p>
+                Quando uma aplicação conteinerizada cresce para dezenas ou centenas de instâncias distribuídas em várias máquinas, gerenciar contêineres manualmente em cada host torna-se inviável. O <strong>Kubernetes (K8s)</strong> é um sistema de orquestração de contêineres que automatiza agendamento, escalabilidade, autorrecuperação (<em>self-healing</em>) e exposição de cargas de trabalho em um cluster.
+            </p>
+
+            <p>
+                No Kubernetes, você envia manifestos declarativos (geralmente em <strong>YAML</strong> ou JSON) à API do cluster informando o <strong>estado desejado</strong>, e os controladores trabalham continuamente para fazer o <strong>estado atual</strong> convergir para ele.
+            </p>
+
+            <h3>Control Plane (Master) vs. Worker Nodes e API Objects</h3>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Camada / Componente</th>
+                            <th>Papel Principal no Cluster</th>
+                            <th>O que Representa na Prática</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Control Plane (Master)</strong></td>
+                            <td>Toma decisões globais do cluster, agenda Pods e mantém o estado desejado via <code>kube-apiserver</code>, <code>etcd</code>, <code>kube-scheduler</code> e <code>kube-controller-manager</code>.</td>
+                            <td>O "cérebro" que recebe comandos (ex.: via <code>kubectl</code>), valida objetos e coordena onde cada carga deve rodar.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Worker Nodes</strong></td>
+                            <td>Executam os contêineres da aplicação por meio do <code>kubelet</code>, <code>kube-proxy</code> e do runtime de contêineres (ex.: <code>containerd</code>).</td>
+                            <td>As máquinas (físicas ou virtuais) onde os Pods de fato são executados e recebem tráfego de rede.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pod (API Object Básico)</strong></td>
+                            <td>Menor unidade implantável e gerenciável no Kubernetes; agrupa um ou mais contêineres que compartilham rede (IP) e volumes.</td>
+                            <td>Normalmente hospeda um contêiner principal da aplicação (e eventuais <em>sidecars</em>), com ciclo de vida efêmero.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo Prático: Manifesto de um Primeiro Pod e Navegação na API</span>
+                <pre>
+apiVersion: v1
+kind: Pod
+metadata:
+  name: api-pod
+  labels:
+    app: catalogo
+spec:
+  containers:
+    - name: web
+      image: nginx:1.27-alpine
+      ports:
+        - containerPort: 80</pre>
+                <strong>Comandos essenciais na <code>kube-api</code> via <code>kubectl</code>:</strong>
+                <ul>
+                    <li><code>kubectl apply -f pod.yaml</code> — Envia o manifesto declarativo para o <code>kube-apiserver</code>.</li>
+                    <li><code>kubectl get pods -o wide</code> — Lista os Pods, status, IP e em qual Worker Node estão alocados.</li>
+                    <li><code>kubectl describe pod api-pod</code> — Exibe eventos, agendamento do scheduler e detalhes de diagnóstico.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Deployment, Service e ConfigMap</h2>
+            </div>
+
+            <p>
+                Criar um <strong>Pod</strong> avulso é útil para testes rápidos, mas em produção um Pod isolado não é recriado automaticamente se o Node falhar nem possui controle nativo de atualizações graduais. Para cargas reais, usamos abstrações de alto nível como <strong>Deployment</strong>, <strong>Service</strong>, <strong>ConfigMap</strong> e <strong>Secret</strong>.
+            </p>
+
+            <h3>Objetos Fundamentais de Aplicação e Configuração</h3>
+            <ul>
+                <li><strong>Deployment:</strong> Gerencia um conjunto idêntico de réplicas de Pods (via <em>ReplicaSet</em>), garantindo a quantidade desejada de instâncias ativas e permitindo atualizações progressivas (<em>rolling updates</em>) e reversões (<em>rollback</em>).</li>
+                <li><strong>Service:</strong> Fornece um ponto de acesso de rede estável e balanceamento de carga entre os Pods selecionados por <strong>labels/selectors</strong> (ex.: <code>ClusterIP</code> para comunicação interna, <code>NodePort</code> ou <code>LoadBalancer</code> para exposição).</li>
+                <li><strong>ConfigMap e Secret:</strong> Desacoplam configurações não sensíveis (<code>ConfigMap</code>, como URLs ou variáveis de ambiente) e dados sensíveis (<code>Secret</code>, como tokens e senhas) da imagem de contêiner, permitindo reutilizar a mesma imagem em diferentes ambientes.</li>
+            </ul>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo Prático: ConfigMap, Deployment e Service</span>
+                <pre>
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: catalogo-config
+data:
+  APP_ENV: "staging"
+  LOG_LEVEL: "info"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalogo-deploy
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: catalogo
+  template:
+    metadata:
+      labels:
+        app: catalogo
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/exemplo/catalogo:1.0.0
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: catalogo-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalogo-svc
+spec:
+  selector:
+    app: catalogo
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+  type: ClusterIP</pre>
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Oficina – Escalabilidade e Rollout</h2>
+            </div>
+
+            <p>
+                Nesta oficina prática, exploramos dois pilares operacionais do Kubernetes no dia a dia: <strong>escalar réplicas</strong> conforme a demanda e realizar <strong>rollouts</strong> de novas versões de imagem sem derrubar o serviço, mantendo a capacidade de fazer <em>rollback</em> rápido se algo falhar.
+            </p>
+
+            <h3>Estratégias de Escalabilidade e Atualização (Rollout / Rollback)</h3>
+            <ol>
+                <li><strong>Escalonamento Horizontal de Réplicas:</strong> Ajustar o número de Pods do Deployment (ex.: <code>kubectl scale deployment catalogo-deploy --replicas=5</code>) para absorver picos de acesso distribuindo o tráfego pelo <code>Service</code>.</li>
+                <li><strong>Rolling Update Controlado:</strong> Ao alterar a tag da imagem no <code>Deployment</code> (ex.: de <code>1.0.0</code> para <code>1.1.0</code>), a estratégia padrão <code>RollingUpdate</code> substitui os Pods gradualmente usando parâmetros como <code>maxSurge</code> (quantos Pods extras podem subir temporariamente) e <code>maxUnavailable</code> (quantos Pods podem ficar indisponíveis durante a troca).</li>
+                <li><strong>Verificação de Saúde (<em>Probes</em>):</strong> Sondas de <em>readiness</em> (pronto para receber tráfego) e <em>liveness</em> (processo vivo e saudável) evitam que o <code>Service</code> envie requisições para um Pod que ainda está inicializando ou travou.</li>
+                <li><strong>Rollback em Caso de Falha:</strong> Se a nova versão apresentar erro após o deploy, inspeciona-se o status (<code>kubectl rollout status deployment/catalogo-deploy</code>) e reverte-se rapidamente com <code>kubectl rollout undo deployment/catalogo-deploy</code>.</li>
+            </ol>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Resiliência Operacional</span>
+                Combinar réplicas múltiplas, <em>readiness/liveness probes</em> e <em>rolling updates</em> permite atualizar aplicações com zero ou mínimo impacto perceptível aos usuários, mantendo histórico de revisões para reversão imediata.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 24</h3>
+            <p>Resolva as questões abaixo para consolidar arquitetura Kubernetes, objetos da API, escalabilidade e rollout:</p>
+            
+            <ol>
+                <li>
+                    <strong>Control Plane vs. Worker Nodes:</strong> Explique a diferença entre as responsabilidades do <strong>Control Plane</strong> e dos <strong>Worker Nodes</strong> em um cluster Kubernetes, citando ao menos um componente de cada lado.
+                </li>
+                <li>
+                    <strong>Por que Usar Deployment em Vez de Pod Avulso?:</strong> Em um ambiente de produção, por que geralmente criamos um <strong>Deployment</strong> em vez de subir um <strong>Pod</strong> isolado diretamente?
+                </li>
+                <li>
+                    <strong>Papel do Service e do ConfigMap:</strong> Como o <strong>Service</strong> mantém o acesso estável aos Pods mesmo quando seus IPs mudam, e qual é a vantagem de externalizar parâmetros em um <strong>ConfigMap</strong> em vez de fixá-los dentro da imagem?
+                </li>
+                <li>
+                    <strong>Escalabilidade e Rollout Seguro:</strong> Durante um <em>rolling update</em> de uma aplicação web, qual é o papel das sondas de saúde (como <em>readiness probe</em>) e qual comando do <code>kubectl</code> permite reverter a atualização caso a nova versão apresente falhas?
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana23.html">&larr; Anterior: Semana 23</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="semana25.html">Próxima: Semana 25 &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

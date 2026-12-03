@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 6: Validação e Verificação de Requisitos - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">1º Bimestre &bull; Semana 6 (S6)</span>
+            <h1>Validação e Verificação de Requisitos</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="index.html" class="active">1º Bimestre</a>
+                <a href="2b/index.html">2º Bimestre</a>
+                <a href="3b/index.html">3º Bimestre</a>
+                <a href="4b/index.html">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana5.html">&larr; Anterior: Semana 5</a>
+            <span><strong>Semana 6 de 7</strong></span>
+            <a href="semana7.html">Próxima: Semana 7 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: Diferença entre verificação e validação</a></li>
+                <li><a href="#aula2">Aula 2: Critérios de qualidade de um requisito</a></li>
+                <li><a href="#aula3">Aula 3: Técnicas de revisão de requisitos</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>Diferença entre verificação e validação</h2>
+            </div>
+
+            <p>
+                Na Engenharia de Software, os termos <strong>Verificação</strong> e <strong>Validação</strong> (frequentemente chamados em conjunto de <strong>V&amp;V</strong>) são fundamentais para garantir a qualidade de um projeto desde as primeiras etapas. Embora muitas vezes sejam usados no dia a dia como sinônimos, eles representam duas perguntas e objetivos bem distintos.
+            </p>
+
+            <p>
+                O cientista da computação Barry Boehm formulou a definição clássica e mais direta para diferenciar os dois conceitos:
+            </p>
+
+            <div class="box-didatico">
+                <span class="box-titulo">A Definição Clássica de Barry Boehm</span>
+                <ul>
+                    <li><strong>Verificação:</strong> <em>"Estamos construindo o produto corretamente?"</em> (Foco na conformidade com padrões, regras técnicas, consistência interna e especificações).</li>
+                    <li><strong>Validação:</strong> <em>"Estamos construindo o produto certo?"</em> (Foco em garantir que o sistema ou requisito realmente resolve o problema real e atende às necessidades e expectativas do cliente/usuário).</li>
+                </ul>
+            </div>
+
+            <h3>Aplicando V&amp;V aos Requisitos de Software</h3>
+            <p>
+                Quando aplicamos Verificação e Validação especificamente aos documentos e histórias de requisitos (antes mesmo da codificação), estamos avaliando duas dimensões complementares:
+            </p>
+            <ul>
+                <li><strong>Verificação de Requisitos:</strong> Checa se os requisitos foram escritos seguindo as boas práticas da engenharia — se estão claros, sem contradições entre si, completos, rastreáveis e no formato padrão adotado pela equipe. É uma análise técnica sobre a <em>qualidade da especificação</em>.</li>
+                <li><strong>Validação de Requisitos:</strong> Checa junto aos stakeholders (clientes, usuários finais e especialistas de domínio) se aquilo que foi escrito reflete fielmente o que eles precisam na operação real. É possível ter um documento tecnicamente impecável (verificado), mas que descreve uma solução que não ajuda o usuário no dia a dia (falha na validação).</li>
+            </ul>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Critério</th>
+                            <th>Verificação</th>
+                            <th>Validação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Pergunta Central</strong></td>
+                            <td>Estamos fazendo o produto <em>corretamente</em>?</td>
+                            <td>Estamos fazendo o produto <em>certo</em>?</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Referência de Comparação</strong></td>
+                            <td>Padrões técnicos, checklists, regras de escrita e documentos anteriores.</td>
+                            <td>Necessidades reais do usuário, objetivos de negócio e contexto de uso.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Quem costuma liderar</strong></td>
+                            <td>Analistas, arquitetos, desenvolvedores e equipe de QA (qualidade).</td>
+                            <td>Stakeholders, Product Owner (PO), clientes e usuários finais (com apoio técnico).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exemplo de Falha</strong></td>
+                            <td>O RF03 diz que a senha tem 6 dígitos e o RF12 diz que tem 8 dígitos (contradição interna).</td>
+                            <td>O sistema emite um relatório mensal impecável, mas o gestor precisava de acompanhamento diário para tomar decisões.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo Prático: Sistema de Controle de Acesso Escolar</span>
+                A equipe especificou um requisito para leitura de carteirinha estudantil por código de barras na catraca da escola. Na <strong>Verificação</strong>, o analista confere que o requisito especifica o padrão do código (EAN-13), tempo de leitura (&lt; 0,5s) e registro no banco de dados. Na <strong>Validação</strong>, ao conversar com os inspetores de alunos no portão, descobre-se que muitos estudantes esquecem a carteirinha física e usam o celular — revelando que o produto certo precisa suportar também QR Code na tela do smartphone ou busca rápida por RA/CPF.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Critérios de qualidade de um requisito</h2>
+            </div>
+
+            <p>
+                Para que um requisito oriente desenvolvedores, designers e testadores sem gerar dúvidas ou interpretações divergentes, ele precisa atender a um conjunto de <strong>critérios de qualidade</strong> estabelecidos por normas internacionais (como a <em>ISO/IEC/IEEE 29148</em>).
+            </p>
+
+            <h3>Os 8 Critérios Essenciais de um Bom Requisito</h3>
+            <ol>
+                <li><strong>Clareza e Não Ambiguidade:</strong> Deve possuir apenas uma interpretação possível. Evite termos subjetivos como <em>"rápido"</em>, <em>"amigável"</em>, <em>"fácil"</em>, <em>"seguro"</em> ou <em>"etc."</em> sem definir métricas ou regras exatas.</li>
+                <li><strong>Completude:</strong> Deve conter todas as informações necessárias para ser entendido e implementado (entradas, saídas, condições e exceções), sem lacunas como "a definir depois" em itens prontos para desenvolvimento.</li>
+                <li><strong>Consistência:</strong> Não pode entrar em conflito com outros requisitos ou regras de negócio do mesmo projeto.</li>
+                <li><strong>Verificabilidade (Testabilidade):</strong> Deve ser possível comprovar objetivamente, por meio de inspeção, cálculo ou caso de teste, se o requisito foi atendido ou não. Se não há como testar, o requisito está mal escrito.</li>
+                <li><strong>Viabilidade (Realismo):</strong> Deve ser tecnicamente possível de implementar dentro das restrições de orçamento, prazo, hardware e tecnologia disponíveis no projeto.</li>
+                <li><strong>Necessidade:</strong> Todo requisito deve existir para atender a uma necessidade real de negócio, usuário ou legislação. Funcionalidades supérfluas aumentam custo e complexidade sem gerar valor.</li>
+                <li><strong>Atomicidade (Singularidade):</strong> Cada requisito deve expressar uma única necessidade ou comportamento por vez, evitando parágrafos gigantes que misturam cinco funcionalidades diferentes no mesmo item.</li>
+                <li><strong>Rastreabilidade:</strong> Deve possuir um identificador único (ex.: <code>RF01</code>, <code>RNF04</code>, <code>US-12</code>) que permita rastrear sua origem (quem pediu) e seus destinos (quais telas, códigos e casos de teste o implementam).</li>
+            </ol>
+
+            <h3>Reescrevendo Requisitos Ruins para Requisitos de Alta Qualidade</h3>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Requisito Problemático</th>
+                            <th>Problema Identificado</th>
+                            <th>Versão Melhorada (Qualidade IEEE)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><em>"O sistema deve ser muito rápido ao pesquisar clientes."</em></td>
+                            <td><strong>Ambiguidade e não testabilidade:</strong> "muito rápido" é subjetivo.</td>
+                            <td><em>"RNF02: O sistema deve retornar os resultados da busca de clientes por nome ou CPF em até 1,5 segundo para bases com até 100.000 registros."</em></td>
+                        </tr>
+                        <tr>
+                            <td><em>"O usuário pode cadastrar, editar, excluir produtos, emitir relatórios e configurar impostos."</em></td>
+                            <td><strong>Falta de atomicidade:</strong> mistura várias funcionalidades distintas num só item.</td>
+                            <td>Dividir em requisitos separados e rastreáveis: <code>RF05</code> (Cadastro), <code>RF06</code> (Edição/Exclusão), <code>RF07</code> (Relatório) e <code>RF08</code> (Configuração fiscal).</td>
+                        </tr>
+                        <tr>
+                            <td><em>"O sistema deve permitir login com senha forte."</em></td>
+                            <td><strong>Incompletude:</strong> não define o que caracteriza uma "senha forte".</td>
+                            <td><em>"RN04: A senha do usuário deve ter no mínimo 8 caracteres, contendo pelo menos 1 letra maiúscula, 1 minúscula, 1 número e 1 caractere especial."</em></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Dica Prática: Critérios INVEST para Histórias de Usuário Ágeis</span>
+                Em projetos ágeis, utilizamos o acrônimo <strong>INVEST</strong> para avaliar a qualidade de uma <em>User Story</em>: <strong>I</strong>ndependente, <strong>N</strong>egociável, <strong>V</strong>aliosa, <strong>E</strong>stimável, Pequena (<strong>S</strong>mall) e <strong>T</strong>estável. Se uma história não é testável nem pequena o bastante para caber em uma iteração, ela precisa ser refinada antes de ir para o desenvolvimento.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Técnicas de revisão de requisitos</h2>
+            </div>
+
+            <p>
+                Como garantir na prática que os requisitos levantados passaram pela verificação e pela validação antes de virarem código? A Engenharia de Software utiliza diversas <strong>técnicas de revisão e validação de requisitos</strong>, que variam desde leituras individuais estruturadas até sessões colaborativas com protótipos navegáveis.
+            </p>
+
+            <h3>1. Revisão Baseada em Checklist</h3>
+            <p>
+                Consiste em avaliar cada requisito ou história de usuário contra uma lista padronizada de perguntas de qualidade. O checklist evita que o revisor dependa apenas da memória e garante uniformidade na análise:
+            </p>
+            <ul>
+                <li>Cada requisito possui um identificador único e rastreável?</li>
+                <li>Há termos vagos ou subjetivos (como "adequado", "normal", "entre outros")?</li>
+                <li>As regras de exceção e mensagens de erro estão especificadas?</li>
+                <li>Existe algum conflito com requisitos já aprovados anteriormente?</li>
+                <li>É possível escrever pelo menos um caso de teste objetivo para validar este requisito?</li>
+            </ul>
+
+            <h3>2. Revisão por Pares (<em>Peer Review</em>) e <em>Walkthrough</em></h3>
+            <p>
+                Na <strong>Revisão por Pares</strong>, um segundo analista, desenvolvedor ou testador (que não escreveu o requisito) lê a especificação com olhar crítico para apontar ambiguidades e lacunas técnicas — afinal, quem escreve um texto tende a "completar mentalmente" informações que ficaram faltando no papel.
+            </p>
+            <p>
+                Já no <strong>Walkthrough (Caminhada Guiada)</strong>, o autor dos requisitos conduz uma reunião passo a passo com membros da equipe e stakeholders, explicando cada fluxo de negócio e simulando cenários de uso para coletar dúvidas e sugestões de ajuste.
+            </p>
+
+            <h3>3. Inspeção Formal de Requisitos</h3>
+            <p>
+                Criada originalmente por Michael Fagan, a <strong>Inspeção</strong> é uma técnica rigorosa e estruturada, muito utilizada em sistemas críticos (como saúde, aviação, setor financeiro e governo). Ela possui papéis bem definidos:
+            </p>
+            <ul>
+                <li><strong>Moderador:</strong> Organiza a sessão, distribui o material com antecedência e mantém o foco da reunião.</li>
+                <li><strong>Autor:</strong> Criador da especificação, esclarece dúvidas sem assumir postura defensiva.</li>
+                <li><strong>Leitor:</strong> Parafraseia os requisitos em voz alta durante a reunião para verificar se todos entendem a mesma coisa.</li>
+                <li><strong>Inspetores / Revisores:</strong> Preparam-se previamente apontando defeitos com base em checklists.</li>
+                <li><strong>Relator (Escriba):</strong> Registra todos os defeitos encontrados para posterior correção e acompanhamento.</li>
+            </ul>
+
+            <h3>4. Prototipação (Baixa e Alta Fidelidade)</h3>
+            <p>
+                Para clientes e usuários finais, ler dezenas de páginas de texto técnico pode ser cansativo e abstrato. A <strong>Prototipação</strong> transforma os requisitos em modelos visuais interativos antes da programação definitiva:
+            </p>
+            <ul>
+                <li><strong>Protótipo de Baixa Fidelidade (<em>Wireframe</em> / Rabisco):</strong> Esboços rápidos em papel ou ferramentas simples mostrando estrutura de telas, campos e fluxos de navegação, ideais para validar ideias rapidamente e barato.</li>
+                <li><strong>Protótipo de Alta Fidelidade (Navegável):</strong> Telas visualmente próximas do produto final (criadas em ferramentas como Figma) que permitem ao usuário clicar em botões, simular cadastros e validar a experiência real antes do código.</li>
+            </ul>
+
+            <h3>5. Validação por Critérios de Aceitação (BDD / Dado-Quando-Então)</h3>
+            <p>
+                Muito popular em equipes ágeis (frequentemente chamado de reuniões dos <em>Três Amigos</em> — PO, Desenvolvedor e Testador), consiste em validar cada requisito escrevendo exemplos concretos de comportamento no formato <strong>Dado / Quando / Então (<em>Given-When-Then</em>)</strong>:
+            </p>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo de Validação com Critérios de Aceitação (BDD)</span>
+                <pre>
+História: Empréstimo de livro na biblioteca escolar
+Requisito: RF09 - Registrar empréstimo de exemplar disponível
+
+Cenário 1: Empréstimo aprovado para aluno regular
+  DADO que o aluno "Carlos" está ativo e não possui livros em atraso
+  E o livro "Engenharia de Software" possui 2 exemplares disponíveis
+  QUANDO o bibliotecário registrar o empréstimo para "Carlos"
+  ENTÃO o sistema deve confirmar o empréstimo com prazo de devolução de 14 dias
+  E atualizar o saldo disponível do livro para 1 exemplar.
+
+Cenário 2: Bloqueio por livro em atraso
+  DADO que o aluno "Carlos" possui 1 livro com devolução atrasada
+  QUANDO o bibliotecário tentar registrar um novo empréstimo para "Carlos"
+  ENTÃO o sistema deve bloquear a operação e exibir o alerta "Aluno com pendência de devolução".</pre>
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 6</h3>
+            <p>Aplique os conceitos de Verificação, Validação e Qualidade de Requisitos nas atividades abaixo:</p>
+            
+            <ol>
+                <li>
+                    <strong>Verificação vs. Validação:</strong> Em suas palavras, explique a diferença entre <em>Verificação</em> e <em>Validação</em> de requisitos. Dê um exemplo de uma situação em que um requisito foi bem verificado tecnicamente, mas falhou na validação com o usuário.
+                </li>
+                <li>
+                    <strong>Diagnóstico e Reescrita de Requisitos:</strong> Analise os três requisitos mal escritos abaixo, identifique quais <strong>critérios de qualidade</strong> (clareza, completude, atomicidade, testabilidade) foram violados em cada um e reescreva-os de forma profissional:
+                    <ul>
+                        <li>a) <em>"O sistema deve ter uma tela bonita e intuitiva para o vendedor fechar vendas rapidamente."</em></li>
+                        <li>b) <em>"O aplicativo deve permitir que o motorista aceite corridas, veja o mapa, calcule o valor, avalie o passageiro e saque o dinheiro."</em></li>
+                        <li>c) <em>"O sistema deve bloquear o usuário após algumas tentativas erradas de senha."</em></li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Escolha da Técnica de Revisão:</strong> Indique qual técnica de revisão ou validação (<em>Checklist, Inspeção Formal, Prototipação</em> ou <em>Critérios de Aceitação Dado-Quando-Então</em>) é mais indicada para cada cenário e justifique:
+                    <ul>
+                        <li>a) Um cliente tem dificuldade de imaginar como ficará a navegação entre telas de um aplicativo mobile de agendamentos.</li>
+                        <li>b) Uma equipe que desenvolve software para equipamentos hospitalares precisa de uma auditoria rigorosa e documentada de cada linha da especificação antes de iniciar o código.</li>
+                        <li>c) O Product Owner, o desenvolvedor e o testador querem alinhar exatamente o comportamento esperado de uma regra de desconto antes de iniciar a Sprint.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Escrevendo Critérios de Aceitação:</strong> Elabore <strong>dois cenários</strong> no formato <strong>DADO / QUANDO / ENTÃO</strong> (um cenário de sucesso e um cenário de exceção) para o requisito: <em>"RF10 - O sistema deve permitir o cancelamento de uma reserva de sala de reunião até 2 horas antes do horário agendado."</em>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana5.html">&larr; Anterior: Semana 5</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="semana7.html">Próxima: Semana 7 &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

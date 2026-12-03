@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 2: Técnicas de Elicitação de Requisitos - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">1º Bimestre &bull; Semana 2 (S2)</span>
+            <h1>Técnicas de Elicitação de Requisitos</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="index.html" class="active">1º Bimestre</a>
+                <a href="2b/index.html">2º Bimestre</a>
+                <a href="3b/index.html">3º Bimestre</a>
+                <a href="4b/index.html">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana1.html">&larr; Anterior: Semana 1</a>
+            <span><strong>Semana 2 de 7</strong></span>
+            <a href="semana3.html">Próxima: Semana 3 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: O que é Elicitação de Requisitos?</a></li>
+                <li><a href="#aula2">Aula 2: Entrevistas e Questionários</a></li>
+                <li><a href="#aula3">Aula 3: Observação e Brainstorming</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>O que é Elicitação de Requisitos?</h2>
+            </div>
+
+            <p>
+                Na Engenharia de Software, usamos propositalmente o verbo <strong>elicitar</strong> (extrair, fazer emergir, trazer à tona) em vez de apenas "coletar". Isso acontece porque os requisitos não estão prontos em uma prateleira esperando para serem recolhidos: muitas vezes, os próprios usuários não sabem expressar claramente o que precisam, esquecem etapas importantes de sua rotina ou assumem que o desenvolvedor já conhece as regras do setor.
+            </p>
+
+            <p>
+                A <strong>Elicitação de Requisitos</strong> é o processo sistemático de investigar, descobrir e compreender o domínio do problema, o ambiente operacional e as reais necessidades dos stakeholders antes de projetar a solução tecnológica.
+            </p>
+
+            <div class="box-didatico">
+                <span class="box-titulo">O Iceberg do Conhecimento Organizacional</span>
+                Na elicitação, lidamos com três níveis de conhecimento dos usuários:
+                <ul>
+                    <li><strong>Conhecimento Explícito (O que dizem):</strong> O que o usuário lembra e consegue explicar facilmente em uma conversa (ex.: <em>"Precisamos cadastrar os clientes e emitir recibos"</em>).</li>
+                    <li><strong>Conhecimento Tácito (O que fazem sem perceber):</strong> Hábitos automáticos do dia a dia que o usuário nem menciona porque acha óbvio demais (ex.: conferir manualmente uma planilha paralela antes de liberar um desconto).</li>
+                    <li><strong>Conhecimento Latente (O que ainda não sabem que precisam):</strong> Oportunidades de melhoria ou problemas ocultos que só emergem quando o analista investiga o fluxo de trabalho a fundo.</li>
+                </ul>
+            </div>
+
+            <h3>Os Principais Desafios da Elicitação</h3>
+            <p>
+                Conduzir uma boa elicitação exige habilidades tanto técnicas quanto de comunicação interpessoal. Entre os obstáculos mais comuns enfrentados pelas equipes estão:
+            </p>
+            <ul>
+                <li><strong>Barreira de Linguagem (Vocabulário):</strong> O cliente fala a língua do negócio (ex.: termos médicos, contábeis ou logísticos) e o analista fala a língua da computação (banco de dados, APIs, telas). Sem tradução mútua, surgem mal-entendidos graves.</li>
+                <li><strong>Escopo Mal Definido (<em>Scope Creep</em>):</strong> Falta de clareza sobre onde o sistema começa e onde termina, levando a pedidos intermináveis de recursos fora do orçamento.</li>
+                <li><strong>Resistência Cultural:</strong> Funcionários podem omitir informações ou resistir ao levantamento por medo de que o novo sistema automatize suas funções ou exponha falhas nos processos atuais.</li>
+                <li><strong>Conflitos entre Setores:</strong> Departamentos diferentes possuem prioridades distintas (ex.: o setor comercial quer agilidade máxima na venda, enquanto o financeiro exige múltiplas aprovações de crédito).</li>
+            </ul>
+
+            <h3>Etapas de Preparação para Elicitar</h3>
+            <p>
+                Um analista profissional nunca chega a uma reunião de levantamento sem preparo prévio. O roteiro recomendado envolve quatro passos:
+            </p>
+            <ol>
+                <li><strong>Estudo do Domínio:</strong> Pesquisar o ramo de atuação do cliente, ler manuais internos, formulários atuais e leis aplicáveis ao setor.</li>
+                <li><strong>Identificação das Fontes:</strong> Mapear quem são os stakeholders-chave e quais sistemas legados já existem na empresa.</li>
+                <li><strong>Seleção das Técnicas:</strong> Escolher as ferramentas mais adequadas para cada perfil (não faz sentido aplicar um questionário longo para um diretor ocupado, nem fazer entrevista individual com 500 operadores).</li>
+                <li><strong>Execução e Registro:</strong> Conduzir as sessões documentando tudo de forma rastreável, separando fatos comprovados de opiniões pessoais.</li>
+            </ol>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo Prático: A diferença entre "Pedido" e "Necessidade Real"</span>
+                Durante a elicitação em uma transportadora, um supervisor pede: <em>"Quero um botão gigante na tela para exportar todos os dados para o Excel toda manhã."</em><br>
+                Um analista inexperiente apenas cria o botão de exportação. Já um analista que aplica técnicas de elicitação pergunta <strong>"Por quê?"</strong> e descobre que o supervisor exporta a planilha apenas para somar manualmente quais caminhões estão com a manutenção atrasada. A <strong>necessidade real</strong> não era o botão de Excel, mas sim um <strong>painel de alerta automático de manutenção preventiva</strong> dentro do próprio sistema.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Entrevistas e Questionários</h2>
+            </div>
+
+            <p>
+                Entre todas as técnicas de elicitação, as <strong>entrevistas</strong> e os <strong>questionários</strong> são as abordagens diretas mais utilizadas no mercado. Embora pareçam semelhantes por envolverem perguntas e respostas, cada uma atende a cenários e escalas completamente diferentes.
+            </p>
+
+            <h3>1. Entrevistas de Levantamento</h3>
+            <p>
+                A entrevista é uma conversa estruturada ou semiestruturada entre o analista de requisitos e um ou mais stakeholders. É a técnica mais rica para explorar detalhes complexos, entender exceções de regras de negócio e construir empatia com quem usará o software.
+            </p>
+
+            <h4>Tipos de Entrevista</h4>
+            <ul>
+                <li><strong>Entrevista Estruturada (Fechada):</strong> O analista segue um roteiro rígido de perguntas previamente definidas. Facilita a comparação de respostas entre vários entrevistados, mas limita a descoberta de assuntos inesperados.</li>
+                <li><strong>Entrevista Não Estruturada (Aberta):</strong> Funciona como uma conversa exploratória guiada por tópicos amplos. Excelente no início do projeto para entender a visão geral do negócio, porém exige habilidade para não perder o foco.</li>
+                <li><strong>Entrevista Semiestruturada (Mais recomendada):</strong> Combina um roteiro base de perguntas essenciais com liberdade para o analista fazer perguntas de aprofundamento (<em>follow-up</em>) sempre que o entrevistado mencionar um detalhe relevante.</li>
+            </ul>
+
+            <h4>Boas Práticas ao Conduzir uma Entrevista</h4>
+            <ul>
+                <li><strong>Combine perguntas abertas e fechadas:</strong> Use perguntas abertas (<em>"Como funciona o processo de devolução de mercadorias hoje?"</em>) para explorar o fluxo e perguntas fechadas (<em>"Qual o prazo máximo em dias para aceitar uma devolução?"</em>) para confirmar regras exatas.</li>
+                <li><strong>Evite perguntas tendenciosas:</strong> Em vez de perguntar <em>"Você não acha melhor colocar um filtro por data aqui?"</em>, pergunte <em>"De que maneiras você costuma pesquisar esses registros no dia a dia?"</em>.</li>
+                <li><strong>Ouça mais do que fale (Regra 80/20):</strong> O objetivo é extrair o conhecimento do stakeholder, não demonstrar conhecimento técnico.</li>
+                <li><strong>Valide o entendimento ao final:</strong> Resuma os principais pontos anotados antes de encerrar e envie uma ata curta por e-mail para confirmação.</li>
+            </ul>
+
+            <h3>2. Questionários (Surveys)</h3>
+            <p>
+                O <strong>questionário</strong> é um instrumento de coleta assíncrono e padronizado, enviado digitalmente (via formulários online) ou em papel para um grande grupo de usuários. Ele não substitui a entrevista com os gestores, mas é imbatível quando precisamos ouvir dezenas, centenas ou milhares de usuários finais geograficamente distribuídos.
+            </p>
+
+            <h4>Cuidados na Elaboração de Questionários</h4>
+            <ul>
+                <li><strong>Objetividade e Tamanho:</strong> Questionários longos têm altíssima taxa de abandono. Mantenha entre 8 e 15 perguntas diretas, informando o tempo estimado de resposta (ex.: "3 minutos").</li>
+                <li><strong>Clareza sem Jargões:</strong> Como não há um analista ao lado para explicar a pergunta, qualquer termo ambíguo gerará dados distorcidos.</li>
+                <li><strong>Uso de Escalas e Múltipla Escolha:</strong> Utilize escalas Likert (ex.: <em>1 = Discordo totalmente</em> até <em>5 = Concordo totalmente</em>) e caixas de seleção para facilitar a tabulação estatística, deixando apenas 1 ou 2 campos abertos ao final para sugestões.</li>
+                <li><strong>Teste Piloto:</strong> Aplique o formulário para 2 ou 3 colegas antes de disparar para toda a empresa, verificando se todas as perguntas fazem sentido.</li>
+            </ul>
+
+            <h3>Comparativo: Entrevistas vs. Questionários</h3>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Critério</th>
+                            <th>Entrevistas</th>
+                            <th>Questionários</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Público-alvo ideal</strong></td>
+                            <td>Pequeno grupo de stakeholders-chave (gestores, especialistas, líderes).</td>
+                            <td>Grande volume de usuários finais ou clientes dispersos.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Profundidade das respostas</strong></td>
+                            <td>Alta — permite explorar exceções, nuances e emoções.</td>
+                            <td>Baixa a Média — focada em tendências, frequência e preferências gerais.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Custo e Tempo de Execução</strong></td>
+                            <td>Alto consumo de horas da equipe (agendamento, condução e transcrição).</td>
+                            <td>Baixo custo operacional após a criação; coleta rápida em escala.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Flexibilidade</strong></td>
+                            <td>Alta — o entrevistador adapta o roteiro em tempo real.</td>
+                            <td>Baixa — as perguntas são fixas para todos os respondentes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Observação e Brainstorming</h2>
+            </div>
+
+            <p>
+                Muitas vezes, perguntar não basta. Há detalhes operacionais que só aparecem quando vemos o trabalho acontecendo na prática, e há soluções inovadoras que só surgem quando reunimos diferentes mentes para pensar juntas. Para esses dois cenários, utilizamos a <strong>Observação</strong> e o <strong>Brainstorming</strong>.
+            </p>
+
+            <h3>1. Observação (Etnografia / <em>Job Shadowing</em>)</h3>
+            <p>
+                A <strong>Observação</strong> consiste em acompanhar o usuário diretamente em seu ambiente real de trabalho enquanto ele executa suas tarefas cotidianas. Na Engenharia de Software, essa prática é fortemente inspirada na etnografia e no <em>Job Shadowing</em> ("seguir como uma sombra").
+            </p>
+
+            <p>
+                O grande valor da observação é revelar o <strong>conhecimento tácito</strong> e os <strong>contornos improvisados (<em>workarounds</em>)</strong> — como post-its colados no monitor com senhas ou códigos de erro, planilhas paralelas criadas pelos funcionários porque o sistema antigo era lento, ou interrupções constantes de telefone que exigem que o software salve rascunhos automaticamente.
+            </p>
+
+            <h4>Modalidades de Observação</h4>
+            <ul>
+                <li><strong>Observação Passiva (Silenciosa):</strong> O analista apenas observa e anota sem interromper o fluxo de trabalho do usuário. Ideal para ambientes de alta pressão (ex.: pronto-socorro hospitalar, caixa de supermercado em horário de pico, controle de tráfego).</li>
+                <li><strong>Observação Ativa (Protocolo <em>Think-Aloud</em> / Pensar em Voz Alta):</strong> O usuário executa suas tarefas enquanto narra em voz alta o que está fazendo e por quê, e o analista pode fazer perguntas pontuais durante pausas naturais.</li>
+            </ul>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Atenção ao "Efeito Hawthorne"</span>
+                Na psicologia organizacional, o <strong>Efeito Hawthorne</strong> ocorre quando pessoas modificam seu comportamento natural justamente porque sabem que estão sendo observadas (por exemplo, seguindo rigorosamente o manual oficial em vez de usar os atalhos reais do dia a dia). Para reduzir esse efeito, o analista deve deixar claro que está avaliando o <em>processo e o sistema</em>, nunca o desempenho individual do funcionário.
+            </div>
+
+            <h3>2. Brainstorming (Tempestade de Ideias)</h3>
+            <p>
+                O <strong>Brainstorming</strong> é uma dinâmica de grupo colaborativa e estruturada que reúne stakeholders de diferentes áreas e membros da equipe técnica com o objetivo de gerar o maior número possível de ideias, funcionalidades e soluções em um curto espaço de tempo.
+            </p>
+
+            <h4>Como conduzir uma sessão de Brainstorming eficaz</h4>
+            <ol>
+                <li><strong>Definição Clara do Foco:</strong> Estabelecer uma pergunta ou desafio central visível a todos (ex.: <em>"Como podemos reduzir o tempo de check-in dos hóspedes no hotel para menos de 2 minutos?"</em>).</li>
+                <li><strong>Fase de Divergência (Geração Livre):</strong> Durante 15 a 30 minutos, todos lançam ideias (em post-its físicos ou quadros virtuais como Miro/FigJam). <strong>Regra de Ouro:</strong> É terminantemente proibido criticar, julgar ou dizer "isso não dá certo" nesta etapa. A quantidade importa mais que a perfeição inicial.</li>
+                <li><strong>Fase de Agrupamento (Afinidade):</strong> As ideias semelhantes são agrupadas por temas (ex.: ideias sobre aplicativo mobile, ideias sobre totem de autoatendimento, ideias sobre integração com pagamento).</li>
+                <li><strong>Fase de Convergência (Priorização):</strong> O grupo analisa a viabilidade técnica e o valor de negócio de cada grupo de ideias, votando nas prioridades que entrarão no escopo do projeto.</li>
+            </ol>
+
+            <h3>Resumo Estratégico: Qual técnica escolher?</h3>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cenário do Projeto</th>
+                            <th>Técnica Recomendada</th>
+                            <th>Justificativa</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Preciso entender a visão estratégica e regras críticas com o diretor.</td>
+                            <td><strong>Entrevista Semiestruturada</strong></td>
+                            <td>Permite diálogo profundo, focado e adaptado às respostas do gestor.</td>
+                        </tr>
+                        <tr>
+                            <td>Preciso saber quais recursos 800 alunos mais desejam no portal acadêmico.</td>
+                            <td><strong>Questionário Online</strong></td>
+                            <td>Alcança grande público rapidamente e gera dados quantitativos fáceis de analisar.</td>
+                        </tr>
+                        <tr>
+                            <td>Os atendentes dizem que o sistema atual "trava o trabalho", mas não sabem explicar o motivo.</td>
+                            <td><strong>Observação no Local</strong></td>
+                            <td>Permite enxergar gargalos reais de usabilidade, cliques excessivos e interrupções.</td>
+                        </tr>
+                        <tr>
+                            <td>Estamos criando um aplicativo inédito e precisamos definir funcionalidades inovadoras.</td>
+                            <td><strong>Brainstorming</strong></td>
+                            <td>Estimula a criatividade coletiva entre negócio, design e engenharia.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Combinação na Prática (Triangulação de Técnicas)</span>
+                Em projetos reais, raramente usamos apenas uma técnica isolada. Em um projeto para modernizar o atendimento de uma farmácia, a equipe pode começar com uma <strong>Entrevista</strong> com o proprietário (regras fiscais e metas), passar para a <strong>Observação</strong> no balcão (verificando como os balconistas buscam medicamentos genéricos sob pressão), realizar um <strong>Brainstorming</strong> com a equipe para desenhar uma busca inteligente e validar a aceitação de um programa de fidelidade via <strong>Questionário</strong> com os clientes.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 2</h3>
+            <p>Desenvolva as atividades abaixo aplicando os conceitos estudados nas três aulas desta semana:</p>
+            
+            <ol>
+                <li>
+                    <strong>Conhecimento Explícito vs. Tácito:</strong> Explique por que um analista de requisitos não deve confiar apenas no que o usuário diz em uma reunião inicial, relacionando sua resposta com o conceito de <em>conhecimento tácito</em>.
+                </li>
+                <li>
+                    <strong>Roteiro de Entrevista Semiestruturada:</strong> Imagine que você foi contratado para desenvolver um sistema de controle de estoque e vendas para uma <strong>loja de materiais de construção</strong>. Elabore um roteiro de entrevista para o gerente da loja contendo:
+                    <ul>
+                        <li><strong>3 perguntas abertas</strong> (para compreender os fluxos de entrada de mercadoria, vendas e entregas);</li>
+                        <li><strong>3 perguntas fechadas</strong> (para obter números, prazos ou regras objetivas).</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Escolha da Técnica Ideal:</strong> Para cada situação descrita abaixo, indique qual técnica de elicitação (<em>Entrevista, Questionário, Observação ou Brainstorming</em>) é a mais adequada e justifique sua escolha em 2 ou 3 linhas:
+                    <ul>
+                        <li>a) Uma rede com 45 academias quer descobrir quais horários e modalidades os alunos preferem agendar pelo aplicativo.</li>
+                        <li>b) A equipe de desenvolvimento precisa entender por que os operadores de triagem de um hospital demoram 8 minutos para preencher uma ficha que deveria levar 2 minutos.</li>
+                        <li>c) Uma startup quer definir os diferenciais de um novo aplicativo de educação financeira para jovens universitários.</li>
+                        <li>d) O analista precisa levantar os critérios legais e contábeis de cálculo de comissão junto ao diretor financeiro da empresa.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Correção de Pergunta Tendenciosa:</strong> Reescreva a seguinte pergunta de entrevista para torná-la neutra e imparcial: <em>"Você concorda que o sistema atual é muito confuso e que deveríamos substituir todas as telas por menus laterais?"</em>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana1.html">&larr; Anterior: Semana 1</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="semana3.html">Próxima: Semana 3 &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

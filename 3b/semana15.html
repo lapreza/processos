@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 15: Visão Geral dos Modelos de Processo de Software - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">3º Bimestre &bull; Semana 15 (S15)</span>
+            <h1>Visão Geral dos Modelos de Processo de Software (Cascata, Incremental e Evolutivo)</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="../index.html">1º Bimestre</a>
+                <a href="../2b/index.html">2º Bimestre</a>
+                <a href="index.html" class="active">3º Bimestre</a>
+                <a href="../4b/index.html">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="index.html">&larr; Voltar para o Índice do 3º Bimestre</a>
+            <span><strong>Semana 15 de 20</strong></span>
+            <a href="semana16.html">Próxima: Semana 16 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: Fases clássicas do SDLC</a></li>
+                <li><a href="#aula2">Aula 2: Modelo cascata na prática</a></li>
+                <li><a href="#aula3">Aula 3: Modelos incremental e evolutivo</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>Fases clássicas do SDLC</h2>
+            </div>
+
+            <p>
+                O <strong>SDLC (<em>Software Development Life Cycle</em> — Ciclo de Vida de Desenvolvimento de Software)</strong> descreve o conjunto de atividades estruturadas pelas quais um sistema passa desde a concepção da ideia e o levantamento de necessidades até sua operação, evolução e eventual descontinuidade.
+            </p>
+
+            <p>
+                Compreender as fases clássicas do SDLC e os <strong>artefatos</strong> produzidos em cada etapa permite enxergar como o trabalho de engenharia se organiza, onde se concentram os principais custos e por que falhas em etapas iniciais costumam ficar mais caras quando descobertas apenas no fim.
+            </p>
+
+            <h3>Etapas Clássicas do SDLC e seus Principais Artefatos</h3>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fase do SDLC</th>
+                            <th>Objetivo Central</th>
+                            <th>Exemplos de Artefatos Produzidos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Planejamento e Levantamento de Requisitos</strong></td>
+                            <td>Identificar o problema, viabilidade, partes interessadas, requisitos funcionais, não funcionais e regras de negócio.</td>
+                            <td>Documento de Visão, Especificação de Requisitos, Casos de Uso / Histórias de Usuário, Backlog.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Análise e Projeto (Design)</strong></td>
+                            <td>Traduzir os requisitos em arquitetura de software, modelagem de dados, interfaces e componentes.</td>
+                            <td>Diagramas de Arquitetura, Modelo Entidade-Relacionamento (MER/DER), Protótipos de Tela, Contratos de API.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Implementação (Codificação)</strong></td>
+                            <td>Construir os módulos, serviços, interfaces e scripts de banco de dados seguindo padrões de código.</td>
+                            <td>Código-fonte versionado, scripts DDL/DML, bibliotecas/componentes, testes unitários iniciais.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Testes e Verificação</strong></td>
+                            <td>Validar se o sistema atende aos requisitos e identificar defeitos antes da disponibilização aos usuários.</td>
+                            <td>Plano de Testes, Casos de Teste, Relatórios de Execução, Registros de Defeitos (Bugs).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Implantação (Deploy) e Operação</strong></td>
+                            <td>Colocar a aplicação em ambiente de produção, configurar infraestrutura e treinar usuários/operadores.</td>
+                            <td>Pacote de release, scripts de implantação, guias de operação/usuário, monitoramento ativo.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6. Manutenção e Evolução</strong></td>
+                            <td>Corrigir falhas pós-lançamento, adaptar a mudanças legais/operacionais e melhorar desempenho ou recursos.</td>
+                            <td>Patches corretivos, novas versões (releases), atualizações de documentação e métricas de uso.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Custo de Correção ao Longo do Ciclo</span>
+                Na engenharia de software clássica, um erro de requisito ou arquitetura corrigido ainda na fase de análise ou projeto custa muito menos do que o mesmo erro descoberto apenas durante os testes integrados ou já em produção, quando envolve reescrever código, migrar dados e impactar usuários reais.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Modelo cascata na prática</h2>
+            </div>
+
+            <p>
+                Formalizado a partir de modelos sequenciais clássicos (como o proposto por Winston Royce em 1970), o <strong>Modelo Cascata (<em>Waterfall</em>)</strong> organiza o SDLC em fases encadeadas, onde cada etapa costuma ter um marco formal de conclusão antes que a próxima comece em escala plena.
+            </p>
+
+            <h3>Como o Modelo Cascata Funciona na Prática?</h3>
+            <ol>
+                <li><strong>Especificação Completa Inicial:</strong> A equipe busca levantar e documentar o máximo possível dos requisitos no início do projeto, gerando especificações formais aprovadas pelo cliente ou patrocinador.</li>
+                <li><strong>Projeto e Arquitetura Detalhados:</strong> Com base no documento de requisitos, define-se toda a estrutura técnica, esquema de banco de dados e telas antes de codificar o sistema principal.</li>
+                <li><strong>Codificação e Testes:</strong> Os desenvolvedores implementam os módulos planejados e, em seguida, executam os ciclos de verificação e validação.</li>
+                <li><strong>Entrega Única ou em Grandes Marcos:</strong> O produto completo — ou grandes blocos fechados — é implantado ao final do ciclo sequencial.</li>
+            </ol>
+
+            <h3>Pontos Fortes e Limitações na Prática</h3>
+            <ul>
+                <li><strong>Onde funciona bem:</strong> Projetos com requisitos estáveis e bem compreendidos desde o início, normas técnicas ou regulatórias rígidas, contratos de escopo fechado com baixa ambiguidade ou sistemas onde o custo de alterar o projeto após o início é muito alto.</li>
+                <li><strong>Onde costuma falhar:</strong> Quando os usuários não sabem exatamente o que precisam no Dia 1, quando o mercado muda durante o desenvolvimento ou quando o feedback real só aparece meses depois, gerando retrabalho pesado ou entregas desalinhadas com a necessidade atual.</li>
+            </ul>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo Prático: Cascata em Projeto de Software</span>
+                Suponha a construção de um sistema de controle de acesso e catracas para um prédio comercial com regras bem definidas de crachás, horários de portaria e integração com hardware existente. Como os fluxos principais e as integrações físicas são bastante estáveis e exigem documentação formal prévia, uma abordagem sequencial estruturada pode funcionar com previsibilidade — desde que não haja mudanças bruscas de regra de negócio no meio da obra.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Modelos incremental e evolutivo</h2>
+            </div>
+
+            <p>
+                Para superar a rigidez de esperar o fim de um longo ciclo sequencial para entregar algo utilizável, surgiram abordagens que dividem a construção do software em partes ou versões: os <strong>Modelos Incrementais</strong> e os <strong>Modelos Evolutivos</strong>.
+            </p>
+
+            <h3>Modelo Incremental</h3>
+            <p>
+                No <strong>Modelo Incremental</strong>, o produto é entregue em <strong>incrementos funcionais</strong>. Cada incremento adiciona um conjunto de funcionalidades completas e operacionais sobre o que já existe, até que o escopo planejado esteja concluído.
+            </p>
+            <p>
+                Por exemplo, em um sistema de gestão de pedidos: o <em>Incremento 1</em> entrega cadastro de clientes e catálogo; o <em>Incremento 2</em> adiciona carrinho e cálculo de frete; o <em>Incremento 3</em> incorpora pagamento e relatórios gerenciais. Já no primeiro incremento, o usuário consegue operar parte útil do sistema.
+            </p>
+
+            <h3>Modelo Evolutivo</h3>
+            <p>
+                No <strong>Modelo Evolutivo</strong>, reconhece-se que os requisitos raramente estão totalmente claros no início e tendem a <strong>evoluir com o aprendizado</strong>. A equipe constrói uma versão inicial ou protótipo, coleta feedback real de uso, refina o entendimento e evolui o sistema em ciclos sucessivos (como na prototipação evolutiva ou no desenvolvimento iterativo/incremental moderno).
+            </p>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Modelo de Processo</th>
+                            <th>Estratégia de Entrega</th>
+                            <th>Principal Vantagem</th>
+                            <th>Principal Cuidado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Cascata (Waterfall)</strong></td>
+                            <td>Sequencial por fases; entrega concentrada ao final.</td>
+                            <td>Clareza documental e previsibilidade quando o escopo é estável.</td>
+                            <td>Pouca flexibilidade a mudanças tardias e feedback demorado.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Incremental</strong></td>
+                            <td>Entregas sucessivas de partes funcionais completas do produto.</td>
+                            <td>Gera valor cedo e reduz o risco de entregar "tudo ou nada" no fim.</td>
+                            <td>Exige boa arquitetura e integração limpa entre os incrementos.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Evolutivo</strong></td>
+                            <td>Ciclos de construção, avaliação e refinamento contínuo dos requisitos.</td>
+                            <td>Ideal para requisitos incertos ou que amadurecem com o uso real.</td>
+                            <td>Sem disciplina técnica e de arquitetura, pode virar código "remendado".</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Conexão com o Desenvolvimento Ágil</span>
+                As metodologias ágeis contemporâneas combinam fortemente os aspectos <strong>incrementais</strong> (entregar pedaços prontos e funcionais a cada iteração) e <strong>evolutivos</strong> (adaptar requisitos e prioridades conforme o feedback real de usuários e stakeholders).
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 15</h3>
+            <p>Resolva as questões abaixo para consolidar o estudo das fases do SDLC e dos modelos de processo:</p>
+            
+            <ol>
+                <li>
+                    <strong>Fases do SDLC e Artefatos:</strong> Escolha <strong>três fases</strong> do ciclo de vida de software (por exemplo: Levantamento de Requisitos, Projeto/Design, Implementação, Testes, Implantação ou Manutenção) e indique, para cada uma, o objetivo principal e pelo menos <strong>um artefato</strong> produzido nessa etapa.
+                </li>
+                <li>
+                    <strong>Modelo Cascata na Prática:</strong> Explique como funciona a sequência clássica do modelo Cascata e por que ele pode apresentar dificuldades quando os usuários ainda não têm certeza de todos os requisitos no início do projeto.
+                </li>
+                <li>
+                    <strong>Incremental vs. Evolutivo:</strong> Qual é a diferença central entre entregar um sistema de forma <strong>incremental</strong> e desenvolvê-lo de forma <strong>evolutiva</strong>? Cite um exemplo prático para ajudar na explicação.
+                </li>
+                <li>
+                    <strong>Escolha do Modelo Adequado:</strong> Imagine que você precisa desenvolver um aplicativo de agendamento de consultas para clínicas odontológicas em que os gestores ainda estão definindo regras de encaixe, lembretes e relatórios, mas querem começar a usar o sistema o quanto antes. Qual abordagem de processo você recomendaria (Cascata, Incremental ou Evolutiva) e por quê?
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="index.html">&larr; Voltar para o Índice do 3º Bimestre</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="semana16.html">Próxima: Semana 16 &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

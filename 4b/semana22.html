@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 22: Infraestrutura como Código (IaC) com Terraform - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">4º Bimestre &bull; Semana 22 (S22)</span>
+            <h1>Infraestrutura como Código (IaC) com Terraform</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="../index.html">1º Bimestre</a>
+                <a href="../2b/index.html">2º Bimestre</a>
+                <a href="../3b/index.html">3º Bimestre</a>
+                <a href="index.html" class="active">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana21.html">&larr; Anterior: Semana 21</a>
+            <span><strong>Semana 22 de 26</strong></span>
+            <a href="semana23.html">Próxima: Semana 23 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: Sintaxe HCL e providers</a></li>
+                <li><a href="#aula2">Aula 2: Módulos e workspaces</a></li>
+                <li><a href="#aula3">Aula 3: Laboratório – Stack 2-tier completa</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>Sintaxe HCL e providers</h2>
+            </div>
+
+            <p>
+                Configurar servidores, redes virtuais, sub-redes, firewalls e bancos de dados manualmente por painéis web (<em>ClickOps</em>) costuma gerar <strong><em>configuration drift</em></strong> (divergência entre ambientes), falhas difíceis de reproduzir e ausência de histórico de quem mudou o quê. A <strong>Infraestrutura como Código (IaC — <em>Infrastructure as Code</em>)</strong> resolve isso descrevendo recursos de infraestrutura em arquivos declarativos versionados no Git.
+            </p>
+
+            <p>
+                O <strong>Terraform</strong> é uma ferramenta de IaC declarativa: em vez de escrever um passo a passo imperativo de comandos ("crie isso, depois delete aquilo"), você declara o <strong>estado desejado</strong> da infraestrutura em <strong>HCL (<em>HashiCorp Configuration Language</em>)</strong>, e o Terraform calcula as ações necessárias para alcançar esse estado.
+            </p>
+
+            <h3>Blocos Essenciais em HCL e Providers</h3>
+            <ul>
+                <li><strong>Bloco <code>terraform</code>:</strong> Define versões mínimas do Terraform, requisitos de <em>providers</em> e configurações de <em>backend</em> (onde o arquivo de estado <code>terraform.tfstate</code> será armazenado).</li>
+                <li><strong>Bloco <code>provider</code>:</strong> Conecta o Terraform à API de uma plataforma alvo — como <code>aws</code>, <code>azurerm</code>, <code>google</code>, <code>docker</code> ou <code>kubernetes</code> — autenticado via variáveis de ambiente ou credenciais configuradas.</li>
+                <li><strong>Bloco <code>resource</code>:</strong> Declara um objeto de infraestrutura gerenciado pelo provider, no formato <code>resource "&lt;tipo&gt;" "&lt;nome_local&gt;" { ... }</code> — por exemplo, criar uma rede virtual com <code>aws_vpc</code>.</li>
+                <li><strong>Variáveis e Saídas (<code>variable</code> e <code>output</code>):</strong> Parametrizam valores (como região, CIDR ou tags) e exibem informações úteis após a criação (como IDs ou endereços gerados).</li>
+            </ul>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo Prático: Primeiro Recurso (<code>aws_vpc</code>) e Ciclo de Vida</span>
+                <pre>
+terraform {
+  required_version = "&gt;= 1.5.0"
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~&gt; 5.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = "sa-east-1"
+}
+
+resource "aws_vpc" "vpc_lab" {
+  cidr_block           = "10.10.0.0/16"
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+
+  tags = {
+    Name        = "vpc-dev-lab"
+    Environment = "dev"
+    ManagedBy   = "Terraform"
+  }
+}</pre>
+                <strong>Ciclo de comandos fundamental:</strong>
+                <ol>
+                    <li><code>terraform init</code> — Inicializa o diretório de trabalho, baixa o <em>provider</em> declarado e configura o <em>backend</em>.</li>
+                    <li><code>terraform plan</code> — Compara o código HCL com o estado atual (<code>state</code>) e exibe o plano de execução: o que será criado (<code>+</code>), alterado (<code>~</code>) ou destruído (<code>-</code>).</li>
+                    <li><code>terraform apply</code> — Aplica as mudanças aprovadas na infraestrutura real e atualiza o <code>terraform.tfstate</code>.</li>
+                </ol>
+            </div>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Atenção ao Arquivo de Estado (<code>terraform.tfstate</code>)</span>
+                O <code>terraform.tfstate</code> mapeia os recursos declarados no HCL aos IDs reais criados na nuvem. Em equipes, ele deve ficar em um <em>backend</em> remoto com bloqueio de estado (<em>state locking</em>) para evitar execuções concorrentes, nunca com segredos expostos em repositórios públicos.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Módulos e workspaces</h2>
+            </div>
+
+            <p>
+                À medida que uma infraestrutura cresce, colocar dezenas ou centenas de recursos em um único arquivo gigante torna a manutenção lenta e propensa a erros. O Terraform organiza a reutilização e a separação de contextos por meio de <strong>Módulos</strong> e <strong>Workspaces</strong>.
+            </p>
+
+            <h3>Módulos: Encapsulamento e Reutilização</h3>
+            <p>
+                Um <strong>Módulo</strong> é simplesmente um conjunto de arquivos <code>.tf</code> agrupados em um mesmo diretório que realizam uma tarefa coesa — por exemplo, um módulo de rede (VPC, sub-redes públicas e privadas, rotas) ou um módulo de aplicação. Todo diretório com arquivos <code>.tf</code> é, na verdade, um módulo (o diretório atual é o <em>root module</em>; módulos chamados via bloco <code>module</code> são <em>child modules</em>).
+            </p>
+            <ul>
+                <li><strong>Padronização:</strong> Garante que toda nova rede ou banco siga as mesmas convenções de segurança, nomes e tags.</li>
+                <li><strong>Interface Clara:</strong> Recebe parâmetros por <code>variables.tf</code> e expõe resultados por <code>outputs.tf</code> para outros módulos ou camadas.</li>
+            </ul>
+
+            <h3>Workspaces: Instâncias Isoladas do Mesmo Estado</h3>
+            <p>
+                <strong>Workspaces</strong> (<code>terraform workspace new</code>, <code>select</code>, <code>list</code>) permitem manter múltiplos estados isolados associados ao mesmo conjunto de configurações HCL — útil, por exemplo, para testar variações rápidas de um ambiente temporário ou isolar instâncias menores.
+            </p>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Recurso de Organização</th>
+                            <th>Finalidade Principal</th>
+                            <th>Quando Usar com Cuidado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Módulos (Modules)</strong></td>
+                            <td>Reutilizar estruturas de infraestrutura, evitar duplicação de código e compor arquiteturas em camadas.</td>
+                            <td>Evite criar módulos finos demais para um único recurso simples sem lógica reaproveitável.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Workspaces</strong></td>
+                            <td>Separar múltiplos arquivos de estado para a mesma configuração (ex.: ambientes de teste/temporários).</td>
+                            <td>Para ambientes de produção e homologação com regras de rede, porte ou permissões muito distintas, estruturas de diretórios/variáveis separadas costumam ser mais claras.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Laboratório – Stack 2-tier completa</h2>
+            </div>
+
+            <p>
+                Neste laboratório arquitetural, estruturamos uma <strong>Stack 2-Tier (duas camadas)</strong> clássica com Terraform: a <strong>Camada 1 (Rede e Acesso / Aplicação)</strong> em sub-rede pública e a <strong>Camada 2 (Dados / Banco de Dados)</strong> isolada em sub-rede privada, controlando o tráfego por grupos de segurança (<em>Security Groups</em>).
+            </p>
+
+            <h3>Desenho da Stack 2-Tier</h3>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Camada / Componente</th>
+                            <th>Localização / Isolamento</th>
+                            <th>Regra de Tráfego e Responsabilidade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Rede Base (VPC + Rotas)</strong></td>
+                            <td>Bloco CIDR <code>10.20.0.0/16</code></td>
+                            <td>Fornece isolamento lógico de rede, tabela de rotas e gateway de internet para a camada pública.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tier 1 — Aplicação / Web</strong></td>
+                            <td>Sub-rede Pública (ex.: <code>10.20.1.0/24</code>)</td>
+                            <td>Recebe requisições HTTP/HTTPS externas (portas 80/443) via Security Group da aplicação e comunica-se com o Tier 2.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tier 2 — Banco de Dados</strong></td>
+                            <td>Sub-rede Privada (ex.: <code>10.20.10.0/24</code>)</td>
+                            <td>Sem acesso direto da internet; Security Group aceita tráfego apenas na porta do banco (ex.: <code>5432</code> ou <code>3306</code>) vindo do Security Group do Tier 1.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Roteiro Prático do Laboratório</h3>
+            <ol>
+                <li><strong>Organizar os Arquivos:</strong> Separar <code>main.tf</code> (ou arquivos por camada: <code>network.tf</code>, <code>compute.tf</code>, <code>database.tf</code>), <code>variables.tf</code> e <code>outputs.tf</code>.</li>
+                <li><strong>Provisionar Rede e Camada 1:</strong> Declarar a VPC, sub-rede pública, <em>Security Group</em> da aplicação e instância/serviço da camada 1.</li>
+                <li><strong>Isolar a Camada 2:</strong> Declarar a sub-rede privada, o <em>Security Group</em> do banco permitindo origem apenas do <em>Security Group</em> da aplicação e o recurso de banco de dados.</li>
+                <li><strong>Executar e Inspecionar:</strong> Rodar <code>terraform init</code>, revisar cuidadosamente o <code>terraform plan</code>, aplicar com <code>terraform apply</code> e, ao final do laboratório, limpar recursos de teste com <code>terraform destroy</code> para evitar custos ociosos.</li>
+            </ol>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Princípio do Menor Privilégio na Rede</span>
+                Na arquitetura 2-tier, o banco de dados não precisa ficar exposto à internet pública: referenciar o <em>Security Group</em> da camada de aplicação como origem permitida no <em>Security Group</em> do banco garante que apenas a aplicação autorizada consiga alcançar a porta de dados.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 22</h3>
+            <p>Resolva as questões abaixo para consolidar IaC com Terraform, sintaxe HCL, módulos e arquitetura 2-tier:</p>
+            
+            <ol>
+                <li>
+                    <strong>IaC vs. Configuração Manual:</strong> Explique o que é <em>configuration drift</em> e por que descrever a infraestrutura em código versionado no Git é mais confiável do que configurar servidores e redes manualmente no console da nuvem.
+                </li>
+                <li>
+                    <strong>Ciclo <code>init</code>, <code>plan</code> e <code>apply</code>:</strong> Descreva a função de cada um desses três comandos no fluxo do Terraform e explique por que revisar a saída do <code>terraform plan</code> antes do <code>terraform apply</code> ajuda a prevenir alterações indesejadas.
+                </li>
+                <li>
+                    <strong>Módulos e Workspaces:</strong> Qual é a diferença prática entre criar um <strong>módulo</strong> no Terraform e utilizar <strong>workspaces</strong>?
+                </li>
+                <li>
+                    <strong>Segurança em Stack 2-Tier:</strong> Em uma arquitetura de duas camadas (aplicação na sub-rede pública e banco de dados na sub-rede privada), por que o <em>Security Group</em> do banco de dados deve restringir a origem apenas ao grupo de segurança da camada de aplicação em vez de liberar acesso irrestrito (<code>0.0.0.0/0</code>)?
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana21.html">&larr; Anterior: Semana 21</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="semana23.html">Próxima: Semana 23 &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

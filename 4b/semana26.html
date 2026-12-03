@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 26: DevSecOps – Segurança Integrada ao Pipeline - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">4º Bimestre &bull; Semana 26 (S26)</span>
+            <h1>DevSecOps – segurança integrada ao pipeline</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="../index.html">1º Bimestre</a>
+                <a href="../2b/index.html">2º Bimestre</a>
+                <a href="../3b/index.html">3º Bimestre</a>
+                <a href="index.html" class="active">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana25.html">&larr; Anterior: Semana 25</a>
+            <span><strong>Semana 26 de 26 (Conclusão do Curso)</strong></span>
+            <a href="index.html">Índice do 4º Bimestre &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: Shift-Left Security e SAST</a></li>
+                <li><a href="#aula2">Aula 2: Segurança contêiner – imagem e runtime</a></li>
+                <li><a href="#aula3">Aula 3: DAST + IaC Scanning</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>Shift-Left Security e SAST</h2>
+            </div>
+
+            <p>
+                No modelo tradicional, a verificação de segurança ficava concentrada apenas às vésperas da publicação em produção — quando qualquer vulnerabilidade descoberta exigia refatorações caras, atrasava entregas e gerava atrito entre times. A cultura <strong>DevSecOps</strong> promove o conceito de <strong>Shift-Left Security (Segurança Deslocada para a Esquerda)</strong>: incorporar controles automatizados de segurança desde o projeto, a escrita do código e o <em>Pull Request</em>.
+            </p>
+
+            <h3>SAST (Static Application Security Testing) e SCA</h3>
+            <ul>
+                <li><strong>SAST (Análise Estática de Segurança):</strong> Examina o código-fonte, bytecode ou binários <strong>sem executar a aplicação</strong>, identificando padrões vulneráveis como <em>SQL Injection</em>, <em>Cross-Site Scripting (XSS)</em>, comandos inseguros, uso de funções criptográficas fracas ou segredos expostos (<em>hardcoded secrets</em>). Ferramentas comuns incluem <strong>SonarQube</strong>, <strong>Bandit</strong> (Python), <strong>Semgrep</strong> e <strong>CodeQL</strong>.</li>
+                <li><strong>SCA (Software Composition Analysis):</strong> Analisa bibliotecas de terceiros e dependências (<code>package.json</code>, <code>requirements.txt</code>, <code>pom.xml</code>) em busca de vulnerabilidades conhecidas (CVEs) e licenças incompatíveis.</li>
+            </ul>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo Prático: Scanner Bandit / SonarQube no Fluxo de Pull Request (GitHub Actions)</span>
+                <pre>
+name: DevSecOps - SAST no Pull Request
+
+on:
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  analise-estatica-seguranca:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar Bandit (SAST para Python)
+        run: pip install bandit
+
+      - name: Executar varredura SAST no diretorio src/
+        run: bandit -r src/ -ll</pre>
+                <p style="margin-top: 0.75rem; margin-bottom: 0;">
+                    Com a flag <code>-ll</code> (severidade média ou alta), o pipeline bloqueia automaticamente o <em>merge</em> do Pull Request caso o código introduza falhas críticas antes mesmo de chegar ao ambiente de teste.
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Segurança contêiner – imagem e runtime</h2>
+            </div>
+
+            <p>
+                Empacotar uma aplicação em Docker ou Kubernetes exige proteger tanto a <strong>imagem construída (Build / Registry)</strong> quanto o <strong>ambiente em execução (Runtime)</strong>, evitando que pacotes vulneráveis ou privilégios excessivos comprometam o cluster.
+            </p>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Camada de Proteção</th>
+                            <th>Riscos Principais</th>
+                            <th>Controles Práticos de Segurança</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Imagem (Build &amp; Registry)</strong></td>
+                            <td>Imagens base inchadas com CVEs conhecidos, uso da tag mutável <code>:latest</code>, chaves embutidas em camadas do Dockerfile.</td>
+                            <td>
+                                &bull; Usar imagens minimalistas/<em>Distroless</em> e tags fixas/digest.<br>
+                                &bull; Varredura automática de vulnerabilidades na imagem (ex.: <strong>Trivy</strong>, Grype) antes do push ao registry.<br>
+                                &bull; Assinatura e verificação de integridade de imagens.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Runtime (Execução no Host / K8s)</strong></td>
+                            <td>Contêiner rodando como <code>root</code>, sistema de arquivos gravável sem necessidade, acesso irrestrito a recursos do kernel ou segredos vazados.</td>
+                            <td>
+                                &bull; Definir <code>USER nonroot</code> (ou <code>runAsNonRoot: true</code> no Kubernetes).<br>
+                                &bull; Configurar <code>readOnlyRootFilesystem: true</code> e remover <em>capabilities</em> Linux desnecessárias.<br>
+                                &bull; Aplicar limites de CPU/memória e políticas de rede (<em>NetworkPolicies</em>).
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Defesa em Profundidade</span>
+                Mesmo que uma vulnerabilidade zero-day na aplicação seja explorada em produção, rodar o contêiner sem privilégios de <code>root</code>, sem shell (<em>Distroless</em>) e com sistema de arquivos somente leitura limita drasticamente o raio de ação de um invasor.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>DAST + IaC Scanning</h2>
+            </div>
+
+            <p>
+                Para fechar a cobertura de segurança ao longo da esteira CI/CD, combinamos a verificação da infraestrutura declarativa antes do provisionamento (<strong>IaC Scanning</strong>) com testes dinâmicos contra a aplicação já em execução no ambiente de homologação (<strong>DAST</strong>).
+            </p>
+
+            <h3>IaC Scanning (Varredura de Infraestrutura como Código)</h3>
+            <p>
+                Ferramentas como <strong>Checkov</strong>, <strong>tfsec / Trivy</strong> e <strong>KICS</strong> analisam arquivos Terraform, Dockerfiles e manifestos Kubernetes antes do <code>apply</code>, detectando configurações inseguras — como buckets públicos, grupos de segurança com porta <code>22</code> aberta para <code>0.0.0.0/0</code>, bancos sem criptografia em repouso ou Pods privilegiados.
+            </p>
+
+            <h3>DAST (Dynamic Application Security Testing)</h3>
+            <p>
+                Diferente do SAST (caixa-branca, que lê o código parado), o <strong>DAST</strong> (caixa-preta, como <strong>OWASP ZAP</strong>) interage com a aplicação <strong>rodando em ambiente de teste/staging</strong> por meio de requisições HTTP/API reais, detectando falhas que só aparecem em tempo de execução — como cabeçalhos de segurança ausentes, falhas de autenticação/sessão, CORS mal configurado e injeções em rotas expostas.
+            </p>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Prática</th>
+                            <th>Momento no Pipeline</th>
+                            <th>Alvo Analisado</th>
+                            <th>Exemplos de Ferramentas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>SAST</strong></td>
+                            <td>Commit / Pull Request</td>
+                            <td>Código-fonte estático</td>
+                            <td>SonarQube, Bandit, Semgrep, CodeQL</td>
+                        </tr>
+                        <tr>
+                            <td><strong>IaC Scanning</strong></td>
+                            <td>Pull Request / Pré-Deploy</td>
+                            <td>Terraform (.tf), YAML Kubernetes, Dockerfile</td>
+                            <td>Checkov, Trivy, KICS</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Container Scan</strong></td>
+                            <td>Build da Imagem</td>
+                            <td>Camadas, pacotes e bibliotecas do contêiner</td>
+                            <td>Trivy, Grype</td>
+                        </tr>
+                        <tr>
+                            <td><strong>DAST</strong></td>
+                            <td>Pós-Deploy em Staging</td>
+                            <td>Aplicação e APIs em execução</td>
+                            <td>OWASP ZAP, Nuclei</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Fechamento da Disciplina</span>
+                Ao longo dos quatro bimestres, percorremos a jornada completa da engenharia de software moderna: dos fundamentos e modelos de ciclo de vida às metodologias ágeis, passando por CI/CD, automação de infraestrutura com Terraform, contêineres com Docker e Kubernetes, confiabilidade orientada por SLOs/Error Budgets e segurança contínua com DevSecOps.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 26</h3>
+            <p>Conclua os estudos do 4º Bimestre resolvendo as questões abaixo:</p>
+            
+            <ol>
+                <li>
+                    <strong>Shift-Left Security e SAST:</strong> Explique o conceito de <em>Shift-Left Security</em> e descreva como integrar uma ferramenta de <strong>SAST</strong> (como SonarQube ou Bandit) no fluxo de <em>Pull Request</em> reduz o custo de correção de vulnerabilidades.
+                </li>
+                <li>
+                    <strong>Segurança de Imagem vs. Runtime em Contêineres:</strong> Cite <strong>uma boa prática</strong> aplicada na construção da imagem de contêiner e <strong>uma boa prática</strong> aplicada na configuração de execução (<em>runtime</em>) para reduzir riscos em produção.
+                </li>
+                <li>
+                    <strong>SAST vs. DAST:</strong> Qual é a principal diferença entre <strong>SAST</strong> e <strong>DAST</strong> quanto à forma como analisam a aplicação e ao momento do pipeline em que cada um costuma ser executado?
+                </li>
+                <li>
+                    <strong>IaC Scanning na Prática:</strong> Dê um exemplo de falha de configuração em arquivos Terraform ou manifestos Kubernetes que pode ser bloqueada automaticamente por uma ferramenta de <em>IaC Scanning</em> antes de chegar ao ambiente de nuvem.
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana25.html">&larr; Anterior: Semana 25</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="index.html">Voltar ao Índice do 4º Bimestre &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 3: Introdução ao Manifesto Ágil e seus Princípios - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">1º Bimestre &bull; Semana 3 (S3)</span>
+            <h1>Introdução ao Manifesto Ágil e seus Princípios</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="index.html" class="active">1º Bimestre</a>
+                <a href="2b/index.html">2º Bimestre</a>
+                <a href="3b/index.html">3º Bimestre</a>
+                <a href="4b/index.html">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana2.html">&larr; Anterior: Semana 2</a>
+            <span><strong>Semana 3 de 7</strong></span>
+            <a href="semana4.html">Próxima: Semana 4 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: O que é o Manifesto Ágil?</a></li>
+                <li><a href="#aula2">Aula 2: Os doze princípios ágeis</a></li>
+                <li><a href="#aula3">Aula 3: Valores ágeis na prática</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>O que é o Manifesto Ágil?</h2>
+            </div>
+
+            <p>
+                Durante as décadas de 1970, 1980 e 1990, grande parte da indústria de software buscou inspiração na engenharia civil e na manufatura tradicional para organizar seus projetos. Surgiram modelos sequenciais rígidos — como o modelo em <strong>Cascata (<em>Waterfall</em>)</strong> — nos quais cada fase (levantamento, projeto, codificação, testes e implantação) precisava ser totalmente concluída e documentada antes de passar para a próxima.
+            </p>
+
+            <p>
+                Na prática, esse rigor excessivo gerava problemas recorrentes: projetos levavam anos para entregar algo funcional, documentos extensos ficavam desatualizados antes mesmo de o código começar a ser escrito e, quando o cliente finalmente via o sistema pronto, o mercado ou as necessidades do negócio já haviam mudado.
+            </p>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Contexto Histórico: Fevereiro de 2001</span>
+                Em fevereiro de 2001, 17 profissionais e pesquisadores de desenvolvimento de software reuniram-se em uma estação de esqui em Snowbird, no estado de Utah (EUA), para discutir abordagens leves, iterativas e adaptativas que já vinham obtendo sucesso em campo (como Scrum, Extreme Programming - XP, Crystal e Feature-Driven Development). Dessa reunião nasceu o <strong>Manifesto para o Desenvolvimento Ágil de Software</strong> (<em>Manifesto Ágil</em>), estabelecendo uma mentalidade (<em>mindset</em>) centrada em pessoas, colaboração e entrega contínua de valor.
+            </div>
+
+            <h3>Os Quatro Valores do Manifesto Ágil</h3>
+            <p>
+                O coração do Manifesto Ágil é composto por quatro comparações fundamentais. Elas não afirmam que os itens da direita não tenham importância, mas sim que <strong>os itens da esquerda têm maior valor</strong> quando precisamos tomar decisões no dia a dia de um projeto:
+            </p>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Valor Ágil (Maior Ênfase)</th>
+                            <th>Em detrimento de (Menor Ênfase)</th>
+                            <th>O que isso significa na prática?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Indivíduos e interações</strong></td>
+                            <td>Processos e ferramentas</td>
+                            <td>Ferramentas e processos apoiam o trabalho, mas não substituem comunicação aberta, empatia e colaboração entre pessoas.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Software em funcionamento</strong></td>
+                            <td>Documentação abrangente</td>
+                            <td>Documentação útil é importante, mas o objetivo principal é entregar software real, testado e funcionando para o usuário.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Colaboração com o cliente</strong></td>
+                            <td>Negociação de contratos</td>
+                            <td>Em vez de tratar o cliente apenas à distância por meio de aditivos contratuais rígidos, a equipe trabalha junto dele ao longo do projeto.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Responder a mudanças</strong></td>
+                            <td>Seguir um plano inicial</td>
+                            <td>Planejar é necessário, mas adaptar o rumo diante de novas descobertas ou mudanças de cenário gera mais valor do que insistir num plano obsoleto.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Agilidade é Metodologia ou Mentalidade (<em>Mindset</em>)?</h3>
+            <p>
+                Um equívoco frequente é tratar "Ágil" como sinônimo de um método específico ou de uma ferramenta de gestão de tarefas. Na verdade, o Manifesto Ágil define uma <strong>filosofia e um conjunto de valores e princípios</strong>. Sobre essa base, surgem <em>frameworks</em> e práticas operacionais — como <strong>Scrum</strong>, <strong>Kanban</strong> e <strong>XP</strong> — que ajudam as equipes a aplicar a agilidade no cotidiano.
+            </p>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo Prático: Cascata vs. Abordagem Iterativa</span>
+                Em um projeto tradicional de um portal de matrículas escolares, a equipe passaria 4 meses escrevendo um documento de 180 páginas de requisitos antes de programar qualquer tela. Na abordagem ágil, já nas primeiras semanas a equipe entrega um protótipo funcional básico (ex.: consulta de vagas e pré-cadastro), coleta o feedback real da secretaria e dos pais, e evolui o sistema em ciclos curtos (<em>iterações</em>).
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Os doze princípios ágeis</h2>
+            </div>
+
+            <p>
+                Para desdobrar os quatro valores em diretrizes operacionais mais concretas, o Manifesto Ágil estabeleceu <strong>doze princípios</strong>. Eles orientam desde o relacionamento com o cliente até a organização da equipe e a qualidade técnica do código.
+            </p>
+
+            <h3>1. Satisfação do Cliente e Entrega Contínua</h3>
+            <ul>
+                <li><strong>Princípio 1 — Prioridade máxima:</strong> Nossa maior prioridade é satisfazer o cliente através da entrega contínua e adiantada de software com valor agregado.</li>
+                <li><strong>Princípio 3 — Entregas frequentes:</strong> Entregar frequentemente software funcionando, de poucas semanas a poucos meses, com preferência à menor escala de tempo.</li>
+            </ul>
+
+            <h3>2. Adaptação às Mudanças e Colaboração</h3>
+            <ul>
+                <li><strong>Princípio 2 — Acolher mudanças:</strong> Mudanças nos requisitos são bem-vindas, mesmo tardiamente no desenvolvimento. Processos ágeis tiram vantagem das mudanças para a vantagem competitiva do cliente.</li>
+                <li><strong>Princípio 4 — Trabalho conjunto:</strong> Pessoas de negócios e desenvolvedores devem trabalhar diariamente em conjunto por todo o projeto.</li>
+            </ul>
+
+            <h3>3. Motivação, Confiança e Comunicação</h3>
+            <ul>
+                <li><strong>Princípio 5 — Equipes motivadas:</strong> Construir projetos em torno de indivíduos motivados. Dar a eles o ambiente e o suporte de que precisam e confiar neles para fazer o trabalho.</li>
+                <li><strong>Princípio 6 — Comunicação face a face:</strong> O método mais eficiente e eficaz de transmitir informações para e por dentro de uma equipe de desenvolvimento é através de conversa face a face.</li>
+            </ul>
+
+            <h3>4. Progresso Real, Excelência Técnica e Sustentabilidade</h3>
+            <ul>
+                <li><strong>Princípio 7 — Medida de progresso:</strong> Software funcionando é a medida primária de progresso.</li>
+                <li><strong>Princípio 8 — Ritmo sustentável:</strong> Processos ágeis promovem desenvolvimento sustentável. Os patrocinadores, desenvolvedores e usuários devem ser capazes de manter um ritmo constante indefinidamente.</li>
+                <li><strong>Princípio 9 — Excelência técnica:</strong> Contínua atenção à excelência técnica e ao bom design aumenta a agilidade.</li>
+            </ul>
+
+            <h3>5. Simplicidade, Auto-organização e Melhoria Contínua</h3>
+            <ul>
+                <li><strong>Princípio 10 — Simplicidade:</strong> Simplicidade — a arte de maximizar a quantidade de trabalho não realizado — é essencial.</li>
+                <li><strong>Princípio 11 — Equipes auto-organizáveis:</strong> As melhores arquiteturas, requisitos e designs emergem de equipes auto-organizáveis.</li>
+                <li><strong>Princípio 12 — Reflexão e ajuste:</strong> Em intervalos regulares, a equipe reflete sobre como se tornar mais eficaz, então refina e ajusta seu comportamento de acordo.</li>
+            </ul>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Destaque: "A arte de maximizar a quantidade de trabalho não realizado"</span>
+                O <strong>Princípio 10 (Simplicidade)</strong> costuma surpreender quem está começando. Ele significa evitar construir funcionalidades especulativas ("vai que um dia alguém pede...") antes de validar se há necessidade real. Cada linha de código extra que não gera valor imediato aumenta a complexidade, o tempo de manutenção e a chance de bugs.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Valores ágeis na prática</h2>
+            </div>
+
+            <p>
+                Conhecer os valores e princípios do Manifesto Ágil é apenas o primeiro passo. O verdadeiro desafio de um profissional de tecnologia é aplicá-los em situações reais do dia a dia — muitas vezes sob pressão de prazos, orçamento limitado ou divergências entre pessoas.
+            </p>
+
+            <h3>Como os Valores se Traduzem em Práticas Cotidianas</h3>
+            <ul>
+                <li><strong>Indivíduos e interações &gt; Processos e ferramentas:</strong> Em vez de abrir cinco chamados formais e esperar dias por resposta para alinhar um detalhe de tela, o desenvolvedor, o designer e o PO conversam por 10 minutos para resolver a dúvida e registrar a decisão de forma simples.</li>
+                <li><strong>Software em funcionamento &gt; Documentação abrangente:</strong> Em vez de produzir um manual gigantesco antes de testar a ideia, a equipe constrói uma versão funcional enxuta (como um fluxo de cadastro e pedido) e valida com usuários reais. A documentação permanece leve, atualizada e focada no que realmente ajuda a equipe.</li>
+                <li><strong>Colaboração com o cliente &gt; Negociação de contratos:</strong> O cliente participa de revisões periódicas das entregas, ajuda a repriorizar o que vem em seguida conforme aprende com o uso do sistema e colabora para ajustar o escopo de forma transparente.</li>
+                <li><strong>Responder a mudanças &gt; Seguir um plano inicial:</strong> Se uma nova regra fiscal surgir no meio do bimestre ou se os usuários mostrarem que uma funcionalidade prevista não resolve o problema principal, a equipe reavalia as prioridades da próxima iteração em vez de executar cegamente um plano desatualizado.</li>
+            </ul>
+
+            <h3>Mitos Comuns sobre Metodologias Ágeis</h3>
+            <p>
+                A popularização do termo "Ágil" também trouxe distorções. É importante diferenciar agilidade real de improviso:
+            </p>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mito Comum</th>
+                            <th>Realidade na Engenharia de Software</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>"Ágil significa não ter planejamento nem documentação."</strong></td>
+                            <td>Ágil não é bagunça. Há planejamento contínuo (em ciclos curtos e de longo prazo) e documentação na medida certa — suficiente para alinhar a equipe e manter o sistema sustentável.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>"Ágil significa aceitar qualquer mudança a qualquer hora sem custo."</strong></td>
+                            <td>Mudanças são bem-vindas, mas sempre avaliadas quanto a prioridade, esforço e impacto. Dentro de uma iteração em andamento, a equipe busca proteger o foco para concluir o que foi assumido.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>"Ágil é só para equipes de software."</strong></td>
+                            <td>Embora tenha nascido no desenvolvimento de software, sua mentalidade iterativa, colaborativa e focada em valor é aplicada hoje em diversas áreas — inclusive na educação, gestão de projetos e operações.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>"Ágil significa trabalhar mais rápido ou fazer hora extra."</strong></td>
+                            <td>Ao contrário: o Princípio 8 defende <strong>ritmo sustentável</strong>. Ganha-se velocidade de entrega eliminando retrabalho, gargalos e funcionalidades desnecessárias, não esgotando a equipe.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Estudo de Caso: Aplicativo de Controle de Estoque e Pedidos</span>
+                Uma equipe está desenvolvendo um sistema de pedidos para uma distribuidora. Na primeira entrega (após 2 semanas), o sistema permite cadastrar produtos, registrar clientes e lançar pedidos simples. O dono da distribuidora testa no dia a dia e percebe que os vendedores precisam consultar rapidamente o saldo disponível antes de fechar um pedido no telefone. Em vez de esperar o fim de um projeto de 6 meses para descobrir isso, a equipe prioriza a consulta de saldo em tempo real para a próxima entrega, mantendo o produto alinhado às necessidades reais do negócio.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 3</h3>
+            <p>Responda às questões abaixo aplicando os valores e princípios do Manifesto Ágil:</p>
+            
+            <ol>
+                <li>
+                    <strong>Interpretação dos Quatro Valores:</strong> Explique o que significa a frase <em>"Indivíduos e interações mais que processos e ferramentas"</em>. Isso quer dizer que ferramentas (como Git, Jira, Trello ou editores de código) e processos são inúteis? Justifique.
+                </li>
+                <li>
+                    <strong>Situação-Problema (Responder a Mudanças vs. Plano Inicial):</strong> Durante o desenvolvimento de um sistema de agendamento para barbearias, o proprietário descobre que muitos clientes faltam sem avisar e pede para incluir confirmação automática via mensagem no dia anterior, mesmo que isso não estivesse no plano inicial de 3 meses. Como uma equipe alinhada aos valores ágeis deve lidar com essa solicitação?
+                </li>
+                <li>
+                    <strong>Conectando aos 12 Princípios:</strong> Leia cada situação abaixo e identifique qual(is) princípio(s) ágil(eis) melhor se aplica(m) a ela, explicando brevemente por quê:
+                    <ul>
+                        <li>a) A equipe decide não criar um módulo complexo de exportação de relatórios em 10 formatos diferentes agora, pois o cliente precisa apenas de uma visualização simples na tela para começar a operar.</li>
+                        <li>b) Ao final de cada ciclo de duas semanas, o time reúne-se por 30 minutos para analisar o que funcionou bem, o que gerou atrasos e quais ajustes fazer no próximo ciclo.</li>
+                        <li>c) Em vez de entregar o sistema inteiro apenas no final do semestre, a equipe coloca em uso a cada duas semanas pequenas partes prontas e testadas.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Desconstruindo Mitos:</strong> Escolha um dos mitos apresentados na Aula 3 (por exemplo: <em>"Ágil significa não ter documentação"</em> ou <em>"Ágil significa fazer hora extra"</em>) e redija um parágrafo explicando por que essa visão está equivocada.
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana2.html">&larr; Anterior: Semana 2</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="semana4.html">Próxima: Semana 4 &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

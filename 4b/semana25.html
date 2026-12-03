@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 25: SRE, SLI/SLO e Error Budget - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">4º Bimestre &bull; Semana 25 (S25)</span>
+            <h1>SRE, SLI/SLO e Error Budget</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="../index.html">1º Bimestre</a>
+                <a href="../2b/index.html">2º Bimestre</a>
+                <a href="../3b/index.html">3º Bimestre</a>
+                <a href="index.html" class="active">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana24.html">&larr; Anterior: Semana 24</a>
+            <span><strong>Semana 25 de 26</strong></span>
+            <a href="semana26.html">Próxima: Semana 26 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: Papel do SRE e redução de Toil</a></li>
+                <li><a href="#aula2">Aula 2: SLI/SLO na prática</a></li>
+                <li><a href="#aula3">Aula 3: Error Budget Policy</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>Papel do SRE e redução de Toil</h2>
+            </div>
+
+            <p>
+                A engenharia de confiabilidade de sites — <strong>SRE (<em>Site Reliability Engineering</em>)</strong>, popularizada pelo Google — aplica princípios de engenharia de software a problemas de operação, escalabilidade e confiabilidade de sistemas em produção. Em vez de tratar a operação apenas como atendimento manual de incidentes e tarefas repetitivas, o SRE busca automatizar, medir e melhorar continuamente a saúde dos serviços.
+            </p>
+
+            <h3>O que é Toil e por que Reduzi-lo?</h3>
+            <p>
+                No vocabulário SRE, <strong>Toil</strong> é o trabalho operacional associado a serviços em produção que é <strong>manual, repetitivo, automatizável, tático, sem valor duradouro</strong> e que cresce de forma linear (ou pior) conforme o serviço cresce — como reiniciar manualmente um processo travado toda madrugada, aprovar certificados na mão ou copiar arquivos por SSH.
+            </p>
+            <ul>
+                <li><strong>Não é todo trabalho operacional:</strong> Responder a um incidente inédito de arquitetura ou projetar uma nova automação envolve raciocínio e melhoria estrutural, não é <em>toil</em>.</li>
+                <li><strong>Regra prática de equilíbrio:</strong> Equipes de SRE costumam limitar o tempo gasto em <em>toil</em> (por exemplo, a menos de 50% do tempo) para reservar capacidade para engenharia, automação e redução de dívida operacional.</li>
+                <li><strong>Post-mortems sem culpa (<em>Blameless Post-mortems</em>):</strong> Após incidentes relevantes, foca-se nas causas sistêmicas, falhas de processo ou ausência de automação — nunca na punição individual — para gerar ações preventivas concretas.</li>
+            </ul>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Automação com Propósito</span>
+                Automatizar uma tarefa não elimina o trabalho operacional sozinha: é preciso eliminar causas recorrentes de falha, tornar o comportamento previsível e manter a automação documentada e testada.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>SLI/SLO na prática</h2>
+            </div>
+
+            <p>
+                Buscar <strong>100% de confiabilidade</strong> em sistemas reais costuma ser tecnicamente inviável e financeiramente proibitivo, além de travar a evolução do produto. Para tomar decisões objetivas sobre confiabilidade, o SRE trabalha com <strong>SLIs</strong>, <strong>SLOs</strong> e <strong>SLAs</strong>.
+            </p>
+
+            <h3>Definições Essenciais</h3>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Termo</th>
+                            <th>Significado</th>
+                            <th>Exemplo Prático em um Serviço Web</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>SLI (<em>Service Level Indicator</em>)</strong></td>
+                            <td>Métrica quantitativa específica que mede um aspecto do nível de serviço entregue ao usuário.</td>
+                            <td>Proporção de requisições HTTP <code>GET /pedidos</code> bem-sucedidas (status 2xx) que responderam em menos de 300 ms.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SLO (<em>Service Level Objective</em>)</strong></td>
+                            <td>Meta ou faixa-alvo numérica definida para um SLI ao longo de uma janela de tempo (ex.: 28 ou 30 dias).</td>
+                            <td><strong>99,9%</strong> das requisições válidas devem ser bem-sucedidas e atender à latência alvo em uma janela móvel de 30 dias.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SLA (<em>Service Level Agreement</em>)</strong></td>
+                            <td>Acordo contratual externo (com clientes ou parceiros), frequentemente com consequências comerciais, créditos ou penalidades se descumprido.</td>
+                            <td>Contrato garantindo 99,5% de disponibilidade mensal ao cliente; o SLO interno costuma ser mais exigente (ex.: 99,9%) para dar margem de segurança.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Como Construir um Bom SLI</span>
+                Prefira métricas alinhadas à <strong>experiência real do usuário</strong> (disponibilidade de respostas válidas, latência de requisições, taxa de sucesso de transações ou frescor de dados) em vez de apenas métricas internas isoladas de infraestrutura (como uso isolado de CPU).
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Error Budget Policy</h2>
+            </div>
+
+            <p>
+                Se o <strong>SLO</strong> define o nível de confiabilidade aceitável (por exemplo, <strong>99,9%</strong>), então o complemento desse alvo — <strong>100% - SLO = 0,1% de indisponibilidade ou erro tolerado</strong> na janela observada — é o <strong>Error Budget (Orçamento de Erros)</strong>. Ele transforma confiabilidade em uma moeda compartilhada entre produto/engenharia e operação.
+            </p>
+
+            <h3>Cálculo Simples do Error Budget</h3>
+            <p>
+                Em uma janela de <strong>30 dias</strong> (<code>30 &times; 24h = 720 horas = 43.200 minutos</code>):
+            </p>
+            <ul>
+                <li>Com um SLO de <strong>99,9%</strong>, o <em>Error Budget</em> permitido é de <strong>0,1%</strong>: <code>0,001 &times; 43.200 min = 43,2 minutos</code> de falha/indisponibilidade na janela de 30 dias.</li>
+                <li>Com um SLO de <strong>99,5%</strong>, o <em>Error Budget</em> é de <strong>0,5%</strong>: <code>0,005 &times; 43.200 min = 216 minutos</code> (3,6 horas) na janela de 30 dias.</li>
+            </ul>
+
+            <h3>Error Budget Policy (Política de Orçamento de Erros)</h3>
+            <p>
+                A <strong>Error Budget Policy</strong> define previamente as regras de governança e decisão de acordo com o saldo restante do orçamento:
+            </p>
+            <ul>
+                <li><strong>Orçamento Saudável (Saldo Positivo):</strong> A equipe tem margem para lançar novas funcionalidades com agilidade, rodar experimentos e evoluir o produto no ritmo planejado.</li>
+                <li><strong>Orçamento Quase Esgotado / Consumido:</strong> Quando o orçamento de erros se esgota antes do fim da janela, ativa-se um protocolo acordado — por exemplo, priorizar estabilidade, observabilidade, correção de falhas e redução de risco antes de novas liberações de alto impacto, até que o orçamento se recupere com o avanço da janela móvel.</li>
+            </ul>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Fim do Conflito "Velocidade vs. Estabilidade"</span>
+                Com <em>SLO</em> e <em>Error Budget</em>, a discussão deixa de ser opinião subjetiva ("acho que estamos entregando devagar" vs. "acho que estamos quebrando tudo") e passa a ser guiada por um acordo transparente sobre quanto risco o produto pode absorver para inovar com segurança.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 25</h3>
+            <p>Resolva as questões abaixo para consolidar SRE, redução de Toil, SLI/SLO e Error Budget:</p>
+            
+            <ol>
+                <li>
+                    <strong>Papel do SRE e Toil:</strong> O que caracteriza o <em>toil</em> em um ambiente de produção e por que equipes de SRE buscam automatizá-lo em vez de apenas contratar mais pessoas para repetir tarefas manuais?
+                </li>
+                <li>
+                    <strong>Diferença entre SLI, SLO e SLA:</strong> Explique com suas palavras a diferença entre <strong>SLI</strong>, <strong>SLO</strong> e <strong>SLA</strong> e dê um exemplo de cada um para uma aplicação de comércio eletrônico.
+                </li>
+                <li>
+                    <strong>Cálculo de Error Budget:</strong> Considerando uma janela de <strong>30 dias</strong> (<code>43.200 minutos</code>), calcule quanto tempo total de falha/indisponibilidade corresponde ao <em>Error Budget</em> de um serviço com <strong>SLO de 99,9%</strong> e compare com um serviço com <strong>SLO de 99,99%</strong>.
+                </li>
+                <li>
+                    <strong>Error Budget Policy:</strong> Imagine que um serviço com SLO de 99,9% já consumiu praticamente todo o seu <em>Error Budget</em> na segunda semana do mês após dois deploys problemáticos. Como uma <em>Error Budget Policy</em> ajuda a orientar as próximas decisões de release do time?
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana24.html">&larr; Anterior: Semana 24</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="semana26.html">Próxima: Semana 26 &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

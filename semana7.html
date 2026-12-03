@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 7: Gerenciamento de Mudanças em Requisitos - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">1º Bimestre &bull; Semana 7 (S7)</span>
+            <h1>Gerenciamento de Mudanças em Requisitos</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="index.html" class="active">1º Bimestre</a>
+                <a href="2b/index.html">2º Bimestre</a>
+                <a href="3b/index.html">3º Bimestre</a>
+                <a href="4b/index.html">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana6.html">&larr; Anterior: Semana 6</a>
+            <span><strong>Semana 7 de 7 (Conclusão do 1º Bimestre)</strong></span>
+            <a href="index.html">Índice do 1º Bimestre &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: Por que os requisitos mudam?</a></li>
+                <li><a href="#aula2">Aula 2: Processo de controle de mudanças</a></li>
+                <li><a href="#aula3">Aula 3: Avaliação de impacto da mudança</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>Por que os requisitos mudam?</h2>
+            </div>
+
+            <p>
+                Um dos princípios mais conhecidos da Engenharia de Software moderna afirma que <strong>requisitos não são estáticos</strong>. Em praticamente todo projeto real — seja ele desenvolvido em modelo tradicional ou ágil — mais de 40% a 50% dos requisitos sofrem algum tipo de alteração, inclusão ou exclusão entre o início do levantamento e a entrega final.
+            </p>
+
+            <p>
+                Tentar "congelar" completamente os requisitos por meses ou anos geralmente leva ao fracasso: o software fica pronto dentro do contrato antigo, mas já nasce obsoleto diante da realidade da empresa e dos usuários. Por isso, o papel da engenharia não é proibir mudanças, mas sim <strong>compreender suas causas e gerenciá-las de forma disciplinada</strong>.
+            </p>
+
+            <h3>Principais Fontes de Mudança nos Requisitos</h3>
+            <ul>
+                <li><strong>Evolução do Negócio e do Mercado:</strong> A empresa cria novos produtos, muda sua política de preços, precisa reagir a um concorrente ou passa por uma fusão com outra companhia.</li>
+                <li><strong>Mudanças Legais e Regulatórias:</strong> Novas leis tributárias, regras do Banco Central, exigências da LGPD ou normas sanitárias obrigam o software a se adaptar dentro de prazos legais inegociáveis.</li>
+                <li><strong>Amadurecimento do Entendimento do Usuário:</strong> Muitas vezes o cliente só percebe o que realmente precisa (ou o que não funciona bem) depois de visualizar protótipos ou começar a testar as primeiras entregas funcionais.</li>
+                <li><strong>Restrições Técnicas e Evolução Tecnológica:</strong> Uma API de terceiros é descontinuada, um fornecedor de pagamento altera suas regras de integração ou um problema de desempenho exige repensar o fluxo de dados.</li>
+                <li><strong>Conflitos Resolvidos Tardiamente:</strong> Stakeholders de diferentes departamentos chegam a um consenso sobre uma regra de negócio que antes estava indefinida.</li>
+            </ul>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Conceito-Chave: Requisitos Estáveis vs. Requisitos Voláteis</span>
+                Na Engenharia de Requisitos (Sommerville), classificamos os requisitos em dois grupos para facilitar o planejamento da arquitetura:
+                <ul>
+                    <li><strong>Requisitos Estáveis (Duradouros):</strong> Ligados à essência do domínio da organização (ex.: em um sistema escolar, o conceito de aluno, matrícula, turma e histórico escolar muda muito pouco ao longo dos anos).</li>
+                    <li><strong>Requisitos Voláteis (Mutáveis):</strong> Ligados a políticas temporárias, regras promocionais, layout de relatórios governamentais ou integrações externas que mudam com frequência (ex.: regras de cálculo de desconto ou alíquotas de impostos).</li>
+                </ul>
+            </div>
+
+            <h3>O Perigo do <em>Scope Creep</em> (Corrupção ou Aumento Descontrolado de Escopo)</h3>
+            <p>
+                Quando mudanças são aceitas informalmente — por meio de conversas rápidas no corredor, mensagens soltas no WhatsApp ou pedidos diretos ao programador sem registro nem análise — ocorre o fenômeno conhecido como <strong>Scope Creep</strong>. O escopo do projeto cresce silenciosamente, enquanto o prazo e o orçamento permanecem os mesmos, resultando em atrasos, queda na qualidade dos testes e esgotamento da equipe.
+            </p>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Processo de controle de mudanças</h2>
+            </div>
+
+            <p>
+                Para evitar o caos do <em>Scope Creep</em> sem engessar o projeto, as organizações adotam um <strong>Processo de Controle de Mudanças (Change Control Process)</strong>. Ele estabelece um fluxo claro, transparente e rastreável pelo qual toda solicitação de alteração deve passar antes de ser incorporada ao produto.
+            </p>
+
+            <h3>Etapas do Fluxo de Controle de Mudanças</h3>
+            <ol>
+                <li><strong>Solicitação Formal de Mudança (RFC - <em>Request for Change</em>):</strong> O stakeholder ou membro da equipe registra o pedido descrevendo o que deseja alterar, o motivo da mudança e a urgência percebida.</li>
+                <li><strong>Triagem e Análise Preliminar:</strong> O analista ou Product Owner verifica se o pedido faz sentido, se não é duplicado e se já existe algum requisito relacionado na base do projeto.</li>
+                <li><strong>Análise de Impacto Técnico e de Negócio:</strong> A equipe técnica avalia o esforço necessário, os riscos, os módulos afetados e o impacto em cronograma e custos.</li>
+                <li><strong>Tomada de Decisão (Aprovação, Rejeição ou Adiamento):</strong> Com base nos dados da análise de impacto, os responsáveis decidem:
+                    <ul>
+                        <li><em>Aprovar:</em> A mudança entra no plano de trabalho (com ajuste de prazo/custo ou troca de prioridade).</li>
+                        <li><em>Adiar (Backlog Futuro):</em> A ideia é válida, mas ficará para uma versão futura (Fase 2) para não comprometer a entrega atual.</li>
+                        <li><em>Rejeitar:</em> O custo ou risco supera o benefício, ou foge ao objetivo do sistema.</li>
+                    </ul>
+                </li>
+                <li><strong>Atualização da Documentação e Comunicação:</strong> Se aprovada, os documentos de requisitos, protótipos, casos de teste e tarefas são atualizados com controle de versão, e todos os envolvidos são comunicados.</li>
+            </ol>
+
+            <h3>Como Funciona em Projetos Tradicionais vs. Projetos Ágeis?</h3>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspecto</th>
+                            <th>Abordagem Tradicional (Cascata / Preditiva)</th>
+                            <th>Abordagem Ágil (Scrum / Kanban)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Instância de Decisão</strong></td>
+                            <td>Comitê de Controle de Mudanças (<em>CCB - Change Control Board</em>) formado por gerentes, cliente e líderes técnicos.</td>
+                            <td><strong>Product Owner (PO)</strong> em colaboração contínua com stakeholders e o Time de Desenvolvimento.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Artefato Central</strong></td>
+                            <td>Formulário formal de Solicitação de Mudança (RFC) e aditivos de contrato/escopo.</td>
+                            <td><strong>Product Backlog</strong> dinâmico, constantemente refinado e repriorizado.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Quando a mudança entra</strong></td>
+                            <td>Após aprovação formal e replanejamento do cronograma/orçamento da fase.</td>
+                            <td>Entra no <em>Product Backlog</em> e é priorizada para a <strong>próxima Sprint</strong> (protegendo a Sprint em andamento).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Troca de Escopo (Trade-off)</strong></td>
+                            <td>Geralmente exige aumento de prazo ou custo adicional.</td>
+                            <td>Frequentemente usa a troca equivalente: para uma funcionalidade nova entrar agora, outra de menor valor sai da fila.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Controle de Versão e Baseline de Requisitos</span>
+                Em ambientes profissionais, cada versão aprovada do conjunto de requisitos recebe uma identificação de <strong>Baseline</strong> (linha de base, ex.: <code>v1.0</code>, <code>v1.1</code>). Sempre que uma mudança é aprovada, gera-se uma nova versão documentada com histórico de quem solicitou, quando foi aprovada e o que foi alterado, garantindo rastreabilidade completa.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Avaliação de impacto da mudança</h2>
+            </div>
+
+            <p>
+                Nenhuma mudança em software é "apenas uma telinha a mais" ou "só um campo novo no formulário". Um simples campo adicional pode exigir alterações na interface do usuário, validações no front-end, regras na API back-end, novas colunas no banco de dados, migração de dados antigos, ajustes em relatórios e reescrita de testes automatizados.
+            </p>
+
+            <p>
+                A <strong>Avaliação de Impacto (<em>Impact Analysis</em>)</strong> é a atividade técnica que investiga todas as consequências diretas e indiretas de uma proposta de mudança antes de aprová-la.
+            </p>
+
+            <h3>O Papel da Matriz de Rastreabilidade na Análise de Impacto</h3>
+            <p>
+                Para descobrir rapidamente o que será afetado por uma mudança, utilizamos a <strong>Rastreabilidade de Requisitos</strong> — o mapeamento que conecta cada requisito às suas dependências (outros requisitos, tabelas do banco, telas, classes de código e casos de teste). Sem rastreabilidade, a equipe precisa "adivinhar" onde mexer e corre alto risco de quebrar funcionalidades existentes.
+            </p>
+
+            <h3>Dimensões Avaliadas na Análise de Impacto</h3>
+            <ul>
+                <li><strong>Impacto Técnico e Arquitetural:</strong> Quais módulos, APIs, tabelas do banco de dados e integrações externas precisarão ser modificados ou refatorados?</li>
+                <li><strong>Impacto em Outros Requisitos:</strong> A mudança contradiz ou altera o comportamento de algum requisito já aprovado ou já desenvolvido?</li>
+                <li><strong>Impacto em Esforço e Cronograma:</strong> Quantas horas ou dias de desenvolvimento, design e testes serão necessários? A data de entrega será afetada?</li>
+                <li><strong>Impacto Financeiro (Custo):</strong> Haverá custo extra de horas de equipe, licenças de software, infraestrutura em nuvem ou serviços de terceiros?</li>
+                <li><strong>Impacto na Qualidade e Riscos:</strong> Qual a chance de essa alteração introduzir regressões (bugs) em módulos críticos que já estavam estáveis?</li>
+            </ul>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Estudo de Caso Prático: Solicitação de Mudança em Sistema de E-commerce</span>
+                <strong>Solicitação (RFC-014):</strong> O setor comercial pede para permitir que o cliente utilize <strong>dois cartões de crédito diferentes</strong> para pagar uma mesma compra (hoje o sistema aceita apenas 1 cartão por pedido).<br><br>
+                <strong>Resultado da Avaliação de Impacto:</strong>
+                <ul>
+                    <li><strong>Requisitos afetados:</strong> <code>RF12</code> (Checkout), <code>RF15</code> (Estorno/Cancelamento parcial) e <code>RF18</code> (Relatório de conciliação financeira).</li>
+                    <li><strong>Banco de Dados e Back-end:</strong> A tabela <code>pagamentos</code> precisará mudar de relacionamento 1:1 para 1:N com a tabela <code>pedidos</code>, além de tratar o caso em que o 1º cartão é aprovado e o 2º é recusado.</li>
+                    <li><strong>Testes:</strong> Necessidade de criar 12 novos casos de teste e reexecutar toda a bateria de regressão do módulo financeiro.</li>
+                    <li><strong>Esforço estimado:</strong> 48 horas de desenvolvimento + 16 horas de QA (impacto de +1,5 semana no cronograma).</li>
+                    <li><strong>Decisão tomada:</strong> Em vez de atrasar o lançamento da loja na próxima sexta-feira, o Product Owner aprova a mudança para a <strong>Release 1.1</strong> (duas semanas após o lançamento), mantendo o prazo original protegido.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 7</h3>
+            <p>Resolva as questões abaixo para encerrar os estudos do 1º Bimestre:</p>
+            
+            <ol>
+                <li>
+                    <strong>Causas de Mudança e Scope Creep:</strong> Explique o que é <em>Scope Creep</em> e por que aceitar pedidos de alteração diretamente por mensagens informais (sem registro nem análise) coloca em risco o prazo e a qualidade de um projeto de software.
+                </li>
+                <li>
+                    <strong>Requisitos Estáveis vs. Voláteis:</strong> Considere um <strong>Sistema de Gestão de Academia</strong> (cadastro de alunos, planos mensais/anuais, controle de catraca, fichas de treino e promoções sazonais). Cite <strong>dois exemplos de requisitos estáveis</strong> e <strong>dois exemplos de requisitos voláteis</strong> nesse sistema, justificando sua classificação.
+                </li>
+                <li>
+                    <strong>Fluxo de Controle de Mudanças:</strong> Ordene e explique com suas palavras as etapas essenciais que uma solicitação de mudança deve percorrer desde o momento em que o cliente pede uma alteração até a atualização da documentação da equipe.
+                </li>
+                <li>
+                    <strong>Análise de Impacto na Prática:</strong> Você faz parte da equipe de um <strong>Sistema de Biblioteca Escolar</strong> que já está em fase final de testes. A direção da escola solicita a seguinte mudança: <em>"Queremos que alunos do 3º ano do Ensino Médio possam pegar até 5 livros simultaneamente, enquanto alunos do 1º e 2º anos continuam com o limite de 2 livros."</em>
+                    <ul>
+                        <li>a) Quais partes do sistema (telas, regras de negócio, banco de dados, testes) serão impactadas por essa alteração?</li>
+                        <li>b) Qual decisão você recomendaria como responsável pelo produto (aprovar imediatamente, adiar para após a entrega inicial ou rejeitar) e por quê?</li>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana6.html">&larr; Anterior: Semana 6</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="index.html">Voltar ao Índice do 1º Bimestre &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 13: Métricas Ágeis (Velocity, Burndown, Cumulative Flow) - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">2º Bimestre &bull; Semana 13 (S13)</span>
+            <h1>Métricas Ágeis (Velocity, Burndown, Cumulative Flow)</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="../index.html">1º Bimestre</a>
+                <a href="index.html" class="active">2º Bimestre</a>
+                <a href="../3b/index.html">3º Bimestre</a>
+                <a href="../4b/index.html">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana12.html">&larr; Anterior: Semana 12</a>
+            <span><strong>Semana 13 de 14</strong></span>
+            <a href="semana14.html">Próxima: Semana 14 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: Calculando e usando Velocity</a></li>
+                <li><a href="#aula2">Aula 2: Burndown Chart – visibilidade diária (Aula Complementar)</a></li>
+                <li><a href="#aula3">Aula 3: Cumulative Flow Diagram (CFD) (Aula Complementar)</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>Calculando e usando Velocity</h2>
+            </div>
+
+            <p>
+                No desenvolvimento ágil, estimar prazos de entrega sem recorrer a chutes arbitrários exige observar o histórico real de trabalho concluído pelo próprio time. A métrica mais conhecida para planejamento de capacidade em equipes Scrum é a <strong>Velocity (Velocidade)</strong>.
+            </p>
+
+            <p>
+                A <strong>Velocity</strong> mede a quantidade total de trabalho — geralmente expressa em <strong>Story Points</strong> (pontos de história) — que uma equipe consegue concluir integralmente (atendendo à <em>Definição de Pronto</em>) dentro de uma única Sprint.
+            </p>
+
+            <h3>Regras Essenciais para Calcular a Velocity</h3>
+            <ul>
+                <li><strong>Apenas o que está 100% Pronto Conta:</strong> Se uma história estimada em 8 pontos está 90% codificada ao final da Sprint, mas ainda não foi testada nem aprovada conforme a <em>Definition of Done</em>, ela contabiliza <strong>0 pontos</strong> naquela Sprint (sendo concluída e contabilizada apenas na Sprint em que ficar realmente pronta).</li>
+                <li><strong>Uso da Média Histórica:</strong> Uma única Sprint pode variar por feriados, férias ou imprevistos técnicos. Por isso, usamos a <strong>média das últimas 3 a 5 Sprints</strong> para planejar a capacidade da próxima iteração e projetar releases.</li>
+                <li><strong>Métrica Exclusiva de Cada Time:</strong> Story Points são relativos ao contexto, maturidade e domínio técnico de cada equipe. Comparar a Velocity do Time A (45 pontos) com a do Time B (28 pontos) não faz sentido e gera inflação artificial de estimativas.</li>
+            </ul>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo Prático de Cálculo e Previsão de Release</span>
+                Considere o histórico das 4 últimas Sprints de um time:
+                <ul>
+                    <li><strong>Sprint 1:</strong> 22 pontos concluídos</li>
+                    <li><strong>Sprint 2:</strong> 26 pontos concluídos</li>
+                    <li><strong>Sprint 3:</strong> 24 pontos concluídos</li>
+                    <li><strong>Sprint 4:</strong> 28 pontos concluídos</li>
+                </ul>
+                <strong>Velocity Média:</strong> <code>(22 + 26 + 24 + 28) / 4 = 100 / 4 = 25 pontos por Sprint</code>.<br>
+                Se o Product Backlog da próxima release possui <strong>100 pontos restantes</strong>, a equipe pode projetar com base em evidências empíricas que precisará de aproximadamente <code>100 / 25 = 4 Sprints</code> para concluir esse escopo (considerando uma faixa de segurança entre 4 e 5 Sprints).
+            </div>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Alerta de Gestão: Não Transforme Velocity em Meta de Cobrança</span>
+                Se a gestão pressionar o time para "aumentar a Velocity todo mês", os desenvolvedores naturalmente passarão a atribuir pontuações maiores às mesmas tarefas (por exemplo, chamar uma tarefa de 3 pontos de 8 pontos). A Velocity serve para <strong>previsibilidade e planejamento sustentável</strong>, jamais para medir desempenho individual ou punir equipes.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3 &bull; Aula Complementar</span>
+                <h2>Burndown Chart – visibilidade diária</h2>
+            </div>
+
+            <p>
+                Enquanto a Velocity olha para o resultado consolidado ao fim de cada Sprint, o <strong>Sprint Burndown Chart (Gráfico de Queima da Sprint)</strong> oferece visibilidade diária sobre o quanto de trabalho ainda falta concluir até o último dia da iteração em andamento.
+            </p>
+
+            <h3>Estrutura do Gráfico Burndown</h3>
+            <ul>
+                <li><strong>Eixo Horizontal (X):</strong> Os dias úteis da Sprint (ex.: Dia 1 ao Dia 10 em uma Sprint de duas semanas).</li>
+                <li><strong>Eixo Vertical (Y):</strong> O esforço ou trabalho restante (em Story Points restantes ou horas de tarefas restantes).</li>
+                <li><strong>Linha Ideal (Referência):</strong> Uma linha diagonal reta que parte do total planejado no Dia 1 e chega a zero no último dia da Sprint, servindo apenas como guia visual de ritmo médio.</li>
+                <li><strong>Linha Real (Progresso Diário):</strong> Atualizada diariamente (geralmente após a <em>Daily Scrum</em>), mostra o saldo efetivo de trabalho ainda aberto.</li>
+            </ul>
+
+            <h3>Como Interpretar Padrões Comuns no Burndown</h3>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Padrão Visual no Gráfico</th>
+                            <th>O que Está Acontecendo na Prática</th>
+                            <th>Ação Recomendada para o Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Platô Horizontal (Linha reta sem cair por vários dias)</strong></td>
+                            <td>As tarefas estão sendo iniciadas, mas nada está sendo concluído por completo (ou há um impedimento bloqueando os testes).</td>
+                            <td>Aplicar foco em terminar o que já começou (<em>"pare de começar e comece a terminar"</em>) e remover bloqueios.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Queda Brusca Apenas no Último Dia (Penhasco)</strong></td>
+                            <td>Histórias grandes demais foram testadas ou integradas todas juntas no final da Sprint, gerando risco alto de estouro de prazo.</td>
+                            <td>Fatiar histórias menores na próxima Sprint e validar continuamente dia após dia.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Linha Sobe no Meio da Sprint</strong></td>
+                            <td>Escopo novo foi adicionado durante a Sprint ou descobriu-se que uma tarefa era muito maior do que o previsto.</td>
+                            <td>Renegociar escopo com o Product Owner para proteger o <em>Sprint Goal</em>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Visualização Conceitual de um Sprint Burndown</span>
+                <pre>
+Pontos Restantes
+ 30 | * (Dia 1)
+ 25 |   \  * (Platô: bloqueio nos testes)
+ 20 |     \   *
+ 15 |       \    *
+ 10 |         \     *
+  5 |           \      *
+  0 +----+----+----+----+----+----
+       D1   D2   D3   D4   D5   D6</pre>
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3 &bull; Aula Complementar</span>
+                <h2>Cumulative Flow Diagram (CFD)</h2>
+            </div>
+
+            <p>
+                O <strong>Cumulative Flow Diagram (CFD — Diagrama de Fluxo Cumulativo)</strong> é uma das ferramentas visuais mais poderosas do Kanban e de equipes ágeis orientadas a fluxo. Enquanto o Burndown foca apenas no que falta terminar dentro de uma Sprint, o CFD mostra <strong>como os itens de trabalho se distribuem ao longo de todas as etapas do processo</strong> ao longo do tempo.
+            </p>
+
+            <h3>Como Ler as Faixas de um CFD</h3>
+            <p>
+                No eixo horizontal temos o <strong>tempo (dias ou semanas)</strong> e no eixo vertical temos o <strong>número acumulado de itens</strong>. Cada faixa colorida representa uma coluna do quadro de trabalho — de baixo para cima, começando pelo estado final:
+            </p>
+            <ol>
+                <li><strong>Faixa Inferior — Concluído (<em>Done</em>):</strong> Representa o total acumulado de entregas finalizadas. Quanto mais íngreme a subida dessa faixa, maior é a vazão (<em>Throughput</em>) do time.</li>
+                <li><strong>Faixas Intermediárias — Em Andamento (<em>In Progress</em>, <em>Code Review</em>, <em>Em Teste</em>):</strong> A altura vertical entre a borda superior e a borda inferior de uma faixa em um determinado dia indica exatamente quantos itens estão parados naquela etapa (<strong>WIP — <em>Work in Progress</em></strong>).</li>
+                <li><strong>Faixa Superior — A Fazer (<em>To Do / Backlog</em>):</strong> Mostra a entrada acumulada de novas demandas no sistema.</li>
+            </ol>
+
+            <h3>Identificando Gargalos Instantaneamente pelo CFD</h3>
+            <ul>
+                <li><strong>Alargamento de uma Faixa Intermediária (efeito "boca de jacaré"):</strong> Se a faixa <em>"Em Teste"</em> fica cada vez mais larga ao longo dos dias enquanto a faixa <em>"Concluído"</em> cresce devagar, existe um <strong>gargalo claro na etapa de testes</strong> — itens chegam mais rápido do que conseguem ser validados.</li>
+                <li><strong>Faixa de <em>Done</em> Horizontal (Estagnada):</strong> Significa que nenhuma entrega foi concluída naquele período, mesmo que outras faixas continuem crescendo.</li>
+                <li><strong>Medição Visual de Lead Time e Cycle Time:</strong> A distância horizontal entre o momento em que um item entra em uma etapa e o momento em que chega a <em>Done</em> revela o tempo médio de atravessamento do fluxo.</li>
+            </ul>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Resumo Comparativo das Três Métricas Ágeis</span>
+                <ul>
+                    <li><strong>Velocity:</strong> Responde <em>"Quanto conseguimos entregar por Sprint em média?"</em> &rarr; Apoia o planejamento de médio prazo e releases.</li>
+                    <li><strong>Burndown Chart:</strong> Responde <em>"Estamos no ritmo certo para concluir a Sprint atual?"</em> &rarr; Apoia o acompanhamento diário da iteração.</li>
+                    <li><strong>Cumulative Flow Diagram (CFD):</strong> Responde <em>"Onde o trabalho está acumulando e qual é a estabilidade do nosso fluxo?"</em> &rarr; Apoia a detecção de gargalos e otimização contínua do processo.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 13</h3>
+            <p>Resolva as questões abaixo aplicando o cálculo e a interpretação das métricas ágeis:</p>
+            
+            <ol>
+                <li>
+                    <strong>Cálculo de Velocity e Previsão:</strong> Uma equipe Scrum obteve os seguintes resultados nas últimas 5 Sprints: Sprint 1 (<code>18 pts</code>), Sprint 2 (<code>20 pts</code>), Sprint 3 (<code>15 pts</code> — houve feriado prolongado), Sprint 4 (<code>22 pts</code>) e Sprint 5 (<code>25 pts</code>). Na Sprint 5, havia também uma história de 5 pontos que ficou 80% pronta, mas não foi testada a tempo.
+                    <ul>
+                        <li>a) Por que a história de 5 pontos inacabada não entrou nos 25 pontos da Sprint 5?</li>
+                        <li>b) Qual é a <strong>Velocity média</strong> da equipe nas 5 Sprints?</li>
+                        <li>c) Se o backlog da próxima entrega tem <strong>120 pontos</strong>, quantas Sprints aproximadamente serão necessárias?</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Leitura do Burndown Chart:</strong> Ao observar o Burndown Chart de uma Sprint de 10 dias no 6º dia, você nota que a linha real permaneceu completamente reta (sem nenhuma queda) nos últimos 4 dias. O que esse padrão indica e o que o time deve fazer na Daily Scrum?
+                </li>
+                <li>
+                    <strong>Identificação de Gargalos com CFD:</strong> Em um <em>Cumulative Flow Diagram</em>, a faixa correspondente à coluna <strong>"Aguardando Revisão / Testes"</strong> está ficando cada vez mais larga ao longo das semanas, enquanto a faixa <strong>"Concluído"</strong> sobe muito lentamente. Qual problema de fluxo esse comportamento visual revela e como a equipe pode agir para equilibrar o processo?
+                </li>
+                <li>
+                    <strong>Uso Ético e Saudável das Métricas:</strong> Explique por que comparar a Velocity de duas equipes diferentes ou usar a Velocity para pressionar desenvolvedores por "mais pontos" destrói a confiabilidade da métrica.
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana12.html">&larr; Anterior: Semana 12</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="semana14.html">Próxima: Semana 14 &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

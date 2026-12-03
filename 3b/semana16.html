@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 16: Manifesto Ágil e Papéis do Scrum - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">3º Bimestre &bull; Semana 16 (S16)</span>
+            <h1>Manifesto Ágil e Papéis do Scrum</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="../index.html">1º Bimestre</a>
+                <a href="../2b/index.html">2º Bimestre</a>
+                <a href="index.html" class="active">3º Bimestre</a>
+                <a href="../4b/index.html">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana15.html">&larr; Anterior: Semana 15</a>
+            <span><strong>Semana 16 de 20</strong></span>
+            <a href="semana17.html">Próxima: Semana 17 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: Valores e princípios do Manifesto Ágil</a></li>
+                <li><a href="#aula2">Aula 2: Papéis Scrum – PO, SM, Dev Team</a></li>
+                <li><a href="#aula3">Aula 3: Dinâmica “Construindo um Produto em Papel”</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>Valores e princípios do Manifesto Ágil</h2>
+            </div>
+
+            <p>
+                Em fevereiro de 2001, dezessete especialistas em desenvolvimento de software reuniram-se em Snowbird (Utah, EUA) para discutir alternativas mais leves, humanas e eficazes aos processos excessivamente burocráticos da década de 1990. Desse encontro nasceu o <strong>Manifesto para o Desenvolvimento Ágil de Software</strong>, estruturado em <strong>4 valores fundamentais</strong> e <strong>12 princípios orientadores</strong>.
+            </p>
+
+            <h3>Os 4 Valores do Manifesto Ágil</h3>
+            <p>
+                O Manifesto não descarta os itens da direita, mas deixa claro que, em caso de conflito ou escolha de prioridade, valorizamos <strong>mais</strong> os itens da esquerda:
+            </p>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Valorizamos MAIS (Foco Ágil)</th>
+                            <th>Do que (Apoio Secundário)</th>
+                            <th>Interpretação Prática no Projeto</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Indivíduos e interações</strong></td>
+                            <td>Processos e ferramentas</td>
+                            <td>Ferramentas apoiam o time, mas conversas diretas e colaboração entre pessoas resolvem problemas reais.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Software em funcionamento</strong></td>
+                            <td>Documentação abrangente</td>
+                            <td>Documentação enxuta é útil, mas o principal indicador de progresso é código testado e funcionando.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Colaboração com o cliente</strong></td>
+                            <td>Negociação de contratos</td>
+                            <td>Parceria contínua para descobrir e ajustar o produto supera disputas rígidas por cláusulas iniciais.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Responder a mudanças</strong></td>
+                            <td>Seguir um plano</td>
+                            <td>Planejar é essencial, mas adaptar o rumo diante de novos aprendizados gera mais valor que insistir em planos obsoletos.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Os 12 Princípios por Trás do Manifesto Ágil (Agrupados por Foco)</h3>
+            <ul>
+                <li><strong>Entrega Contínua e Valor ao Cliente:</strong>
+                    <ul>
+                        <li>Satisfazer o cliente através da entrega contínua e adiantada de software com valor agregado.</li>
+                        <li>Aceitar mudanças de requisitos, mesmo no fim do desenvolvimento, aproveitando-as para vantagem competitiva do cliente.</li>
+                        <li>Entregar frequentemente software funcionando (de poucas semanas a poucos meses, com preferência para escalas menores).</li>
+                        <li>Software em funcionamento é a medida primária de progresso.</li>
+                    </ul>
+                </li>
+                <li><strong>Colaboração, Pessoas e Comunicação:</strong>
+                    <ul>
+                        <li>Pessoas de negócio e desenvolvedores devem trabalhar diariamente em conjunto por todo o projeto.</li>
+                        <li>Construir projetos em torno de indivíduos motivados, dando-lhes o ambiente e o suporte necessários e confiando neles para fazer o trabalho.</li>
+                        <li>O método mais eficiente e eficaz de transmitir informações é a conversa face a face (ou comunicação síncrona direta).</li>
+                    </ul>
+                </li>
+                <li><strong>Sustentabilidade, Excelência Técnica e Reflexão:</strong>
+                    <ul>
+                        <li>Processos ágeis promovem desenvolvimento sustentável: patrocinadores, desenvolvedores e usuários devem ser capazes de manter um ritmo constante indefinidamente.</li>
+                        <li>Atenção contínua à excelência técnica e ao bom design aumenta a agilidade.</li>
+                        <li>Simplicidade — a arte de maximizar a quantidade de trabalho não realizado — é essencial.</li>
+                        <li>As melhores arquiteturas, requisitos e designs emergem de equipes auto-organizáveis.</li>
+                        <li>Em intervalos regulares, a equipe reflete sobre como se tornar mais eficaz e ajusta seu comportamento de acordo.</li>
+                    </ul>
+                </li>
+            </ul>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Papéis Scrum – PO, SM, Dev Team</h2>
+            </div>
+
+            <p>
+                O <strong>Scrum</strong> operacionaliza os valores e princípios ágeis por meio de uma estrutura leve baseada em empirismo (transparência, inspeção e adaptação). Dentro de um <strong>Scrum Team</strong>, não existem hierarquias tradicionais nem subequipes isoladas — há três conjuntos claros de responsabilidades que trabalham juntos em direção ao objetivo do produto.
+            </p>
+
+            <h3>Como os Três Papéis Interagem na Prática</h3>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Papel</th>
+                            <th>Responsabilidades Principais</th>
+                            <th>Armadilhas Comuns (Antipadrões)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Product Owner (PO)</strong></td>
+                            <td>
+                                &bull; Comunicar a Visão e Meta do Produto.<br>
+                                &bull; Criar, refinar e ordenar o Product Backlog.<br>
+                                &bull; Garantir transparência sobre prioridades e valor de negócio.
+                            </td>
+                            <td>
+                                &bull; PO ausente que não tira dúvidas durante a Sprint.<br>
+                                &bull; "PO carteiro" que apenas repassa pedidos sem priorizar.<br>
+                                &bull; Mudar prioridades no meio da Sprint sem negociar.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Scrum Master (SM)</strong></td>
+                            <td>
+                                &bull; Promover o entendimento e a prática eficaz do Scrum.<br>
+                                &bull; Facilitar eventos quando solicitado ou necessário.<br>
+                                &bull; Apoiar a remoção de impedimentos do time.
+                            </td>
+                            <td>
+                                &bull; Atuar como "chefe" que distribui tarefas e cobra horas.<br>
+                                &bull; Servir apenas como "secretário" que agenda reuniões sem melhorar o processo.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dev Team (Developers)</strong></td>
+                            <td>
+                                &bull; Criar o plano da Sprint (Sprint Backlog).<br>
+                                &bull; Assegurar qualidade aderindo à Definição de Pronto (DoD).<br>
+                                &bull; Adaptar o plano diariamente e colaborar entre si.
+                            </td>
+                            <td>
+                                &bull; Trabalhar em silos ("só faço banco", "só faço tela").<br>
+                                &bull; Deixar testes e integração apenas para o último dia.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Sinergia Entre os Papéis</span>
+                Enquanto o <strong>Product Owner</strong> garante que o time esteja construindo <em>a coisa certa</em> (maior valor de negócio), o <strong>Dev Team</strong> garante construir <em>da forma certa</em> (qualidade técnica e entrega funcional), e o <strong>Scrum Master</strong> cuida da saúde do sistema de trabalho para que todos evoluam continuamente.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Dinâmica “Construindo um Produto em Papel”</h2>
+            </div>
+
+            <p>
+                Para vivenciar na prática os valores do Manifesto Ágil e a dinâmica entre <strong>Product Owner</strong>, <strong>Scrum Master</strong> e <strong>Dev Team</strong>, realizaremos a simulação prática <strong>"Construindo um Produto em Papel"</strong> (como um <em>Portal Escolar</em>, <em>Aplicativo de Entregas</em> ou <em>Catálogo Digital</em> confeccionado em folhas A4, cartolina, canetas e post-its).
+            </p>
+
+            <h3>Estrutura e Regras da Simulação</h3>
+            <ol>
+                <li><strong>Organização dos Times (5 min):</strong> Formar grupos de 5 a 7 alunos. Cada grupo define: <strong>1 Product Owner</strong> (recebe as demandas do "cliente/professor" e prioriza o backlog), <strong>1 Scrum Master</strong> (controla o tempo, facilita o quadro Kanban/Scrum e remove bloqueios) e <strong>3 a 5 Developers</strong> (prototipam as telas e fluxos no papel).</li>
+                <li><strong>Construção do Product Backlog (5 min):</strong> O PO recebe uma lista de funcionalidades desejadas (ex.: tela de login, busca de itens, carrinho/reserva, avaliação do usuário, perfil, tema escuro) e as ordena por valor em um mural de post-its.</li>
+                <li><strong>Sprint 1 — Planejamento, Execução e Review (12 min):</strong>
+                    <ul>
+                        <li><em>Planning (2 min):</em> O time escolhe o que cabe na Sprint 1.</li>
+                        <li><em>Execução (7 min):</em> Os Developers desenham e conectam as telas navegáveis em papel seguindo critérios mínimos de qualidade (ex.: título claro, botões legíveis, navegação coerente).</li>
+                        <li><em>Review &amp; Retrospectiva Rápida (3 min):</em> O PO e o "cliente" testam o protótipo em papel, apontam melhorias e o time ajusta sua organização.</li>
+                    </ul>
+                </li>
+                <li><strong>Sprint 2 — Adaptação a Mudança de Escopo (12 min):</strong> O cliente introduz uma mudança inesperada de prioridade (ex.: necessidade urgente de filtro por acessibilidade ou cupom de desconto). O PO reprioriza o backlog e o time executa a Sprint 2 entregando um segundo incremento integrado ao primeiro.</li>
+                <li><strong>Debate Final de Aprendizado (10 min):</strong> Comparação entre o que ocorreu na Sprint 1 e na Sprint 2.</li>
+            </ol>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Pontos de Observação Durante a Dinâmica</span>
+                <ul>
+                    <li>O <strong>PO</strong> ficou acessível para tirar dúvidas dos desenvolvedores enquanto eles desenhavam, ou só olhou no final?</li>
+                    <li>O <strong>Dev Team</strong> dividiu o trabalho para entregar telas completas e navegáveis ou fez pedaços soltos que não se encaixavam na Review?</li>
+                    <li>Como o time reagiu quando o cliente mudou a prioridade na Sprint 2? Houve resistência ou adaptação rápida?</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 16</h3>
+            <p>Resolva as questões abaixo para fixar os fundamentos do Manifesto Ágil e a dinâmica dos papéis Scrum:</p>
+            
+            <ol>
+                <li>
+                    <strong>Interpretação dos 4 Valores Ágeis:</strong> O Manifesto Ágil afirma que valorizamos <em>"Software em funcionamento mais que documentação abrangente"</em> e <em>"Responder a mudanças mais que seguir um plano"</em>. Isso significa que equipes ágeis nunca documentam e nunca planejam? Explique corretamente o sentido da expressão <strong>"mais que"</strong> no Manifesto.
+                </li>
+                <li>
+                    <strong>Relacionando Princípios Ágeis à Prática:</strong> Escolha <strong>dois dos doze princípios</strong> do Manifesto Ágil (como ritmo sustentável, conversa face a face ou excelência técnica) e explique como cada um ajuda a evitar problemas comuns em projetos de software.
+                </li>
+                <li>
+                    <strong>Identificando Antipadrões nos Papéis Scrum:</strong> Em um projeto fictício, o Scrum Master está criando a lista de tarefas técnicas de cada programador e cobrando horários individuais, enquanto o Product Owner está ausente e o time não sabe qual funcionalidade é mais urgente. Quais dois papéis estão sendo distorcidos e como deveriam atuar corretamente?
+                </li>
+                <li>
+                    <strong>Reflexão da Dinâmica “Construindo um Produto em Papel”:</strong> Explique por que fazer entregas curtas com validação imediata do protótipo em papel (Sprint 1 e Sprint 2) permite descobrir falhas de usabilidade e mudanças de prioridade muito mais cedo do que desenhar o sistema inteiro sem mostrar ao cliente.
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana15.html">&larr; Anterior: Semana 15</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="semana17.html">Próxima: Semana 17 &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

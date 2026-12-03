@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 11: Planejamento de Release &amp; Iterações - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">2º Bimestre &bull; Semana 11 (S11)</span>
+            <h1>Planejamento de Release &amp; Iterações</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="../index.html">1º Bimestre</a>
+                <a href="index.html" class="active">2º Bimestre</a>
+                <a href="../3b/index.html">3º Bimestre</a>
+                <a href="../4b/index.html">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana10.html">&larr; Anterior: Semana 10</a>
+            <span><strong>Semana 11 de 14</strong></span>
+            <a href="semana12.html">Próxima: Semana 12 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: Roadmap de produto e release burn-up</a></li>
+                <li><a href="#aula2">Aula 2: Fatiamento do backlog em Sprints</a></li>
+                <li><a href="#aula3">Aula 3: Revisão de Sprint e demonstração de valor</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>Roadmap de produto e release burn-up</h2>
+            </div>
+
+            <p>
+                Um dos maiores mitos sobre métodos ágeis é achar que equipes ágeis não planejam o médio e longo prazo. Na verdade, o planejamento ágil acontece em <strong>múltiplos horizontes (Cebola do Planejamento)</strong>: desde a visão estratégica do produto e o planejamento de <em>releases</em> (versões de entrega), passando pelo planejamento das iterações (Sprints), até o alinhamento diário da equipe.
+            </p>
+
+            <h3>O que é um Roadmap de Produto?</h3>
+            <p>
+                O <strong>Roadmap de Produto (Mapa de Evolução)</strong> é uma ferramenta visual e estratégica que comunica a direção em que o produto está caminhando ao longo dos próximos meses ou trimestres, conectando os objetivos de negócio aos grandes blocos de entrega (épicos, temas ou releases).
+            </p>
+            <p>
+                Diferente de um cronograma rígido estilo Gantt cheio de datas imutáveis e tarefas técnicas minuciosas, um bom roadmap ágil é <strong>orientado a objetivos e resultados</strong>. Ele mostra o <em>"porquê"</em> e o <em>"o quê"</em> em alto nível, mantendo flexibilidade para ajustar detalhes conforme o feedback dos usuários chega.
+            </p>
+
+            <h3>Planejamento de Release e Produto Mínimo Viável (MVP)</h3>
+            <p>
+                Uma <strong>Release (Versão de Entrega)</strong> é um conjunto coerente de funcionalidades que agrega valor real e pode ser disponibilizado aos usuários finais. Em vez de esperar o sistema inteiro ficar 100% pronto para lançar, planejamos releases incrementais:
+            </p>
+            <ul>
+                <li><strong>Release 1 (MVP - Produto Mínimo Viável):</strong> Contém o conjunto enxuto e essencial de recursos que já resolve o problema principal do usuário e permite validar hipóteses no mundo real.</li>
+                <li><strong>Releases Subsequentes (R2, R3...):</strong> Incorporam melhorias de usabilidade, integrações secundárias, relatórios avançados e funcionalidades sugeridas pelos próprios usuários após o uso da primeira versão.</li>
+            </ul>
+
+            <h3>Acompanhando o Progresso com o Gráfico <em>Release Burn-Up</em></h3>
+            <p>
+                Para acompanhar se uma release será entregue dentro do prazo previsto — e visualizar claramente o impacto quando o cliente adiciona novos requisitos no meio do caminho — utilizamos o <strong>Gráfico Release Burn-Up</strong>.
+            </p>
+            <p>
+                Diferente do <em>Burndown</em> (que apenas desce até zero), o <strong>Burn-Up possui duas linhas principais</strong> ao longo das Sprints:
+            </p>
+            <ul>
+                <li><strong>Linha de Escopo Total (Topo):</strong> Mostra o total de pontos/trabalho planejado para a release. Se novos requisitos forem adicionados ao escopo, essa linha <em>sobe</em>, deixando transparente para todos por que a data prevista pode mudar.</li>
+                <li><strong>Linha de Trabalho Concluído (Progresso):</strong> Sobe a cada Sprint conforme as histórias são finalizadas. Projetando sua inclinação média (velocidade), conseguimos prever em qual Sprint as duas linhas vão se encontrar.</li>
+            </ul>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Visualização Conceitual de um Release Burn-Up</span>
+                <pre>
+Pontos
+ 120 |                                  [Escopo aumentou +20 pts!]
+ 100 |  --------------------------------*-------------------------
+  80 |                                              / (Projeção)
+  60 |                                     *-------/
+  40 |                            *-------/  (Trabalho Concluído)
+  20 |                   *-------/
+   0 +----------+--------+--------+--------+--------+--------+----
+              Sp 1     Sp 2     Sp 3     Sp 4     Sp 5     Sp 6</pre>
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Fatiamento do backlog em Sprints</h2>
+            </div>
+
+            <p>
+                Um <strong>Product Backlog</strong> recém-criado costuma conter itens grandes e genéricos chamados de <strong>Épicos</strong> (ex.: <em>"Gerenciar pagamentos online"</em> ou <em>"Controle completo de matrícula escolar"</em>). Um épico não cabe dentro de uma única Sprint de duas semanas e, se for desenvolvido por partes puramente técnicas (ex.: "Sprint 1: só banco de dados; Sprint 2: só telas; Sprint 3: só back-end"), o cliente não consegue testar nem usar nada funcional até o fim.
+            </p>
+
+            <h3>Fatiamento Vertical vs. Fatiamento Horizontal</h3>
+            <p>
+                Na agilidade, praticamos o <strong>Fatiamento Vertical (<em>Vertical Slicing</em>)</strong>: cada história de usuário fatiada atravessa todas as camadas necessárias (interface + regra de negócio + persistência de dados) para entregar uma fatia pequena, porém <strong>completa e funcional</strong> de ponta a ponta.
+            </p>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Abordagem</th>
+                            <th>Como o trabalho é dividido</th>
+                            <th>Consequência na Entrega</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Fatiamento Horizontal (Evitar)</strong></td>
+                            <td>
+                                &bull; Tarefa 1: Criar todas as tabelas SQL.<br>
+                                &bull; Tarefa 2: Criar todas as APIs.<br>
+                                &bull; Tarefa 3: Criar todas as telas HTML/CSS.
+                            </td>
+                            <td>Ao final da Sprint 1, há apenas tabelas vazias no banco — nenhum valor visível ou validável pelo usuário.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fatiamento Vertical (Recomendado)</strong></td>
+                            <td>
+                                &bull; História 1: Buscar produto por nome (tela + API + consulta).<br>
+                                &bull; História 2: Adicionar item ao carrinho.<br>
+                                &bull; História 3: Finalizar pedido com PIX.
+                            </td>
+                            <td>Ao final de cada Sprint, o cliente já pode clicar, testar fluxos reais e dar feedback imediato.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Técnicas Práticas para Fatiar Histórias Grandes</h3>
+            <ul>
+                <li><strong>Por Fluxo de Trabalho (Passos):</strong> Separar etapas sequenciais (ex.: 1. Cadastrar pedido &rarr; 2. Aprovar pedido &rarr; 3. Emitir comprovante).</li>
+                <li><strong>Por Regras de Negócio:</strong> Começar pela regra simples (ex.: pagamento à vista sem desconto) e depois adicionar exceções (ex.: cupons promocionais, parcelamento com juros).</li>
+                <li><strong>Por Variações de Dados ou Perfis:</strong> Primeiro suportar apenas pagamento via PIX; na Sprint seguinte, adicionar cartão de crédito e boleto.</li>
+                <li><strong>Por Operações (CRUD):</strong> Separar <em>Visualizar/Listar</em> (muitas vezes mais urgente) de <em>Cadastrar</em>, <em>Editar</em> e <em>Excluir</em>.</li>
+            </ul>
+
+            <h3>Priorização e Seleção para a Sprint (<em>Sprint Planning</em>)</h3>
+            <p>
+                Com o backlog refinado e fatiado, o Product Owner ordena os itens por <strong>valor de negócio, risco e dependências</strong> (usando técnicas como <em>MoSCoW</em> — Must, Should, Could, Won't — ou matriz de Valor vs. Esforço). Durante a reunião de planejamento da Sprint, a equipe técnica puxa os itens do topo do backlog respeitando sua capacidade histórica (velocidade) e define um <strong>Objetivo da Sprint (<em>Sprint Goal</em>)</strong> claro.
+            </p>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Revisão de Sprint e demonstração de valor</h2>
+            </div>
+
+            <p>
+                Ao final de cada iteração, a equipe realiza a <strong>Revisão da Sprint (<em>Sprint Review</em>)</strong>. Esse evento não é uma mera apresentação de slides de status gerencial nem uma audiência formal de aprovação burocrática: é uma <strong>sessão colaborativa de inspeção do incremento de software funcionando</strong> e adaptação do plano para os próximos ciclos.
+            </p>
+
+            <h3>O que Acontece na Revisão da Sprint?</h3>
+            <ol>
+                <li><strong>Contextualização do Objetivo da Sprint:</strong> O Product Owner e o time relembram qual era a meta daquela iteração, o que foi concluído dentro da <em>Definição de Pronto (Definition of Done)</em> e o que eventualmente não pôde ser finalizado (e por quê).</li>
+                <li><strong>Demonstração Prática (<em>Demo</em>) em Software Real:</strong> Os desenvolvedores demonstram as funcionalidades prontas rodando em ambiente de homologação/produção — clicando nas telas, inserindo dados reais e mostrando os resultados, sem depender de apresentações teóricas.</li>
+                <li><strong>Coleta de Feedback dos Stakeholders:</strong> Usuários convidados, gestores e clientes experimentam ou observam os fluxos, apontam melhorias de usabilidade, identificam novos cenários e validam se o problema está sendo resolvido.</li>
+                <li><strong>Atualização do Product Backlog e Projeções:</strong> Com base no que foi visto e na velocidade alcançada, o Product Owner ajusta prioridades, inclui novas ideias descobertas e revisa as expectativas das próximas releases.</li>
+            </ol>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Importância da Definição de Pronto (DoD - <em>Definition of Done</em>)</span>
+                Na Revisão da Sprint, apenas itens que atendem integralmente à <strong>Definição de Pronto</strong> acordada pela equipe (por exemplo: código revisado, integrado, testado funcionalmente e sem defeitos críticos pendentes) são demonstrados como concluídos. Mostrar funcionalidade "quase pronta" ou cheia de erros mascara o progresso real do projeto.
+            </div>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo Prático: Demonstração de Valor em um Sistema de Biblioteca</span>
+                Na Sprint 2, o objetivo era <em>"Permitir que o bibliotecário registre empréstimos e devoluções com cálculo automático de prazo"</em>. Durante a Sprint Review, a equipe demonstra o fluxo real com leitura de código de barras de um livro. A bibliotecária convidada percebe que, quando um aluno devolve 3 livros de uma vez, ter que clicar em "Nova Devolução" três vezes atrasa a fila no balcão. Esse feedback gera imediatamente uma história de <em>"Devolução em lote"</em> priorizada para a Sprint 3 — gerando valor concreto que dificilmente seria percebido apenas lendo documentos.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 11</h3>
+            <p>Resolva as questões abaixo aplicando os conceitos de roadmap, fatiamento de backlog e revisão de Sprint:</p>
+            
+            <ol>
+                <li>
+                    <strong>Release Burn-Up vs. Burndown:</strong> Explique qual é a principal vantagem de utilizar um gráfico <em>Release Burn-Up</em> (com duas linhas: escopo total e trabalho concluído) quando o cliente solicita a inclusão de novas funcionalidades no meio de um projeto.
+                </li>
+                <li>
+                    <strong>Praticando o Fatiamento Vertical:</strong> Considere o seguinte Épico de um aplicativo de pedidos de restaurante: <em>"Como cliente, quero realizar o pagamento do meu pedido pelo aplicativo"</em>. Fatie esse épico em <strong>3 Histórias de Usuário verticais menores</strong>, ordenando-as da entrega mais simples e essencial (MVP) para as mais avançadas.
+                </li>
+                <li>
+                    <strong>Fatiamento Horizontal vs. Vertical:</strong> Por que dividir uma Sprint em tarefas como <em>"Semana 1: criar todas as tabelas do banco de dados; Semana 2: criar todas as telas sem funcionalidade"</em> prejudica a validação de valor com o cliente?
+                </li>
+                <li>
+                    <strong>Conduzindo uma Sprint Review Eficaz:</strong> Cite <strong>três boas práticas</strong> que tornam a Revisão da Sprint uma verdadeira demonstração de valor e adaptação de produto, em vez de uma reunião burocrática de slides.
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana10.html">&larr; Anterior: Semana 10</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="semana12.html">Próxima: Semana 12 &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

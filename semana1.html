@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 1: Introdução ao Levantamento de Requisitos - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">1º Bimestre &bull; Semana 1 (S1)</span>
+            <h1>Introdução ao Levantamento de Requisitos</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="index.html" class="active">1º Bimestre</a>
+                <a href="2b/index.html">2º Bimestre</a>
+                <a href="3b/index.html">3º Bimestre</a>
+                <a href="4b/index.html">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação de Voltar / Próxima Semana -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="index.html">&larr; Voltar para o Índice do 1º Bimestre</a>
+            <span><strong>Semana 1 de 7</strong></span>
+            <a href="semana2.html">Próxima: Semana 2 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: O que são requisitos de software?</a></li>
+                <li><a href="#aula2">Aula 2: Ciclo de vida do requisito</a></li>
+                <li><a href="#aula3">Aula 3: Tipos de requisitos</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>O que são requisitos de software?</h2>
+            </div>
+
+            <p>
+                Antes de escrever a primeira linha de código, escolher uma linguagem de programação ou desenhar a interface de um aplicativo, a equipe de desenvolvimento precisa responder a uma pergunta fundamental: <strong>"O que exatamente esse sistema precisa fazer e quais problemas ele deve resolver?"</strong>. As respostas estruturadas para essa pergunta formam os <strong>requisitos de software</strong>.
+            </p>
+
+            <p>
+                De acordo com a norma internacional <em>IEEE 610.12</em> e a literatura clássica de Engenharia de Software (como Ian Sommerville e Roger Pressman), um requisito é uma condição ou capacidade necessária a um usuário para resolver um problema ou atingir um objetivo, bem como uma condição ou capacidade que deve ser atendida ou possuída por um sistema para satisfazer um contrato, padrão, especificação ou outro documento formalmente imposto.
+            </p>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Conceito-Chave: A Engenharia de Requisitos</span>
+                A Engenharia de Requisitos (ER) é a disciplina dentro da Engenharia de Software responsável por descobrir, analisar, documentar, validar e gerenciar as necessidades dos envolvidos em um projeto. Ela funciona como uma ponte entre a linguagem de negócios do cliente e a linguagem técnica dos programadores.
+            </div>
+
+            <h3>Por que os requisitos são o alicerce do projeto?</h3>
+            <p>
+                Estudos históricos da área de Tecnologia da Informação (como os relatórios <em>CHAOS Report</em> do Standish Group) demonstram consistentemente que a principal causa de falha, atraso ou estouro de orçamento em projetos de software não é a incapacidade técnica de programar, mas sim a <strong>má definição ou incompreensão dos requisitos</strong>.
+            </p>
+            <p>
+                Quando um requisito é mal compreendido no início, o erro se propaga por todas as etapas seguintes: o banco de dados é modelado de forma incompleta, as telas não atendem ao fluxo de trabalho real do usuário e o código precisa ser refeito. Quanto mais tarde um erro de requisito é descoberto, exponencialmente maior é o custo financeiro e o tempo necessário para corrigi-lo.
+            </p>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fase em que o erro de requisito é detectado</th>
+                            <th>Impacto no Projeto</th>
+                            <th>Custo Relativo de Correção</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Levantamento / Análise</strong></td>
+                            <td>Basta editar o texto da especificação ou ajustar o protótipo antes de programar.</td>
+                            <td><strong>1x</strong> (Baixíssimo)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Projeto / Arquitetura</strong></td>
+                            <td>Exige redesenho de diagramas, tabelas do banco de dados e fluxos de tela.</td>
+                            <td><strong>3x a 6x</strong> (Moderado)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Codificação / Implementação</strong></td>
+                            <td>Desenvolvedores precisam descartar código pronto e reescrever módulos.</td>
+                            <td><strong>10x</strong> (Alto)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Testes de Sistema</strong></td>
+                            <td>Retrabalho em código, banco de dados e reexecução de baterias de testes.</td>
+                            <td><strong>15x a 40x</strong> (Muito Alto)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Produção (Cliente utilizando)</strong></td>
+                            <td>Parada de operação, perda de dados, insatisfação do cliente e manutenção emergencial.</td>
+                            <td><strong>50x a 100x+</strong> (Crítico)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Quem são os Stakeholders (Partes Interessadas)?</h3>
+            <p>
+                Um erro comum de iniciantes é achar que apenas "quem paga pelo sistema" define os requisitos. Na prática, o levantamento envolve diversos <strong>Stakeholders</strong> — qualquer pessoa, grupo ou organização que será afetada direta ou indiretamente pelo software.
+            </p>
+            <ul>
+                <li><strong>Patrocinador / Cliente (Sponsor):</strong> Quem financia o projeto, define objetivos estratégicos e aprova prazos e escopo.</li>
+                <li><strong>Usuários Finais:</strong> As pessoas que vão operar o sistema no dia a dia (ex.: operadores de caixa, professores, enfermeiros, clientes de um e-commerce). Conhecem as dores reais da rotina.</li>
+                <li><strong>Especialistas de Domínio:</strong> Profissionais que conhecem profundamente as regras do negócio ou da legislação (ex.: um contador explicando regras fiscais para um sistema de emissão de notas).</li>
+                <li><strong>Equipe Técnica (Desenvolvedores, Arquitetos, Testadores):</strong> Precisam analisar a viabilidade técnica, segurança, integração com sistemas legados e manutenibilidade.</li>
+                <li><strong>Órgãos Reguladores:</strong> Entidades externas que impõem normas legais (ex.: LGPD - Lei Geral de Proteção de Dados, normas do Banco Central ou ANVISA).</li>
+            </ul>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo Prático: Sistema de Gestão para uma Clínica Odontológica</span>
+                Imagine que você foi contratado para criar um sistema para uma clínica. Se conversar apenas com o <strong>dono da clínica</strong>, ele dirá: <em>"Quero relatórios financeiros mensais e controle de inadimplência"</em>. Se conversar com a <strong>recepcionista</strong>, ela dirá: <em>"Preciso remarcar consultas com dois cliques e enviar lembretes automáticos via WhatsApp"</em>. Já o <strong>dentista</strong> pedirá: <em>"Preciso visualizar o odontograma e o histórico de alergias do paciente antes de iniciar o atendimento"</em>. Todos esses pontos de vista são indispensáveis para o sucesso do sistema.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Ciclo de vida do requisito</h2>
+            </div>
+
+            <p>
+                Requisitos não surgem prontos como uma lista mágica entregue pelo cliente. Eles passam por um processo contínuo de amadurecimento, desde uma ideia vaga na mente de um usuário até se tornarem funcionalidades testadas e entregues em produção. Esse trajeto é conhecido como o <strong>Ciclo de Vida do Requisito</strong> (ou Processo da Engenharia de Requisitos).
+            </p>
+
+            <p>
+                Embora metodologias tradicionais (como Cascata) e metodologias ágeis (como Scrum e Kanban) organizem o tempo de forma diferente, as <strong>cinco atividades centrais</strong> do ciclo de vida acontecem em qualquer projeto profissional:
+            </p>
+
+            <h3>1. Elicitação (Descoberta)</h3>
+            <p>
+                É a etapa de investigação e coleta de informações. A equipe interage com os stakeholders, estuda documentos existentes e observa o ambiente de trabalho para descobrir quais problemas precisam ser resolvidos. Aqui surgem necessidades brutas, muitas vezes expressas de forma informal, incompleta ou até contraditória pelos usuários.
+            </p>
+
+            <h3>2. Análise e Negociação</h3>
+            <p>
+                Após coletar as informações brutas, o analista organiza, classifica e filtra o que foi levantado. Nesta fase, busca-se resolver problemas clássicos:
+            </p>
+            <ul>
+                <li><strong>Ambiguidade:</strong> Frases vagas como <em>"o sistema deve ser rápido"</em> são transformadas em metas mensuráveis.</li>
+                <li><strong>Conflitos:</strong> Quando dois setores pedem coisas opostas (ex.: o marketing quer cadastro sem senha para facilitar compras, mas a equipe de segurança exige autenticação em dois fatores).</li>
+                <li><strong>Priorização:</strong> Como tempo e orçamento são finitos, define-se o que é essencial (MVP - Produto Mínimo Viável) e o que pode ficar para versões futuras.</li>
+            </ul>
+
+            <h3>3. Especificação (Documentação)</h3>
+            <p>
+                É o registro formal ou semi-formal dos requisitos analisados, de modo que toda a equipe (e o cliente) compartilhe o mesmo entendimento. O formato da documentação varia conforme a abordagem adotada pela empresa:
+            </p>
+            <ul>
+                <li><strong>Abordagem Tradicional:</strong> Documento de Especificação de Requisitos de Software (ERS / SRS - <em>Software Requirements Specification</em>), Casos de Uso detalhados e diagramas UML.</li>
+                <li><strong>Abordagem Ágil:</strong> <em>Product Backlog</em> composto por Histórias de Usuário (<em>User Stories</em>), critérios de aceitação e protótipos de tela navegáveis.</li>
+            </ul>
+
+            <h3>4. Validação e Verificação</h3>
+            <p>
+                Antes de investir semanas na programação, os requisitos documentados passam por uma checagem rigorosa para garantir que estão completos, consistentes, sem erros lógicos e que realmente representam o que o cliente deseja. Envolve revisões em pares, leitura crítica com o cliente e testes com protótipos.
+            </p>
+
+            <h3>5. Gerenciamento e Evolução</h3>
+            <p>
+                O mundo real muda durante o desenvolvimento de um software: leis são alteradas, concorrentes lançam novidades e o cliente percebe novas oportunidades. O gerenciamento acompanha o estado de cada requisito (<em>Proposto, Aprovado, Em Desenvolvimento, Testado, Concluído ou Cancelado</em>), mantém a <strong>rastreabilidade</strong> (saber qual código e qual teste atendem a cada requisito) e controla solicitações de mudança.
+            </p>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Fluxo Resumido do Ciclo de Vida</span>
+                <pre>
+[ 1. Elicitação ] ──► [ 2. Análise e Negociação ] ──► [ 3. Especificação ]
+                                                               │
+[ 5. Gerenciamento e Mudanças ] ◄──── [ 4. Validação e Verificação ]
+       │
+       └──► (Retroalimenta o ciclo sempre que o negócio evolui)</pre>
+            </div>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Acompanhando um Requisito na Prática</span>
+                <strong>1. Elicitação:</strong> O gerente da pizzaria diz: <em>"Quero que o cliente saiba onde está a pizza dele."</em><br>
+                <strong>2. Análise:</strong> A equipe verifica que não há orçamento para GPS nos motoboys agora, então negocia o rastreamento por etapas de status.<br>
+                <strong>3. Especificação:</strong> Registra-se o requisito: <em>"RF04 - O sistema deve exibir ao cliente os status do pedido em tempo real: Recebido, Em Preparo, Saiu para Entrega e Entregue."</em><br>
+                <strong>4. Validação:</strong> O gerente aprova um protótipo da tela de acompanhamento no celular.<br>
+                <strong>5. Gerenciamento:</strong> O requisito recebe status <em>"Aprovado"</em>, é vinculado às tarefas do programador e, após dois meses, passa por uma solicitação de mudança para incluir notificação sonora.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Tipos de requisitos</h2>
+            </div>
+
+            <p>
+                Para organizar um projeto de forma profissional, a Engenharia de Software classifica os requisitos em categorias distintas. Essa divisão ajuda os analistas a não esquecerem aspectos invisíveis ao usuário comum (como segurança, desempenho e legislação), mas que são vitais para o funcionamento do sistema.
+            </p>
+
+            <h3>1. Requisitos Funcionais (RF)</h3>
+            <p>
+                Os <strong>Requisitos Funcionais</strong> descrevem <strong>O QUE</strong> o sistema deve fazer. São as ações, serviços, cálculos, manipulações de dados e comportamentos específicos que o software executa em resposta a determinadas entradas ou eventos. Todo requisito funcional está diretamente ligado a uma funcionalidade visível ou processada pelo sistema.
+            </p>
+            <ul>
+                <li><strong>Exemplos de Requisitos Funcionais:</strong></li>
+                <li><em>RF01:</em> O sistema deve permitir que o usuário realize login informando e-mail e senha cadastrados.</li>
+                <li><em>RF02:</em> O sistema deve calcular automaticamente o valor do frete com base no CEP de destino e no peso total dos produtos no carrinho.</li>
+                <li><em>RF03:</em> O sistema deve gerar um relatório em formato PDF contendo todas as vendas realizadas em um intervalo de datas selecionado.</li>
+                <li><em>RF04:</em> O sistema deve enviar um e-mail de confirmação assim que o pagamento for aprovado pela operadora do cartão.</li>
+            </ul>
+
+            <h3>2. Requisitos Não Funcionais (RNF)</h3>
+            <p>
+                Os <strong>Requisitos Não Funcionais</strong> descrevem <strong>COMO</strong> o sistema deve ser ou se comportar. Eles não definem uma ação específica, mas sim restrições, atributos de qualidade, padrões técnicos e limites operacionais que o software precisa respeitar. Se um requisito funcional falhar, o sistema não faz uma tarefa; se um requisito não funcional falhar, o sistema pode se tornar inutilizável (lento, inseguro ou difícil de operar).
+            </p>
+            <p>
+                Os Requisitos Não Funcionais costumam ser divididos em subcategorias importantes:
+            </p>
+            <ul>
+                <li><strong>Desempenho e Escalabilidade:</strong> Tempo de resposta, capacidade de usuários simultâneos e volume de dados. <em>(Ex.: "O sistema deve processar a busca de produtos em menos de 1,5 segundo, mesmo com 5.000 usuários simultâneos.")</em></li>
+                <li><strong>Segurança:</strong> Proteção contra acessos não autorizados, criptografia, auditoria e controle de perfis. <em>(Ex.: "Todas as senhas devem ser armazenadas utilizando algoritmo de hash seguro (bcrypt ou Argon2) e o tráfego deve ocorrer exclusivamente via HTTPS.")</em></li>
+                <li><strong>Usabilidade e Acessibilidade:</strong> Facilidade de aprendizado, clareza da interface e suporte a pessoas com deficiência. <em>(Ex.: "A interface deve ser responsiva para telas de smartphones e seguir as diretrizes de contraste WCAG 2.1.")</em></li>
+                <li><strong>Disponibilidade e Confiabilidade:</strong> Tempo em que o sistema permanece no ar sem falhas e capacidade de recuperação. <em>(Ex.: "O sistema deve garantir disponibilidade de 99,8% ao mês e realizar backups automáticos a cada 6 horas.")</em></li>
+                <li><strong>Portabilidade e Compatibilidade:</strong> Ambientes, navegadores ou dispositivos onde o software precisa rodar. <em>(Ex.: "O aplicativo mobile deve ser compatível com Android 11 ou superior e iOS 15 ou superior.")</em></li>
+                <li><strong>Requisitos Legais / Regulatórios:</strong> Adequação a leis e normas. <em>(Ex.: "O sistema deve solicitar consentimento explícito para coleta de cookies e permitir a exclusão dos dados pessoais conforme a LGPD.")</em></li>
+            </ul>
+
+            <h3>3. Regras de Negócio (RN)</h3>
+            <p>
+                Embora muitas vezes apareçam junto aos requisitos funcionais, as <strong>Regras de Negócio</strong> merecem destaque próprio. Elas representam políticas, cálculos, restrições e condições da organização que existem <strong>independentemente do software</strong> — mesmo que a empresa trabalhasse com papel e caneta, essas regras existiriam. O software precisa obedecê-las e aplicá-las.
+            </p>
+            <ul>
+                <li><strong>Exemplos de Regras de Negócio:</strong></li>
+                <li><em>RN01:</em> Clientes com mais de 30 dias de atraso em qualquer fatura ficam bloqueados para novas compras a prazo.</li>
+                <li><em>RN02:</em> Compras acima de R$ 250,00 têm isenção da taxa de entrega para endereços dentro da mesma cidade.</li>
+                <li><em>RN03:</em> Um aluno só pode ser aprovado na disciplina se obtiver média final igual ou superior a 6,0 e frequência mínima de 75%.</li>
+            </ul>
+
+            <h3>Quadro Comparativo: RF vs. RNF vs. RN</h3>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Critério</th>
+                            <th>Requisito Funcional (RF)</th>
+                            <th>Requisito Não Funcional (RNF)</th>
+                            <th>Regra de Negócio (RN)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Pergunta-chave</strong></td>
+                            <td><em>O que</em> o sistema faz?</td>
+                            <td><em>Quão bem / sob quais condições</em> o sistema opera?</td>
+                            <td><em>Quais leis/políticas</em> governam a empresa?</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Origem</strong></td>
+                            <td>Necessidades de tarefas dos usuários.</td>
+                            <td>Qualidade técnica, infraestrutura, leis de TI e experiência do usuário.</td>
+                            <td>Diretrizes da diretoria, setor financeiro, jurídico ou fiscal.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exemplo (Sistema Bancário)</strong></td>
+                            <td>Permitir transferência via chave PIX.</td>
+                            <td>Concluir a transação PIX em até 3 segundos com criptografia TLS 1.3.</td>
+                            <td>Transferências entre 20h e

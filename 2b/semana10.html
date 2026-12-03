@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 10: Cultura Ágil e Mudança de Mentalidade - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">2º Bimestre &bull; Semana 10 (S10)</span>
+            <h1>Cultura Ágil e Mudança de Mentalidade</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="../index.html">1º Bimestre</a>
+                <a href="index.html" class="active">2º Bimestre</a>
+                <a href="../3b/index.html">3º Bimestre</a>
+                <a href="../4b/index.html">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana9.html">&larr; Anterior: Semana 9</a>
+            <span><strong>Semana 10 de 14</strong></span>
+            <a href="semana11.html">Próxima: Semana 11 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: Ciclo Waterfall clássico vs. iterações curtas</a></li>
+                <li><a href="#aula2">Aula 2: Valores humanos no Ágil (colaboração &gt; contrato)</a></li>
+                <li><a href="#aula3">Aula 3: Dinâmica – Debate mediado Ágil × Cascata</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>Ciclo Waterfall clássico vs. iterações curtas</h2>
+            </div>
+
+            <p>
+                Escolher a abordagem de desenvolvimento de software adequada envolve compreender como o trabalho é sequenciado, como os riscos são enfrentados e como o valor chega ao usuário. De um lado, temos o modelo <strong>Waterfall (Cascata)</strong> clássico, marcado por fases sequenciais e planejamento antecipado extensivo; de outro, as abordagens baseadas em <strong>iterações curtas</strong>, que constroem e validam o produto de forma incremental.
+            </p>
+
+            <h3>Como Funciona o Ciclo Waterfall Clássico?</h3>
+            <p>
+                No modelo em Cascata, o projeto avança por etapas sucessivas — normalmente <em>Levantamento de Requisitos &rarr; Projeto/Arquitetura &rarr; Implementação &rarr; Testes &rarr; Implantação e Manutenção</em>. A premissa tradicional é concluir e aprovar formalmente uma fase antes de iniciar a seguinte, buscando previsibilidade por meio de documentação detalhada no início do projeto.
+            </p>
+            <p>
+                Esse modelo funciona bem quando os requisitos são estáveis, bem compreendidos desde o início e sujeitos a poucas alterações (como certos sistemas embarcados críticos ou projetos com escopo regulatório rígido). Porém, quando há incerteza ou mudanças frequentes, o feedback real do usuário acontece apenas no fim do ciclo, elevando o custo de ajustes tardios.
+            </p>
+
+            <h3>Como Funcionam as Iterações Curtas?</h3>
+            <p>
+                Nas abordagens iterativas e incrementais (como Scrum e XP), o desenvolvimento ocorre em ciclos curtos e repetitivos — geralmente de <strong>1 a 4 semanas</strong>. Em cada iteração, a equipe planeja um subconjunto priorizado de funcionalidades, projeta, codifica, testa e entrega um incremento funcionando e passível de avaliação real.
+            </p>
+            <p>
+                Em vez de apostar tudo em um único grande lançamento no final de meses, as iterações curtas permitem <strong>validar hipóteses cedo, aprender com o uso real e redirecionar prioridades</strong> sem desperdiçar meses de trabalho em uma direção equivocada.
+            </p>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Critério de Comparação</th>
+                            <th>Ciclo Waterfall Clássico</th>
+                            <th>Iterações Curtas (Ágil)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Fluxo de Trabalho</strong></td>
+                            <td>Sequencial por fases (exigindo encerramento de etapa antes da próxima).</td>
+                            <td>Ciclos curtos e contínuos (análise, construção e teste ocorrem a cada iteração).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Entrega de Valor ao Cliente</strong></td>
+                            <td>Geralmente concentrada ao final de todo o projeto.</td>
+                            <td>Progressiva e frequente, a cada iteração ou release.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tratamento de Mudanças</strong></td>
+                            <td>Mais custoso e burocrático conforme o projeto avança nas fases.</td>
+                            <td>Incorporado ao ciclo, com repriorização contínua do backlog.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cenário Mais Indicado</strong></td>
+                            <td>Escopo altamente estável, requisitos claros e baixa incerteza.</td>
+                            <td>Requisitos evolutivos, alta incerteza inicial ou necessidade de feedback rápido.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo Prático: Portal de Atendimento ao Cidadão</span>
+                Em um projeto com requisitos em evolução, esperar 6 meses pelo modelo Cascata para mostrar a primeira tela pode revelar tardiamente que o fluxo de abertura de chamados é confuso para o público. Com iterações curtas de duas semanas, já na 2ª ou 4ª semana a equipe apresenta telas reais de abertura e consulta de chamados, recolhe críticas da equipe de atendimento e refina o fluxo antes de ampliar os demais módulos.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Valores humanos no Ágil (colaboração &gt; contrato)</h2>
+            </div>
+
+            <p>
+                A mudança da mentalidade tradicional para a cultura ágil não acontece apenas trocando planilhas por quadros digitais ou adotando cerimônias. Ela exige uma <strong>transformação cultural</strong> centrada nas pessoas, na transparência, na confiança mútua e na parceria com o cliente.
+            </p>
+
+            <h3>Colaboração com o Cliente em vez de Negociação Rígida de Contratos</h3>
+            <p>
+                Em modelos puramente contratuais e distantes, o relacionamento entre cliente e fornecedor costuma ser defensivo: o cliente tenta prever tudo no contrato inicial para não pagar a mais depois, e o fornecedor se protege atrás da letra estrita do documento para evitar retrabalho não remunerado. Quando surge uma necessidade nova no meio do caminho, o processo vira disputa de aditivos em vez de resolução conjunta do problema.
+            </p>
+            <p>
+                No valor ágil <strong>"colaboração com o cliente mais que negociação de contratos"</strong>, o cliente deixa de ser um espectador que apenas "entrega o caderno de encargos no dia 1 e aparece no dia da entrega" para atuar como <strong>parceiro ativo</strong>. Equipe técnica e negócio discutem prioridades, entendem o porquê de cada pedido e buscam soluções viáveis em conjunto.
+            </p>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Transparência, Segurança Psicológica e Responsabilidade Compartilhada</span>
+                Culturas ágeis saudáveis dependem de fatores humanos concretos:
+                <ul>
+                    <li><strong>Segurança Psicológica:</strong> Membros da equipe podem apontar riscos, dúvidas ou falhas cedo sem medo de punição ou humilhação — permitindo corrigir problemas antes que virem crises.</li>
+                    <li><strong>Comunicação Direta e Empática:</strong> Conversas francas e objetivas substituem e-mails defensivos ou "jogo de empurra" entre áreas.</li>
+                    <li><strong>Foco no Resultado do Produto:</strong> Em vez de cada pessoa cuidar apenas do seu "pedaço isolado" e lavar as mãos para o próximo, o time compartilha a responsabilidade por entregar software útil e confiável.</li>
+                </ul>
+            </div>
+
+            <h3>O Contrato Continua Existindo?</h3>
+            <p>
+                Sim! Valorizar mais a colaboração do que a negociação de contratos não significa trabalhar sem acordos comerciais, prazos ou responsabilidades legais. Significa construir contratos mais adaptáveis (como modelos incrementais, metas claras de valor ou revisão periódica de escopo) e usar a boa-fé e a colaboração diária como motor principal do projeto, recorrendo às cláusulas formais apenas como rede de segurança.
+            </p>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Dinâmica – Debate mediado Ágil × Cascata</h2>
+            </div>
+
+            <p>
+                Na vida real, não existe "bala de prata" que sirva para absolutamente qualquer projeto sem análise crítica. Esta aula propõe um <strong>debate mediado em sala de aula</strong> para exercitar argumentação técnica, escuta ativa e tomada de decisão baseada em contexto.
+            </p>
+
+            <h3>Como Organizar o Debate Mediado</h3>
+            <ol>
+                <li><strong>Formação dos Grupos (10 min):</strong> Divida a turma em três papéis principais:
+                    <ul>
+                        <li><strong>Grupo A (Defensores da Abordagem Ágil / Iterativa):</strong> Argumenta a favor de ciclos curtos, feedback contínuo, adaptação a mudanças e colaboração próxima.</li>
+                        <li><strong>Grupo B (Defensores da Abordagem Cascata / Preditiva):</strong> Argumenta a favor de planejamento prévio estruturado, previsibilidade de escopo/cronograma, documentação formal e clareza de etapas.</li>
+                        <li><strong>Mediação / Banca Avaliadora (Professor e/ou alunos):</strong> Controla o tempo de fala, garante o respeito mútuo e avalia a consistência técnica dos argumentos diante de cenários reais.</li>
+                    </ul>
+                </li>
+                <li><strong>Rodada de Argumentação Inicial (12 min):</strong> Cada grupo apresenta seus 3 principais argumentos e exemplos de quando sua abordagem é superior (até 3 minutos por grupo, com tempo de organização).</li>
+                <li><strong>Tréplica e Estudo de Casos (15 min):</strong> O mediador apresenta cenários de projetos e cada grupo defende sua escolha ou aponta os riscos da abordagem oposta.</li>
+                <li><strong>Síntese Coletiva (8 min):</strong> A turma conclui quais fatores determinam a escolha entre Ágil, Cascata ou modelos híbridos.</li>
+            </ol>
+
+            <h3>Cenários Sugeridos para o Debate</h3>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cenário Proposto</th>
+                            <th>Questão Central para o Debate</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Cenário 1:</strong> Aplicativo mobile de compras e fidelidade para uma rede de lojas que muda campanhas toda semana.</td>
+                            <td>Como lidar com mudanças rápidas de regras promocionais e necessidade de lançar novidades frequentes?</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cenário 2:</strong> Software de controle de um dispositivo médico ou equipamento industrial com normas técnicas rígidas e documentação obrigatória.</td>
+                            <td>Onde o rigor documental, a rastreabilidade prévia e os marcos formais pesam mais — e como equilibrar isso?</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cenário 3:</strong> Sistema interno de gestão escolar cujos usuários ainda não sabem exatamente quais relatórios ou fluxos facilitarão mais a rotina.</td>
+                            <td>É melhor especificar tudo detalhadamente no início ou validar entregas incrementais com os usuários?</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Dica para o Debate: Evite "Espantalhos"</span>
+                Um bom debate técnico não distorce o lado oposto. Quem defende o Ágil não deve dizer que Cascata é "proibir planejamento", e quem defende o Cascata não deve dizer que Ágil é "fazer qualquer coisa sem rumo". O debate ganha qualidade quando cada grupo mostra <strong>em que contexto</strong> sua abordagem brilha e <strong>quais limites</strong> ela possui.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 10</h3>
+            <p>Responda às questões abaixo para consolidar a análise crítica entre Waterfall e Ágil e os aspectos culturais do desenvolvimento:</p>
+            
+            <ol>
+                <li>
+                    <strong>Waterfall Clássico vs. Iterações Curtas:</strong> Explique a principal diferença entre entregar um software ao final de um ciclo sequencial (Waterfall) e entregá-lo por meio de iterações curtas. Cite uma situação em que o modelo Waterfall faz sentido e uma situação em que as iterações curtas são mais indicadas.
+                </li>
+                <li>
+                    <strong>Colaboração com o Cliente vs. Negociação de Contratos:</strong> O que significa priorizar a <em>colaboração com o cliente</em> mais do que a <em>negociação de contratos</em>? Explique como a postura colaborativa ajuda quando o cliente descobre uma necessidade nova durante o projeto.
+                </li>
+                <li>
+                    <strong>Fatores Humanos e Cultura Ágil:</strong> Por que adotar ferramentas e reuniões ágeis não basta se não houver confiança, transparência e segurança psicológica na equipe? Dê um exemplo prático de como a falta de segurança psicológica prejudica o projeto.
+                </li>
+                <li>
+                    <strong>Posicionamento para o Debate:</strong> Escolha um dos três cenários da Aula 3 (aplicativo de compras com promoções frequentes, software de equipamento regulado ou sistema escolar com requisitos incertos) e escreva um argumento de 5 a 8 linhas justificando qual abordagem (Ágil, Cascata ou híbrida) você defenderia nesse caso e por quê.
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana9.html">&larr; Anterior: Semana 9</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="semana11.html">Próxima: Semana 11 &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 18: Kanban – Fluxo Contínuo e Limites WIP - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">3º Bimestre &bull; Semana 18 (S18)</span>
+            <h1>Kanban – fluxo contínuo e limites WIP</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="../index.html">1º Bimestre</a>
+                <a href="../2b/index.html">2º Bimestre</a>
+                <a href="index.html" class="active">3º Bimestre</a>
+                <a href="../4b/index.html">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana17.html">&larr; Anterior: Semana 17</a>
+            <span><strong>Semana 18 de 20</strong></span>
+            <a href="semana19.html">Próxima: Semana 19 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: Fundamentos do Kanban</a></li>
+                <li><a href="#aula2">Aula 2: Políticas explícitas e classes de serviço</a></li>
+                <li><a href="#aula3">Aula 3: Dinâmica “Simulação de estoque”</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>Fundamentos do Kanban</h2>
+            </div>
+
+            <p>
+                Inspirado nos sistemas de produção puxada da manufatura (como o Sistema Toyota de Produção) e adaptado para o trabalho do conhecimento por nomes como David J. Anderson, o <strong>Método Kanban</strong> é uma abordagem evolutiva para gerenciar e melhorar fluxos de trabalho sem exigir a substituição imediata de papéis ou estruturas existentes.
+            </p>
+
+            <p>
+                Em vez de trabalhar em caixas de tempo fixas (<em>time-boxes</em>) que abrem e fecham a cada Sprint, o Kanban foca em <strong>fluxo contínuo</strong>: os itens entram no sistema conforme a capacidade disponível, avançam pelas etapas do processo e são entregues de forma contínua ou em cadências definidas.
+            </p>
+
+            <h3>Práticas Fundamentais do Kanban</h3>
+            <ul>
+                <li><strong>Visualizar o Fluxo de Trabalho:</strong> Tornar visíveis as etapas pelas quais um item passa (ex.: <em>Backlog / A Fazer &rarr; Em Análise &rarr; Em Desenvolvimento &rarr; Em Teste &rarr; Concluído</em>) usando um quadro físico ou digital.</li>
+                <li><strong>Limitar o Trabalho em Progresso (Limites WIP — <em>Work in Progress</em>):</strong> Definir um número máximo de cartões permitidos simultaneamente em cada coluna ou etapa. Limitar WIP evita multitarefa excessiva, troca de contexto constante e acúmulo de tarefas inacabadas.</li>
+                <li><strong>Gerenciar o Fluxo:</strong> Acompanhar a velocidade com que os itens atravessam o sistema (<em>Lead Time</em>, <em>Cycle Time</em> e <em>Throughput</em>), suavizando bloqueios e gargalos em vez de apenas focar na ocupação individual de cada pessoa.</li>
+                <li><strong>Tornar Políticas Explícitas:</strong> Documentar e deixar claras as regras de transição entre colunas (ex.: quando um item pode sair de <em>Em Desenvolvimento</em> e entrar em <em>Em Teste</em>).</li>
+                <li><strong>Implementar Ciclos de Feedback e Melhoria Contínua:</strong> Usar métricas de fluxo, revisões operacionais e reuniões de alinhamento para ajustar limites e processos continuamente.</li>
+            </ul>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Sistema "Puxado" (Pull) vs. Sistema "Empurrado" (Push)</span>
+                No modelo <strong>empurrado</strong>, tarefas são jogadas para a próxima etapa mesmo que ela esteja sobrecarregada, criando filas enormes e atrasos. No modelo <strong>puxado</strong> do Kanban, uma pessoa ou etapa só <em>puxa</em> um novo item quando há capacidade disponível dentro do limite WIP estabelecido.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Políticas explícitas e classes de serviço</h2>
+            </div>
+
+            <p>
+                Para que um quadro Kanban não seja apenas um painel decorativo onde cartões mudam de coluna por "achismo", a equipe estabelece <strong>políticas explícitas</strong> — acordos claros e visíveis sobre como o trabalho flui — e define <strong>classes de serviço</strong> para tratar demandas de diferentes urgências e impactos.
+            </p>
+
+            <h3>O que são Políticas Explícitas?</h3>
+            <p>
+                São regras objetivas que respondem a dúvidas recorrentes do dia a dia, como: <em>"O que significa um item estar pronto para ir para Teste?"</em>, <em>"Quem pode mover um cartão para Concluído?"</em> ou <em>"O que acontece quando um cartão ultrapassa o limite WIP?"</em>. Quando a regra está explícita no quadro, reduz-se o ruído e o retrabalho por interpretações diferentes.
+            </p>
+
+            <h3>Classes de Serviço (<em>Classes of Service</em>)</h3>
+            <p>
+                Nem toda demanda tem o mesmo custo de atraso. As <strong>Classes de Serviço</strong> categorizam os itens do fluxo para orientar como devem ser tratados e priorizados:
+            </p>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Classe de Serviço</th>
+                            <th>Característica</th>
+                            <th>Exemplo Prático de Uso</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Expedite (Urgente / Crítica)</strong></td>
+                            <td>Altíssimo custo de atraso; exige atenção imediata e pode ocupar vaga reservada (com limite estrito para não virar bagunça).</td>
+                            <td>Sistema fora do ar em produção ou falha grave de segurança/faturamento exigindo correção imediata.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fixed Date (Data Fixa)</strong></td>
+                            <td>Possui prazo externo obrigatório ou data regulatória/comercial definida; ganha prioridade conforme o prazo se aproxima.</td>
+                            <td>Adequação a obrigação legal/fiscal com data limite ou campanha promocional agendada.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Standard (Padrão)</strong></td>
+                            <td>Maior parte do trabalho diário; segue a ordem da fila e as políticas normais de limite WIP.</td>
+                            <td>Novas funcionalidades, melhorias de tela ou refatorações planejadas sem prazo crítico imediato.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Intangible (Intangível)</strong></td>
+                            <td>Benefício de médio/longo prazo; se não for reservado espaço, é sempre adiado por urgências do dia a dia.</td>
+                            <td>Redução de dívida técnica, automação de testes recorrentes ou melhoria de observabilidade.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo de Política Explícita na Coluna "Em Teste"</span>
+                <em>Política de saída de "Em Desenvolvimento" &rarr; entrada em "Em Teste":</em><br>
+                1. Código revisado (Pull Request aprovado) e integrado à branch principal.<br>
+                2. Critérios de aceitação verificados em ambiente de teste.<br>
+                3. Quantidade de cartões em "Em Teste" não excede o limite <code>WIP = 3</code>.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Dinâmica “Simulação de estoque”</h2>
+            </div>
+
+            <p>
+                Para compreender intuitivamente por que o excesso de trabalho em progresso (WIP alto) lentifica as entregas e cria "estoques" invisíveis no desenvolvimento de software, realizaremos a dinâmica <strong>"Simulação de Estoque"</strong>.
+            </p>
+
+            <h3>Como Executar a Simulação em Sala</h3>
+            <ol>
+                <li><strong>Formação da Linha de Trabalho (4 a 6 alunos por grupo):</strong> Cada integrante assume uma etapa sequencial de processamento de cartões/tarefas (ex.: <em>Etapa 1: Especificar/Preparar &rarr; Etapa 2: Implementar &rarr; Etapa 3: Testar &rarr; Etapa 4: Entregar</em>), com um cronômetro por rodada.</li>
+                <li><strong>Rodada 1 — Fluxo Sem Limite WIP ("Empurrando"):</strong> Cada etapa recebe um lote de itens e passa adiante o mais rápido que consegue, iniciando vários itens ao mesmo tempo sem limite por estação. Anote quantos itens ficaram acumulados no meio do caminho e quantos chegaram ao fim ("Entregues") dentro do tempo da rodada.</li>
+                <li><strong>Rodada 2 — Fluxo Puxado com Limite WIP:</strong> Estabeleça um limite máximo pequeno de itens ativos por etapa (ex.: no máximo <strong>2 itens por etapa</strong>). Um integrante só puxa um novo item quando sua etapa está abaixo do limite e o próximo estágio consegue receber.</li>
+                <li><strong>Análise Comparativa:</strong> Compare os resultados das duas rodadas:
+                    <ul>
+                        <li>Em qual rodada o <strong>estoque intermediário</strong> (itens parados esperando a próxima etapa) foi maior?</li>
+                        <li>Em qual rodada os itens chegaram mais rápido ao final (menor <em>Lead Time</em>) e com menos atropelo?</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Lição Central da Simulação</span>
+                No desenvolvimento de software, funcionalidades iniciadas e deixadas "pela metade" (esperando code review, teste ou aprovação) funcionam como <strong>estoque parado</strong>: consomem atenção, escondem problemas e atrasam a entrega real ao usuário. Limitar WIP reduz esse estoque e acelera o fluxo.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 18</h3>
+            <p>Resolva as questões abaixo para consolidar os fundamentos do Kanban, políticas explícitas e limites WIP:</p>
+            
+            <ol>
+                <li>
+                    <strong>Limites WIP na Prática:</strong> Explique o que é o limite <em>WIP (Work in Progress)</em> em um quadro Kanban e por que começar muitas tarefas ao mesmo tempo sem limite costuma aumentar o tempo total para concluir cada entrega.
+                </li>
+                <li>
+                    <strong>Políticas Explícitas:</strong> O que são <em>políticas explícitas</em> em um sistema Kanban e qual problema elas ajudam a evitar quando a equipe precisa mover cartões entre colunas como <em>Em Desenvolvimento</em>, <em>Em Teste</em> e <em>Concluído</em>?
+                </li>
+                <li>
+                    <strong>Classes de Serviço:</strong> Diferencie a classe de serviço <strong>Expedite</strong> da classe <strong>Fixed Date</strong>, dando um exemplo de demanda de software para cada uma.
+                </li>
+                <li>
+                    <strong>Reflexão da Simulação de Estoque:</strong> Na dinâmica <em>"Simulação de estoque"</em>, se a etapa de <em>Testes</em> consegue processar apenas 2 itens por rodada, mas a etapa de <em>Desenvolvimento</em> envia 6 itens de uma vez, o que acontece com o fluxo e qual medida do Kanban ajuda a resolver esse desequilíbrio?
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana17.html">&larr; Anterior: Semana 17</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="semana19.html">Próxima: Semana 19 &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

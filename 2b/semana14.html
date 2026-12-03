@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 14: Retrospectiva &amp; Melhoria Contínua - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">2º Bimestre &bull; Semana 14 (S14)</span>
+            <h1>Retrospectiva &amp; Melhoria Contínua</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="../index.html">1º Bimestre</a>
+                <a href="index.html" class="active">2º Bimestre</a>
+                <a href="../3b/index.html">3º Bimestre</a>
+                <a href="../4b/index.html">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana13.html">&larr; Anterior: Semana 13</a>
+            <span><strong>Semana 14 de 14 (Conclusão do 2º Bimestre)</strong></span>
+            <a href="index.html">Índice do 2º Bimestre &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: Formatos de retrospectiva (Start-Stop-Continue, 4Ls)</a></li>
+                <li><a href="#aula2">Aula 2: Priorização de ações de melhoria</a></li>
+                <li><a href="#aula3">Aula 3: Kaizen no dia a dia (Aula Complementar)</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>Formatos de retrospectiva (Start-Stop-Continue, 4Ls)</h2>
+            </div>
+
+            <p>
+                A <strong>Retrospectiva</strong> é o espaço reservado para a equipe parar, olhar para o ciclo recém-encerrado (como uma Sprint ou release) e inspecionar <strong>como o time trabalhou</strong> — relações interpessoais, processos, ferramentas, comunicação e práticas de engenharia — com o objetivo de criar um plano de melhoria para o próximo ciclo.
+            </p>
+
+            <p>
+                Para que a retrospectiva não vire uma conversa repetitiva ou um tribunal de culpados, variar e estruturar <strong>formatos dinâmicos</strong> ajuda todos a participarem com clareza, foco e segurança psicológica.
+            </p>
+
+            <h3>Formato 1: Start – Stop – Continue</h3>
+            <p>
+                Clássico, direto e muito fácil de aplicar com equipes iniciantes ou em ciclos curtos. Organiza as reflexões em três categorias acionáveis:
+            </p>
+            <ul>
+                <li><strong>Start (Começar a fazer):</strong> Novas práticas, hábitos ou verificações que ainda não existem, mas trariam benefícios (ex.: <em>"Começar a escrever critérios de aceitação antes de iniciar a codificação"</em>).</li>
+                <li><strong>Stop (Parar de fazer):</strong> Comportamentos, reuniões longas ou rotinas que desperdiçam tempo ou geram atrito sem agregar valor (ex.: <em>"Parar de deixar todos os testes manuais acumulados para o último dia da Sprint"</em>).</li>
+                <li><strong>Continue (Continuar fazendo):</strong> Práticas que funcionaram bem e merecem ser mantidas e reforçadas (ex.: <em>"Continuar revisando o código em pares logo após abrir o Pull Request"</em>).</li>
+            </ul>
+
+            <h3>Formato 2: 4Ls (Liked, Learned, Lacked, Longed For)</h3>
+            <p>
+                Criado por Diana Larsen e Derby, o formato dos <strong>4 Ls</strong> amplia o olhar emocional e de aprendizado da equipe ao longo da iteração:
+            </p>
+            <ul>
+                <li><strong>Liked (O que gostamos):</strong> Momentos, conquistas, colaborações ou resultados que geraram satisfação ao time.</li>
+                <li><strong>Learned (O que aprendemos):</strong> Novos conhecimentos técnicos, descobertas sobre o domínio do produto ou lições tiradas de erros e imprevistos.</li>
+                <li><strong>Lacked (O que faltou):</strong> Recursos, informações, clareza de requisitos, ambientes ou apoios que fizeram falta durante o ciclo.</li>
+                <li><strong>Longed For (O que desejamos / almejamos):</strong> Aspirações ou melhorias desejadas para o futuro do produto e do time (ex.: mais automação, menos interrupções, ambiente de teste mais estável).</li>
+            </ul>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Como Escolher o Formato Adequado?</span>
+                Use <strong>Start – Stop – Continue</strong> quando o foco imediato for ajustar hábitos e rotinas de trabalho de forma objetiva. Prefira os <strong>4Ls</strong> quando o ciclo envolveu bastante aprendizado técnico, descobertas ou mudanças de contexto e você quiser equilibrar reconhecimento, lições aprendidas e necessidades futuras.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Priorização de ações de melhoria</h2>
+            </div>
+
+            <p>
+                Uma retrospectiva que termina com 15 ideias soltas e nenhuma escolha concreta costuma gerar frustração: na próxima Sprint, ninguém sabe por onde começar e nada muda de fato. A <strong>priorização de ações de melhoria</strong> separa o que é apenas um desabafo daquilo que realmente será executado.
+            </p>
+
+            <h3>Critérios para Selecionar Poucas e Boas Ações</h3>
+            <ul>
+                <li><strong>Limite Realista por Ciclo (ex.: 1 a 3 ações):</strong> É muito mais eficaz executar bem <strong>duas ações concretas</strong> na próxima Sprint do que prometer oito e não cumprir nenhuma.</li>
+                <li><strong>Impacto vs. Esforço / Viabilidade:</strong> Priorize ações que tragam impacto perceptível no fluxo, na qualidade ou na colaboração e que caibam dentro da alçada de decisão do time no curto prazo.</li>
+                <li><strong>Responsável Claro e Critério de Conclusão:</strong> Toda ação aprovada deve ter uma definição prática de como saberemos que ela foi feita (não apenas uma frase genérica como "melhorar a comunicação").</li>
+            </ul>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ideia Surgida na Retrospectiva</th>
+                            <th>Ação Concreta e Acionável</th>
+                            <th>Prazo / Acompanhamento</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><em>"Os bugs de tela sempre voltam porque faltam dados de teste."</em></td>
+                            <td>Criar um conjunto padrão de dados de teste (massa de dados) no repositório até o Dia 2 da próxima Sprint.</td>
+                            <td>Verificado na próxima Sprint Review / Retrospectiva.</td>
+                        </tr>
+                        <tr>
+                            <td><em>"Nossas reuniões de alinhamento se estendem demais."</em></td>
+                            <td>Definir cronômetro de 15 minutos e pauta fixa com 3 perguntas de foco diário.</td>
+                            <td>Aplicado já a partir de amanhã.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Dinâmica Rápida de Votação (Dot Voting)</span>
+                Após agrupar temas semelhantes surgidos no quadro da retrospectiva, cada participante recebe um número limitado de votos (por exemplo, 3 pontos ou marcas) para distribuir entre os itens mais críticos. Os itens mais votados seguem para a definição de ações práticas da próxima iteração.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3 &bull; Aula Complementar</span>
+                <h2>Kaizen no dia a dia</h2>
+            </div>
+
+            <p>
+                A palavra japonesa <strong>Kaizen</strong> — frequentemente traduzida como <strong>melhoria contínua</strong> (da união de <em>kai</em>, "mudar", e <em>zen</em>, "para melhor") — representa a filosofia de promover <strong>pequenos aperfeiçoamentos constantes e incrementais todos os dias</strong>, envolvendo todas as pessoas da equipe.
+            </p>
+
+            <p>
+                Em vez de esperar uma "grande reforma radical" daqui a seis meses ou buscar perfeição absoluta de uma vez, o Kaizen aposta na soma de pequenos passos consistentes que eliminam desperdícios, reduzem atritos e elevam a qualidade de forma sustentável.
+            </p>
+
+            <h3>Kaizen no Cotidiano do Desenvolvimento de Software</h3>
+            <ul>
+                <li><strong>Automatizar Tarefas Repetitivas Manuais:</strong> Se o time gasta 15 minutos toda semana configurando o mesmo ambiente ou rodando verificações básicas, criar um script ou checklist automatizado economiza horas ao longo do ano.</li>
+                <li><strong>Refinar a Documentação e os Casos de Teste ao Mexer no Código:</strong> Atualizar um caso de teste ou comentário de regra de negócio no exato momento em que uma funcionalidade muda evita dívida técnica e retrabalho futuro.</li>
+                <li><strong>Aprender com Pequenos Erros Sem Culpa:</strong> Tratar cada incidente ou falha como oportunidade de ajustar o processo ou o checklist preventivo, em vez de apenas apontar culpados.</li>
+                <li><strong>Revisar e Ajustar Constantemente:</strong> Levar a mentalidade Kaizen para além da cerimônia formal da Retrospectiva — observando gargalos cotidianos e propondo ajustes simples no dia a dia.</li>
+            </ul>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Síntese do 2º Bimestre</span>
+                Ao longo do 2º Bimestre, você percorreu a jornada que liga <strong>qualidade e testes</strong> (casos de teste, Selenium IDE, registro de defeitos, métricas e cobertura) à <strong>mentalidade e prática ágil</strong> (Waterfall vs. iterações, valores humanos, planejamento de releases e Sprints, papéis do Scrum, métricas como Velocity, Burndown e CFD, e retrospectivas com melhoria contínua). Esses pilares formam a base para os próximos passos da disciplina.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 14</h3>
+            <p>Conclua os estudos do 2º Bimestre resolvendo as questões abaixo:</p>
+            
+            <ol>
+                <li>
+                    <strong>Start – Stop – Continue vs. 4Ls:</strong> Explique como funciona o formato <strong>Start – Stop – Continue</strong> e em que situações o formato dos <strong>4Ls</strong> (<em>Liked, Learned, Lacked, Longed For</em>) pode enriquecer ainda mais a reflexão de uma equipe.
+                </li>
+                <li>
+                    <strong>Priorização de Ações:</strong> Por que uma equipe deve limitar a quantidade de ações de melhoria escolhidas para a próxima Sprint (por exemplo, a 1 ou 2 ações bem definidas) em vez de listar dezenas de promessas genéricas?
+                </li>
+                <li>
+                    <strong>Transformando Queixa em Ação Concreta:</strong> Reescreva a seguinte fala vaga de retrospectiva — <em>"O processo de testes está bagunçado e atrasa tudo"</em> — em <strong>uma ação de melhoria específica, observável e viável</strong> para a próxima Sprint, indicando como a equipe verificará se ela foi cumprida.
+                </li>
+                <li>
+                    <strong>Kaizen no Dia a Dia:</strong> O que significa o princípio <strong>Kaizen</strong> e como ele se manifesta em pequenas melhorias cotidianas dentro de uma equipe de desenvolvimento de software? Dê um exemplo prático.
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana13.html">&larr; Anterior: Semana 13</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="index.html">Voltar ao Índice do 2º Bimestre &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

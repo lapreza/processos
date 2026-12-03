@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 19: Estimativas Ágeis – Story Points, Velocity e Release Plan - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">3º Bimestre &bull; Semana 19 (S19)</span>
+            <h1>Estimativas Ágeis – Story Points, Velocity e Release Plan</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="../index.html">1º Bimestre</a>
+                <a href="../2b/index.html">2º Bimestre</a>
+                <a href="index.html" class="active">3º Bimestre</a>
+                <a href="../4b/index.html">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana18.html">&larr; Anterior: Semana 18</a>
+            <span><strong>Semana 19 de 20</strong></span>
+            <a href="semana20.html">Próxima: Semana 20 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: Story Points &amp; T-Shirt Sizing</a></li>
+                <li><a href="#aula2">Aula 2: Velocity – cálculo e tendência</a></li>
+                <li><a href="#aula3">Aula 3: Release Planning Workshop</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>Story Points &amp; T-Shirt Sizing</h2>
+            </div>
+
+            <p>
+                Estimar o tamanho de funcionalidades de software em <strong>horas exatas</strong> logo no início de um projeto costuma gerar distorções: um desenvolvedor experiente leva 3 horas na mesma tarefa em que um iniciante leva 12 horas, além de interrupções e imprevistos técnicos quebrarem facilmente previsões rígidas em minutos. Para superar isso, equipes ágeis utilizam <strong>estimativas relativas</strong>.
+            </p>
+
+            <p>
+                Na estimativa relativa, em vez de perguntar <em>"Quantas horas isso vai levar?"</em>, perguntamos: <em>"Comparado a uma história que já conhecemos bem, este item é do mesmo tamanho, duas vezes maior ou metade do tamanho?"</em>.
+            </p>
+
+            <h3>O que Compõe um Story Point?</h3>
+            <p>
+                Um <strong>Story Point</strong> é uma unidade abstrata e relativa de medida que sintetiza <strong>três fatores simultâneos</strong> de um item do Product Backlog:
+            </p>
+            <ul>
+                <li><strong>Esforço / Volume de Trabalho:</strong> Quantidade de código, telas, validações e testes envolvidos.</li>
+                <li><strong>Complexidade Técnica e de Negócio:</strong> Dificuldade lógica, regras condicionais, algoritmos ou integrações delicadas.</li>
+                <li><strong>Incerteza e Risco:</strong> Grau de desconhecimento sobre uma tecnologia nova, API externa ou regra ainda pouco explorada.</li>
+            </ul>
+
+            <h3>Escala de Fibonacci Modificada e Planning Poker</h3>
+            <p>
+                Para refletir que quanto maior o item, maior é a margem de incerteza, utiliza-se frequentemente a sequência de Fibonacci adaptada: <strong>1, 2, 3, 5, 8, 13, 21...</strong> (além de cartas especiais como <code>0</code>, <code>?</code> para dúvida e <code>café</code> para pausa).
+            </p>
+            <p>
+                Na dinâmica colaborativa do <strong>Planning Poker</strong>, o Product Owner lê a história e tira dúvidas; cada integrante escolhe sua carta em segredo e todos revelam ao mesmo tempo — evitando o <em>efeito âncora</em> (quando a opinião do integrante mais experiente influencia os demais antes de pensarem). Quando há divergência (ex.: alguém votou <code>2</code> e outro votou <code>8</code>), ambos explicam seus motivos e a equipe vota novamente até convergir.
+            </p>
+
+            <h3>T-Shirt Sizing (Tamanhos de Camiseta)</h3>
+            <p>
+                Quando o backlog ainda está em alto nível (épicos ou dezenas de itens iniciais para um roadmap) e não vale a pena gastar tempo debatendo números exatos, usa-se o <strong>T-Shirt Sizing</strong>: classificar os itens em <strong>XS (PP), S (P), M, L (G) e XL (GG)</strong>. Posteriormente, os itens prioritários são fatiados e convertidos em Story Points.
+            </p>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>T-Shirt Size</th>
+                            <th>Equivalência Típica (Referência)</th>
+                            <th>Interpretação e Ação Recomendada</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>XS (PP)</strong></td>
+                            <td>1 ponto</td>
+                            <td>Ajuste simples, bem conhecido e de baixo risco.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>S (P)</strong></td>
+                            <td>2 a 3 pontos</td>
+                            <td>Funcionalidade pequena, clara e pronta para entrar em uma Sprint.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>M</strong></td>
+                            <td>5 pontos</td>
+                            <td>Funcionalidade de porte médio, exige atenção normal de desenvolvimento e testes.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>L (G)</strong></td>
+                            <td>8 pontos</td>
+                            <td>Item grande; cabe na Sprint, mas exige cuidado para não bloquear no final.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>XL (GG)</strong></td>
+                            <td>13 ou 21+ pontos</td>
+                            <td>Muito grande ou incerto — recomenda-se <strong>fatiar</strong> em histórias menores antes de iniciar.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Velocity – cálculo e tendência</h2>
+            </div>
+
+            <p>
+                Depois que as histórias do Product Backlog são estimadas em Story Points, precisamos conectar essa medida abstrata ao calendário real. É aí que entra a <strong>Velocity (Velocidade)</strong>: a soma dos Story Points de todos os itens <strong>100% concluídos (Done)</strong> pelo time em uma Sprint.
+            </p>
+
+            <h3>Cálculo da Velocity Média e Faixa de Tendência</h3>
+            <p>
+                Como o desempenho de equipes reais oscila naturalmente entre uma iteração e outra, profissionais experientes não trabalham com uma única data "cravada na pedra", mas sim com <strong>tendências baseadas em histórico</strong> (geralmente das últimas 3 a 6 Sprints estáveis):
+            </p>
+            <ul>
+                <li><strong>Velocity Média:</strong> Soma dos pontos concluídos dividida pelo número de Sprints observadas.</li>
+                <li><strong>Cenário Otimista (Média das 3 melhores Sprints):</strong> Indica o prazo mínimo caso o fluxo ocorra sem impedimentos relevantes.</li>
+                <li><strong>Cenário Pessimista / Conservador (Média das 3 piores Sprints):</strong> Indica o prazo máximo considerando imprevistos, férias ou bloqueios técnicos.</li>
+            </ul>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo Prático: Projeção de Tendência com Faixa de Entrega</span>
+                Um time registrou nas últimas 5 Sprints: <strong>20, 26, 22, 28 e 24 pontos</strong>.
+                <ul>
+                    <li><strong>Velocity Média:</strong> <code>(20 + 26 + 22 + 28 + 24) / 5 = 120 / 5 = 24 pontos/Sprint</code>.</li>
+                    <li><strong>Média Pessimista (3 menores: 20, 22, 24):</strong> <code>22 pontos/Sprint</code>.</li>
+                    <li><strong>Média Otimista (3 maiores: 24, 26, 28):</strong> <code>26 pontos/Sprint</code>.</li>
+                </ul>
+                Para entregar um backlog priorizado de <strong>110 pontos</strong>:
+                <ul>
+                    <li>No ritmo médio (<code>110 / 24 = 4,58</code>): <strong>5 Sprints</strong>.</li>
+                    <li>No cenário conservador (<code>110 / 22 = 5,0</code>): <strong>5 Sprints</strong>.</li>
+                    <li>No cenário otimista (<code>110 / 26 = 4,23</code>): <strong>5 Sprints</strong> (com folga).</li>
+                </ul>
+                Assim, o time comunica com segurança ao cliente que a entrega ocorrerá ao final de <strong>5 Sprints</strong>.
+            </div>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Fatores que Alteram a Tendência da Velocity</span>
+                Mudanças na composição do time (entrada ou saída de integrantes), férias/feriados, débito técnico acumulado ou aumento na complexidade das integrações podem alterar a curva de Velocity. Sempre que a equipe muda significativamente, recalibra-se a média após 2 ou 3 Sprints.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Release Planning Workshop</h2>
+            </div>
+
+            <p>
+                O <strong>Release Planning Workshop (Oficina de Planejamento de Release)</strong> é uma sessão colaborativa reunindo Product Owner, Scrum Master, Developers e principais stakeholders para alinhar <strong>quais funcionalidades serão entregues, em qual ordem de prioridade e em quantas Sprints</strong> para alcançar um marco importante de negócio.
+            </p>
+
+            <h3>Passo a Passo de um Release Planning Workshop</h3>
+            <ol>
+                <li><strong>1. Apresentação da Visão e Meta da Release:</strong> O PO explica o objetivo estratégico daquela versão (ex.: <em>"Lançar o módulo de matrículas online antes do período de rematrícula do próximo semestre"</em>) e eventuais restrições de data ou orçamento.</li>
+                <li><strong>2. Revisão e Fatiamento do Backlog da Release:</strong> O time repassa os épicos e histórias candidatas, garante que os critérios de aceitação principais estejam compreendidos e fatia itens grandes (<code>XL</code> ou <code>13+</code>) que ainda estejam pouco claros.</li>
+                <li><strong>3. Estimativa Colaborativa (T-Shirt Sizing / Planning Poker):</strong> Os Developers estimam relativamente os itens priorizados usando uma história de referência já conhecida pelo grupo.</li>
+                <li><strong>4. Definição de Capacidade e Cadência:</strong> Verifica-se a duração das Sprints (ex.: 2 semanas), o calendário de feriados e a Velocity histórica esperada da equipe.</li>
+                <li><strong>5. Distribuição por Sprints e Mapeamento de Riscos/Dependências:</strong> As histórias ordenadas por valor são distribuídas pelas Sprints futuras respeitando a capacidade média, destacando dependências externas (ex.: liberação de API bancária) e definindo a linha de corte do <strong>MVP (Minimum Viable Product)</strong>.</li>
+            </ol>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Esboço Visual de Saída de um Release Planning</span>
+                <pre>
+Release 1.0 (Meta: Portal de Agendamento - Capacidade média: 20 pts/Sprint)
+---------------------------------------------------------------------------
+Sprint 1 (20 pts): Cadastro de paciente (5) + Login (3) + Listar horários (5) + Agendar consulta (7->8)
+Sprint 2 (19 pts): Cancelar/Reagendar (5) + Painel do médico (8) + Lembrete por e-mail (6->5)
+--- [ Linha de Corte do MVP: Produto já utilizável na clínica! ] ---
+Sprint 3 (20 pts): Relatório mensal (8) + Histórico de atendimentos (8) + Exportar PDF (4->5)</pre>
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 19</h3>
+            <p>Resolva as questões abaixo aplicando estimativas relativas, cálculo de tendência e planejamento de release:</p>
+            
+            <ol>
+                <li>
+                    <strong>Story Points e Planning Poker:</strong> Quais são os <strong>três fatores</strong> considerados ao estimar uma história em Story Points? Explique também como o <em>Planning Poker</em> evita que um único integrante influencie prematuramente a estimativa dos demais.
+                </li>
+                <li>
+                    <strong>Quando Usar T-Shirt Sizing:</strong> Em qual momento do planejamento de um produto o uso de <em>T-Shirt Sizing</em> (XS, S, M, L, XL) é mais indicado do que estimar detalhadamente cada história em pontos?
+                </li>
+                <li>
+                    <strong>Cálculo de Velocity e Cenários de Entrega:</strong> Um time obteve nas últimas 4 Sprints: <code>16, 20, 18 e 22 pontos</code>. O backlog da próxima release possui <strong>90 pontos</strong>.
+                    <ul>
+                        <li>a) Calcule a <strong>Velocity média</strong> do time;</li>
+                        <li>b) Estime quantas Sprints serão necessárias considerando o ritmo médio e explique por que é recomendável apresentar uma <strong>faixa de Sprints</strong> (ex.: 5 a 6 Sprints) em vez de prometer um dia exato com meses de antecedência.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Organizando um Release Plan:</strong> Dado o backlog priorizado abaixo para um time com <strong>Velocity média de 15 pontos por Sprint</strong>, distribua as histórias entre a <strong>Sprint 1</strong> e a <strong>Sprint 2</strong> respeitando a ordem de prioridade e a capacidade do time:
+                    <ul>
+                        <li><code>H1</code> — Cadastro e login de usuário (<code>5 pts</code>)</li>
+                        <li><code>H2</code> — Listagem de produtos com busca (<code>5 pts</code>)</li>
+                        <li><code>H3</code> — Carrinho de compras e cálculo de total (<code>5 pts</code>)</li>
+                        <li><code>H4</code> — Pagamento via PIX com QR Code (<code>8 pts</code>)</li>
+                        <li><code>H5</code> — Histórico de pedidos do cliente (<code>5 pts</code>)</li>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana18.html">&larr; Anterior: Semana 18</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="semana20.html">Próxima: Semana 20 &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

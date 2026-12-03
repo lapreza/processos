@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 20: Integração Contínua (CI) e Entrega Contínua (CD) - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">3º Bimestre &bull; Semana 20 (S20)</span>
+            <h1>Integração Contínua (CI) e Entrega Contínua (CD)</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="../index.html">1º Bimestre</a>
+                <a href="../2b/index.html">2º Bimestre</a>
+                <a href="index.html" class="active">3º Bimestre</a>
+                <a href="../4b/index.html">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana19.html">&larr; Anterior: Semana 19</a>
+            <span><strong>Semana 20 de 20 (Conclusão do 3º Bimestre)</strong></span>
+            <a href="index.html">Índice do 3º Bimestre &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: Conceito e benefícios da CI</a></li>
+                <li><a href="#aula2">Aula 2: Ferramentas de pipeline (GitHub Actions)</a></li>
+                <li><a href="#aula3">Aula 3: CD – Deploy automático em ambiente teste</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>Conceito e benefícios da CI</h2>
+            </div>
+
+            <p>
+                Em equipes de desenvolvimento sem automação de integração, cada programador trabalha isolado em sua própria ramificação (<em>branch</em>) por semanas e, na véspera da entrega, todos tentam juntar (<em>merge</em>) suas alterações ao mesmo tempo. Esse cenário gera o temido <strong>"Inferno de Integração" (<em>Integration Hell</em>)</strong>: conflitos gigantescos de código, bibliotecas incompatíveis, quebra de funcionalidades antigas e noites perdidas tentando fazer o sistema compilar novamente.
+            </p>
+
+            <p>
+                Para eliminar esse problema, a engenharia ágil e o DevOps adotam a <strong>Integração Contínua (CI — <em>Continuous Integration</em>)</strong>: uma prática de desenvolvimento em que os integrantes do time integram seu código em um repositório compartilhado com alta frequência (várias vezes ao dia), sendo cada integração verificada automaticamente por um processo de <strong>build</strong> e <strong>testes automatizados</strong>.
+            </p>
+
+            <h3>O que Acontece em um Ciclo de Integração Contínua?</h3>
+            <ol>
+                <li><strong>Commit e Push Frequentes:</strong> O desenvolvedor envia pequenas alterações versionadas ao repositório central (ex.: Git) ou abre um <em>Pull Request</em>.</li>
+                <li><strong>Gatilho Automático (Trigger):</strong> O servidor de CI detecta o novo envio e inicia imediatamente um ambiente limpo e isolado.</li>
+                <li><strong>Build Automático e Análise Estática:</strong> O sistema baixa as dependências, compila o projeto (quando aplicável) e verifica padrões de estilo e sintaxe (<em>linters</em>).</li>
+                <li><strong>Execução da Suíte de Testes Automatizados:</strong> Testes unitários e de integração são executados automaticamente para validar se as regras continuam funcionando e se nenhuma regressão foi introduzida.</li>
+                <li><strong>Feedback Rápido (Build Verde ou Build Quebrado):</strong> Em poucos minutos, o time recebe o veredito. Se algum teste falhar (<em>Build Quebrado</em>), corrigir o erro passa a ser prioridade imediata antes de empilhar novo código por cima.</li>
+            </ol>
+
+            <h3>Principais Benefícios da Integração Contínua</h3>
+            <ul>
+                <li><strong>Detecção Precoce de Erros:</strong> Encontrar um bug 5 minutos após o <em>commit</em> é infinitamente mais barato e simples do que descobri-lo três semanas depois, quando ninguém mais lembra o que alterou.</li>
+                <li><strong>Redução de Conflitos de Merge:</strong> Integrações pequenas e diárias evitam divergências gigantescas entre branches.</li>
+                <li><strong>Confiança para Refatorar:</strong> Com testes rodando a cada alteração, a equipe melhora o código interno sem medo de quebrar funcionalidades existentes silenciosamente.</li>
+                <li><strong>Artefato Sempre Construível:</strong> Garante que o código na branch principal (<code>main</code>) esteja sempre em estado saudável e compilável.</li>
+            </ul>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Ferramentas de pipeline (GitHub Actions)</h2>
+            </div>
+
+            <p>
+                Para automatizar os passos de verificação da Integração Contínua, utilizamos <strong>ferramentas de pipeline CI/CD</strong> — como <strong>GitHub Actions</strong>, GitLab CI/CD, Jenkins, CircleCI e Azure Pipelines. Hoje, o modelo padrão da indústria é o <strong>Pipeline as Code</strong> (Pipeline como Código), no qual toda a esteira de automação é descrita em um arquivo declarativo (geralmente em formato <strong>YAML</strong>) versionado junto com o próprio código-fonte.
+            </p>
+
+            <h3>Anatomia de um Workflow no GitHub Actions</h3>
+            <p>
+                No <strong>GitHub Actions</strong>, os fluxos de automação ficam salvos dentro da pasta <code>.github/workflows/</code> do repositório (por exemplo, <code>.github/workflows/ci.yml</code>) e são organizados em quatro conceitos centrais:
+            </p>
+            <ul>
+                <li><strong>Workflow (Fluxo de Trabalho):</strong> O arquivo YAML completo que define o pipeline automatizado.</li>
+                <li><strong>Events / Triggers (<code>on</code>):</strong> Os eventos que disparam a execução (ex.: <code>push</code> na branch <code>main</code> ou abertura de <code>pull_request</code>).</li>
+                <li><strong>Jobs (Trabalhos):</strong> Conjuntos de etapas que executam em uma máquina virtual limpa chamada <strong>Runner</strong> (como <code>ubuntu-latest</code>, <code>windows-latest</code> ou <code>macos-latest</code>).</li>
+                <li><strong>Steps (Passos):</strong> Comandos individuais de terminal (<code>run</code>) ou ações reutilizáveis da comunidade (<code>uses</code>, como <code>actions/checkout@v4</code>).</li>
+            </ul>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo Prático: Arquivo <code>.github/workflows/ci.yml</code> (Projeto Node.js / Web)</span>
+                <pre>
+name: Pipeline de Integracao Continua (CI)
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-e-testes:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Baixar codigo do repositorio
+        uses: actions/checkout@v4
+
+      - name: 2. Configurar ambiente Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 3. Instalar dependencias
+        run: npm ci
+
+      - name: 4. Executar verificacao de codigo (Lint) e Build
+        run: npm run build
+
+      - name: 5. Rodar testes automatizados
+        run: npm test</pre>
+            </div>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Vantagem do Pipeline as Code</span>
+                Como o arquivo <code>ci.yml</code> está versionado no próprio Git, qualquer melhoria no processo de build ou testes fica registrada no histórico, passa por revisão de código e pode ser auditada ou replicada facilmente.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>CD – Deploy automático em ambiente teste</h2>
+            </div>
+
+            <p>
+                Enquanto a <strong>Integração Contínua (CI)</strong> garante que o código integra, compila e passa nos testes automaticamente, a sigla <strong>CD</strong> estende essa esteira até a disponibilização do software em ambientes reais. Na engenharia de software, <strong>CD</strong> possui dois níveis complementares:
+            </p>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Conceito</th>
+                            <th>O que Faz</th>
+                            <th>Momento de Ida para Produção</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Continuous Delivery (Entrega Contínua)</strong></td>
+                            <td>Executa build, testes automatizados e implanta automaticamente em <strong>ambientes de teste/homologação (Staging)</strong>, deixando o pacote sempre pronto para produção.</td>
+                            <td>Exige uma <strong>aprovação manual</strong> (um clique de negócio ou janela agendada) para publicar em produção.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Continuous Deployment (Implantação Contínua)</strong></td>
+                            <td>Automatiza 100% da esteira: toda alteração aprovada nos testes automatizados vai direto até o usuário final sem intervenção humana manual.</td>
+                            <td><strong>Totalmente automático</strong> após passar por todas as validações e portões de qualidade (<em>quality gates</em>).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Deploy Automático em Ambiente de Teste / Homologação (Staging)</h3>
+            <p>
+                Antes de expor qualquer novidade aos clientes reais, as equipes utilizam um <strong>ambiente de teste ou homologação (Staging)</strong> que espelha o ambiente de produção. Quando o job de CI termina com sucesso na branch principal, o pipeline dispara automaticamente a etapa de <strong>Deploy em Staging</strong>:
+            </p>
+            <ol>
+                <li><strong>Empacotamento / Artefato:</strong> Gera a imagem Docker, pacote compilado ou arquivos estáticos prontos para publicação.</li>
+                <li><strong>Injeção Segura de Variáveis (Secrets):</strong> Utiliza cofres de segredos da ferramenta CI/CD (como <em>GitHub Secrets</em>) para configurar URLs de banco de dados de homologação e chaves de API sem expor senhas no código-fonte.</li>
+                <li><strong>Publicação Automatizada:</strong> Atualiza o servidor de homologação ou serviço em nuvem sem necessidade de copiar arquivos manualmente via FTP.</li>
+                <li><strong>Smoke Test Pós-Deploy:</strong> Faz uma verificação automática rápida (ex.: requisição HTTP verificando status <code>200 OK</code>) para confirmar que a aplicação subiu corretamente e está pronta para validação funcional ou demonstração na <em>Sprint Review</em>.</li>
+            </ol>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Síntese do 3º Bimestre</span>
+                Com o domínio de <strong>CI/CD</strong>, você conecta toda a cadeia do 3º Bimestre: compreender os modelos de ciclo de vida (Cascata, Incremental e Evolutivo), colaborar sob os valores ágeis no Scrum e no Kanban, estimar e planejar entregas com Story Points e Velocity, e automatizar a construção, validação e entrega contínua de software com qualidade.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 20</h3>
+            <p>Conclua os estudos do 3º Bimestre resolvendo as questões abaixo:</p>
+            
+            <ol>
+                <li>
+                    <strong>Resolvendo o "Inferno de Integração":</strong> Explique o que é <strong>Integração Contínua (CI)</strong> e descreva por que integrar código diariamente com build e testes automatizados reduz riscos em comparação a juntar todo o trabalho da equipe apenas no final do mês.
+                </li>
+                <li>
+                    <strong>Anatomia do GitHub Actions:</strong> Observe o trecho de workflow abaixo e responda às perguntas:
+                    <pre>
+on:
+  pull_request:
+    branches: [ "main" ]
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pytest</pre>
+                    <ul>
+                        <li>a) Em que momento esse pipeline será disparado automaticamente?</li>
+                        <li>b) Em qual sistema operacional o job <code>validar</code> será executado?</li>
+                        <li>c) Qual é a função do passo <code>run: pytest</code> dentro da esteira de CI?</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Continuous Delivery vs. Continuous Deployment:</strong> Qual é a diferença principal entre <em>Entrega Contínua</em> e <em>Implantação Contínua</em>? Em que situação uma empresa pode preferir manter a publicação final em produção sob aprovação manual (<em>Continuous Delivery</em>)?
+                </li>
+                <li>
+                    <strong>Segurança no Deploy Automático:</strong> Por que senhas de banco de dados e chaves de API usadas no deploy automático em ambiente de teste nunca devem ser escritas diretamente dentro do arquivo <code>.github/workflows/ci.yml</code>, e qual recurso deve ser usado em seu lugar?
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana19.html">&larr; Anterior: Semana 19</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="index.html">Voltar ao Índice do 3º Bimestre &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

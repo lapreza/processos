@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 5: Testes Funcionais: Conceitos e Metodologias - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">1º Bimestre &bull; Semana 5 (S5)</span>
+            <h1>Testes Funcionais: Conceitos e Metodologias</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="index.html" class="active">1º Bimestre</a>
+                <a href="2b/index.html">2º Bimestre</a>
+                <a href="3b/index.html">3º Bimestre</a>
+                <a href="4b/index.html">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana4.html">&larr; Anterior: Semana 4</a>
+            <span><strong>Semana 5 de 7</strong></span>
+            <a href="semana6.html">Próxima: Semana 6 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: O que são testes funcionais?</a></li>
+                <li><a href="#aula2">Aula 2: Técnicas de caso de teste</a></li>
+                <li><a href="#aula3">Aula 3: Execução e registro de resultados</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>O que são testes funcionais?</h2>
+            </div>
+
+            <p>
+                Enquanto os testes não funcionais avaliam atributos como desempenho, segurança ou usabilidade, os <strong>testes funcionais</strong> concentram-se diretamente nos <strong>requisitos funcionais</strong> e nas <strong>regras de negócio</strong> do software. Eles respondem a uma verificação objetiva: <em>"Dadas certas entradas e condições iniciais, o sistema executa exatamente a função esperada?"</em>.
+            </p>
+
+            <p>
+                Na literatura de Engenharia de Software, os testes funcionais são frequentemente associados à abordagem de <strong>Caixa-Preta (<em>Black-Box Testing</em>)</strong>. Isso significa que o testador elabora e executa os testes baseando-se na especificação externa do sistema — requisitos, casos de uso, histórias de usuário e critérios de aceitação — sem depender de conhecer a implementação interna linha por linha do código.
+            </p>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Conceito-Chave: Caixa-Preta vs. Caixa-Branca</span>
+                <ul>
+                    <li><strong>Teste de Caixa-Preta:</strong> Foca nas entradas, saídas, fluxos de interface, regras de negócio e comportamentos visíveis ou observáveis do sistema, a partir dos requisitos.</li>
+                    <li><strong>Teste de Caixa-Branca:</strong> Analisa a estrutura interna do código-fonte, caminhos lógicos, desvios condicionais (<code>if/else</code>), laços de repetição e cobertura de instruções.</li>
+                </ul>
+            </div>
+
+            <h3>O que os Testes Funcionais Verificam na Prática?</h3>
+            <ul>
+                <li><strong>Caminho Feliz (Fluxo Principal):</strong> O comportamento padrão quando o usuário fornece dados válidos e segue a sequência esperada (ex.: efetuar login com credenciais corretas, concluir uma compra com saldo aprovado).</li>
+                <li><strong>Fluxos Alternativos e de Exceção:</strong> Como o sistema reage diante de situações fora do padrão, dados inválidos, campos obrigatórios vazios, permissões insuficientes ou falhas de regra de negócio (ex.: tentar sacar valor maior que o saldo, informar e-mail sem formato válido ou usar cupom expirado).</li>
+                <li><strong>Integrações Funcionais de Negócio:</strong> A troca correta de informações entre telas, módulos e serviços para cumprir uma função completa (ex.: ao cancelar um pedido, o status muda para "Cancelado" e a quantidade retorna ao estoque).</li>
+            </ul>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo Prático: Funcionalidade de Cadastro de Usuário</span>
+                Considere o requisito: <em>"O sistema deve permitir o cadastro de um novo usuário exigindo nome completo, e-mail válido e senha com no mínimo 8 caracteres."</em><br>
+                Um teste funcional do <strong>caminho feliz</strong> preenche nome, e-mail válido e senha com 10 caracteres e verifica se o cadastro é concluído e o usuário redirecionado. Já um teste de <strong>exceção</strong> tenta cadastrar com senha de 5 caracteres e verifica se o sistema bloqueia o envio e exibe uma mensagem clara informando a regra dos 8 caracteres.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Técnicas de caso de teste</h2>
+            </div>
+
+            <p>
+                Um <strong>Caso de Teste</strong> é um conjunto documentado de condições, entradas de dados, passos de execução e resultados esperados elaborados para verificar um requisito ou comportamento específico do software. Escrever casos de teste aleatórios costuma deixar lacunas ou gerar repetições inúteis; por isso, utilizamos <strong>técnicas formais de projeto de testes</strong>.
+            </p>
+
+            <h3>1. Particionamento de Equivalência (PE)</h3>
+            <p>
+                O <strong>Particionamento de Equivalência</strong> divide o conjunto de todas as entradas possíveis de um campo ou condição em grupos (partições) de dados que devem ser tratados pelo sistema da mesma maneira. A premissa é que, se um valor de uma partição válida funciona, os demais valores daquela mesma partição tendem a se comportar de forma semelhante — e o mesmo vale para partições inválidas.
+            </p>
+            <p>
+                Essa técnica reduz drasticamente a quantidade de testes necessários sem perder cobertura, exigindo que testemos pelo menos <strong>um valor de cada partição válida</strong> e <strong>valores de cada partição inválida</strong> (preferencialmente testando uma condição inválida por vez para não mascarar falhas).
+            </p>
+
+            <h3>2. Análise do Valor Limite (AVL)</h3>
+            <p>
+                A experiência mostra que grande parte dos erros de programação acontece exatamente nas <strong>fronteiras (limites)</strong> das faixas de valores — por causa de comparações como <code>&gt;</code> em vez de <code>&gt;=</code>, ou <code>&lt;</code> em vez de <code>&lt;=</code>.
+            </p>
+            <p>
+                A <strong>Análise do Valor Limite</strong> complementa o particionamento de equivalência focando nos valores que ficam <strong>no limite exato</strong> de uma regra e logo <strong>abaixo e acima</strong> desse limite (por exemplo: limite mínimo - 1, limite mínimo, limite mínimo + 1; e limite máximo - 1, limite máximo, limite máximo + 1).
+            </p>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Aplicando Particionamento e Valor Limite: Desconto por Quantidade</span>
+                Regra de negócio: <em>"A compra de <strong>1 a 10 unidades</strong> de um item recebe 5% de desconto. Acima de 10 até 50 unidades recebe 10%. Valores menores que 1 ou maiores que 50 são inválidos."</em><br><br>
+                <strong>Partições de Equivalência:</strong>
+                <ul>
+                    <li><em>Inválida inferior:</em> quantidade &le; 0 (ex.: <code>0</code>, <code>-3</code>).</li>
+                    <li><em>Válida (Faixa 1 - 5%):</em> quantidade entre <code>1</code> e <code>10</code> (ex.: <code>5</code>).</li>
+                    <li><em>Válida (Faixa 2 - 10%):</em> quantidade entre <code>11</code> e <code>50</code> (ex.: <code>25</code>).</li>
+                    <li><em>Inválida superior:</em> quantidade &gt; 50 (ex.: <code>51</code>, <code>100</code>).</li>
+                </ul>
+                <strong>Valores Limite Críticos:</strong> <code>0</code> (inválido), <code>1</code> (início válido 5%), <code>10</code> (fim válido 5%), <code>11</code> (início válido 10%), <code>50</code> (fim válido 10%) e <code>51</code> (inválido).
+            </div>
+
+            <h3>3. Tabela de Decisão</h3>
+            <p>
+                Quando o comportamento do sistema depende da <strong>combinação de múltiplas condições ou regras</strong> (variáveis booleanas ou cenários múltiplos), a <strong>Tabela de Decisão</strong> organiza todas as combinações relevantes em colunas/linhas e associa cada combinação à ação ou resultado esperado. Ela evita que o analista esqueça cruzamentos importantes de regras.
+            </p>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Condições / Ações</th>
+                            <th>Cenário 1</th>
+                            <th>Cenário 2</th>
+                            <th>Cenário 3</th>
+                            <th>Cenário 4</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Cliente possui assinatura ativa?</strong></td>
+                            <td>Sim</td>
+                            <td>Sim</td>
+                            <td>Não</td>
+                            <td>Não</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Saldo do cartão/crédito aprovado?</strong></td>
+                            <td>Sim</td>
+                            <td>Não</td>
+                            <td>Sim</td>
+                            <td>Não</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Resultado Esperado: Liberar acesso ao conteúdo?</strong></td>
+                            <td><strong>Sim</strong> (Liberado)</td>
+                            <td><strong>Não</strong> (Aviso de pagamento)</td>
+                            <td><strong>Não</strong> (Exige assinatura)</td>
+                            <td><strong>Não</strong> (Bloqueado)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Estrutura Clássica de um Caso de Teste</h3>
+            <p>
+                Para que qualquer pessoa da equipe consiga reproduzir o teste com clareza, um caso de teste bem estruturado costuma conter:
+            </p>
+            <ul>
+                <li><strong>ID e Título:</strong> Identificação única e descrição objetiva do que está sendo verificado.</li>
+                <li><strong>Requisito / Referência:</strong> Qual RF, RN ou história de usuário o caso cobre.</li>
+                <li><strong>Pré-condições:</strong> Estado inicial necessário antes de começar (ex.: "Usuário logado com perfil de atendente" ou "Produto cadastrado com estoque = 3").</li>
+                <li><strong>Passos de Execução:</strong> Sequência numerada e clara das ações realizadas.</li>
+                <li><strong>Dados de Entrada:</strong> Valores específicos usados no teste.</li>
+                <li><strong>Resultado Esperado:</strong> O comportamento exato que define se o teste passou ou falhou.</li>
+            </ul>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Execução e registro de resultados</h2>
+            </div>
+
+            <p>
+                Elaborar bons casos de teste é fundamental, mas o valor real surge na <strong>execução disciplinada</strong> e no <strong>registro claro e rastreável dos resultados</strong>. Um teste executado sem registro adequado gera perda de informação, retrabalho e discussões improdutivas sobre o que realmente aconteceu durante a verificação.
+            </p>
+
+            <h3>Status Comuns na Execução de Testes</h3>
+            <ul>
+                <li><strong>Aprovado (<em>Passed</em>):</strong> O comportamento real observado durante a execução corresponde integralmente ao resultado esperado.</li>
+                <li><strong>Reprovado / Falhou (<em>Failed</em>):</strong> O sistema apresentou um comportamento divergente do resultado esperado ou ocorreu erro/exceção não prevista.</li>
+                <li><strong>Bloqueado (<em>Blocked</em>):</strong> O caso de teste não pôde ser executado porque depende de uma etapa anterior ou funcionalidade que falhou ou ainda não está disponível.</li>
+                <li><strong>Não Executado (<em>Not Executed</em>):</strong> Ainda pendente de execução no ciclo atual.</li>
+            </ul>
+
+            <h3>Como Registrar uma Falha (Relatório de Bug) com Qualidade</h3>
+            <p>
+                Quando um caso de teste falha, o testador registra uma ocorrência (<em>bug report</em>) para que a equipe de desenvolvimento consiga reproduzir o problema rapidamente e corrigi-lo na raiz. Um bom registro de falha evita a frase temida pelo testador: <em>"Aqui na minha máquina funcionou!"</em>.
+            </p>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Elementos Essenciais de um Bom Registro de Falha</span>
+                <ol>
+                    <li><strong>Título Claro e Específico:</strong> Descreve o problema e o contexto (ex.: <em>"Erro 500 ao salvar cadastro de cliente quando o campo de telefone contém parênteses"</em>).</li>
+                    <li><strong>Ambiente e Versão:</strong> Sistema operacional, navegador/dispositivo, ambiente (homologação/teste) e versão ou <em>build</em> testada.</li>
+                    <li><strong>Passos para Reproduzir:</strong> Sequência exata, passo a passo, que leva ao problema.</li>
+                    <li><strong>Resultado Obtido vs. Resultado Esperado:</strong> O que realmente aconteceu versus o que deveria acontecer segundo o requisito.</li>
+                    <li><strong>Evidências:</strong> Prints de tela, gravação curta, mensagem de erro ou log relevante.</li>
+                    <li><strong>Severidade / Prioridade:</strong> Impacto técnico da falha (ex.: trava o sistema/perda de dados vs. erro estético menor) e urgência de correção.</li>
+                </ol>
+            </div>
+
+            <h3>Exemplo de Planilha / Registro de Execução e Falha</h3>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID Caso</th>
+                            <th>Descrição do Teste</th>
+                            <th>Dados de Entrada</th>
+                            <th>Resultado Esperado</th>
+                            <th>Status</th>
+                            <th>Observação / Evidência</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>CT-01</strong></td>
+                            <td>Login com e-mail e senha válidos</td>
+                            <td><code>ana@escola.edu</code> / <code>Senha@123</code></td>
+                            <td>Redirecionar para o painel inicial e exibir nome "Ana".</td>
+                            <td><strong>Aprovado</strong></td>
+                            <td>Executado no Chrome 128; fluxo concluído em &lt; 1s.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CT-02</strong></td>
+                            <td>Login com senha incorreta</td>
+                            <td><code>ana@escola.edu</code> / <code>Errada123</code></td>
+                            <td>Manter na tela de login e exibir "E-mail ou senha inválidos".</td>
+                            <td><strong>Aprovado</strong></td>
+                            <td>Acesso negado conforme RF01.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CT-03</strong></td>
+                            <td>Aplicar cupom de 15% em compra acima de R$ 100</td>
+                            <td>Subtotal: <code>R$ 150,00</code> | Cupom: <code>DESC15</code></td>
+                            <td>Total atualizado para <code>R$ 127,50</code> (desconto de R$ 22,50).</td>
+                            <td><strong>Reprovado</strong></td>
+                            <td>Bug #104: sistema aplicou 15% apenas sobre os itens, ignorando taxa de entrega ou exibiu R$ 135,00.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Ciclo de Correção e Reteste (Regressão Focal)</span>
+                Após registrar a falha <strong>Bug #104</strong>, o desenvolvedor corrige o cálculo do desconto e gera uma nova versão. O testador executa novamente o <strong>CT-03</strong> (verificando se agora calcula <code>R$ 127,50</code> corretamente) e também revisa cenários vizinhos (como compras abaixo de R$ 100 ou cupons inválidos) antes de marcar o defeito como encerrado.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 5</h3>
+            <p>Resolva as atividades abaixo aplicando os conceitos e técnicas de testes funcionais estudados nesta semana:</p>
+            
+            <ol>
+                <li>
+                    <strong>Testes Funcionais e Caixa-Preta:</strong> Explique o que é um teste funcional e por que ele é frequentemente classificado como um teste de <em>caixa-preta</em>. Qual é a diferença entre testar o <em>caminho feliz</em> e testar um <em>fluxo de exceção</em>?
+                </li>
+                <li>
+                    <strong>Particionamento de Equivalência e Valor Limite:</strong> Um sistema de inscrição em um curso técnico aceita candidatos com idade entre <strong>15 e 60 anos</strong> (inclusive).
+                    <ul>
+                        <li>a) Defina as partições de equivalência <strong>válidas</strong> e <strong>inválidas</strong> para o campo idade.</li>
+                        <li>b) Liste <strong>6 valores de teste</strong> estratégicos aplicando a <em>Análise do Valor Limite</em> (incluindo valores nos limites e fora deles) e indique qual seria o resultado esperado em cada um.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Elaboração de Caso de Teste:</strong> Escreva um caso de teste completo (contendo: <em>ID, Título, Pré-condições, Dados de Entrada, Passos de Execução e Resultado Esperado</em>) para verificar a funcionalidade de <strong>recuperação de senha por e-mail</strong> em um portal web.
+                </li>
+                <li>
+                    <strong>Registro de Falha e Status de Execução:</strong> Durante a execução de um teste de transferência bancária, o sistema debitou R$ 200,00 da conta de origem, mas exibiu mensagem de "Erro temporário" e não creditou o valor na conta de destino.
+                    <ul>
+                        <li>a) Qual deve ser o <strong>status</strong> desse caso de teste?</li>
+                        <li>b) Quais informações essenciais você incluiria no <strong>relatório de falha</strong> para ajudar o desenvolvedor a diagnosticar e corrigir o problema rapidamente?</li>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana4.html">&larr; Anterior: Semana 4</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="semana6.html">Próxima: Semana 6 &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

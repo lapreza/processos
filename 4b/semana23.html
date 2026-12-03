@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 23: Docker Fundamentals - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">4º Bimestre &bull; Semana 23 (S23)</span>
+            <h1>Docker Fundamentals</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="../index.html">1º Bimestre</a>
+                <a href="../2b/index.html">2º Bimestre</a>
+                <a href="../3b/index.html">3º Bimestre</a>
+                <a href="index.html" class="active">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana22.html">&larr; Anterior: Semana 22</a>
+            <span><strong>Semana 23 de 26</strong></span>
+            <a href="semana24.html">Próxima: Semana 24 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: Conceitos de Namespaces e cgroups</a></li>
+                <li><a href="#aula2">Aula 2: Dockerfile Multi-stage e Distroless</a></li>
+                <li><a href="#aula3">Aula 3: Compose, Redes e Logs</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>Conceitos de Namespaces e cgroups</h2>
+            </div>
+
+            <p>
+                Contêineres não são máquinas virtuais completas com um sistema operacional convidado inteiro emulado por hipervisor: no Linux, um contêiner é um <strong>processo (ou grupo de processos) isolado e limitado</strong> rodando diretamente sobre o kernel do sistema hospedeiro (<em>host</em>). Esse mecanismo depende de dois recursos centrais do kernel Linux: <strong>Namespaces</strong> e <strong>cgroups (<em>Control Groups</em>)</strong>.
+            </p>
+
+            <h3>Namespaces (Isolamento de Visibilidade) vs. cgroups (Controle de Recursos)</h3>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mecanismo do Kernel</th>
+                            <th>O que Controla</th>
+                            <th>Exemplos Práticos no Contêiner</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Namespaces</strong></td>
+                            <td>O que o processo <strong>enxerga</strong> (escopo e isolamento de recursos globais).</td>
+                            <td>
+                                &bull; <code>pid</code>: árvore de processos isolada (processo vira PID 1 dentro do contêiner).<br>
+                                &bull; <code>net</code>: interfaces de rede, portas e tabelas de rotas próprias.<br>
+                                &bull; <code>mnt</code>: sistema de arquivos raiz montado independentemente.<br>
+                                &bull; <code>uts</code>: nome de host (<em>hostname</em>) próprio.<br>
+                                &bull; <code>ipc</code> e <code>user</code>: comunicação interprocessos e mapeamento de usuários/UIDs.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>cgroups (Control Groups)</strong></td>
+                            <td>O <strong>quanto</strong> de recurso físico o processo pode consumir (limites e contabilização).</td>
+                            <td>
+                                &bull; Limitar uso de <strong>CPU</strong> (cotas/pesos) para um serviço não monopolizar o host.<br>
+                                &bull; Limitar <strong>memória RAM</strong> (e evitar que um vazamento derrube toda a máquina).<br>
+                                &bull; Restringir <strong>I/O de disco</strong> ou número de processos/PIDs.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Isolamento Sem Perder Eficiência</span>
+                Como vários contêineres compartilham o mesmo kernel Linux do host, eles inicializam em frações de segundo e consomem muito menos memória base do que múltiplas VMs — exigindo, em contrapartida, atenção à segurança do kernel e à definição explícita de limites de recursos.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Dockerfile Multi-stage e Distroless</h2>
+            </div>
+
+            <p>
+                Imagens de contêiner muito grandes demoram mais para baixar no pipeline e no cluster, ampliam a superfície de ataque (mais pacotes e utilitários instalados significam mais vulnerabilidades potenciais) e aumentam o custo de armazenamento. Para gerar imagens enxutas e seguras, combinamos <strong>Multi-stage Builds</strong> e <strong>imagens base minimalistas / Distroless</strong>.
+            </p>
+
+            <h3>Multi-stage Builds (Construção em Múltiplos Estágios)</h3>
+            <p>
+                Em um <strong>Dockerfile multi-stage</strong>, você usa múltiplas instruções <code>FROM</code> no mesmo arquivo. O primeiro estágio (ex.: <code>builder</code>) contém compiladores, SDKs, gerenciadores de pacotes e ferramentas de build; o estágio final copia apenas o <strong>artefato compilado ou aplicação pronta</strong> para uma imagem limpa de execução.
+            </p>
+
+            <h3>Imagens Distroless</h3>
+            <p>
+                Imagens <strong>Distroless</strong> (como as mantidas pelo ecossistema GoogleDistroless) contêm apenas a aplicação e suas dependências mínimas de runtime — <strong>sem shell (<code>/bin/sh</code>, <code>/bin/bash</code>), sem gerenciador de pacotes (<code>apt</code>, <code>apk</code>) e sem utilitários de linha de comando</strong>. Se um atacante explorar uma vulnerabilidade na aplicação, não encontrará ferramentas de sistema prontas no contêiner para baixar malware ou abrir um shell interativo.
+            </p>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo Prático: Dockerfile Multi-stage com Estágio Final Distroless</span>
+                <pre>
+# Estagio 1: Build da aplicacao
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+# Estagio 2: Imagem final enxuta (Distroless)
+FROM gcr.io/distroless/nodejs20-debian12
+WORKDIR /app
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/node_modules ./node_modules
+USER nonroot
+EXPOSE 3000
+CMD ["dist/server.js"]</pre>
+            </div>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Boas Práticas Complementares de Imagem</span>
+                Use um arquivo <code>.dockerignore</code> para não enviar <code>node_modules</code> locais, <code>.git</code> ou arquivos temporários no contexto de build, ordene instruções aproveitando o cache de camadas e evite rodar processos como <code>root</code> sem necessidade.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Compose, Redes e Logs</h2>
+            </div>
+
+            <p>
+                Aplicações reais raramente rodam em um único contêiner isolado: costumam envolver uma API ou aplicação web, um banco de dados, cache ou fila de mensagens, volumes persistentes e comunicação segura entre serviços. O <strong>Docker Compose</strong> permite orquestrar esse conjunto multi-contêiner de forma declarativa em um arquivo <code>compose.yaml</code> (ou <code>docker-compose.yml</code>).
+            </p>
+
+            <h3>Redes, Volumes e Observabilidade de Logs</h3>
+            <ul>
+                <li><strong>Redes (Networks):</strong> O Compose cria por padrão uma rede <em>bridge</em> isolada para a stack onde os serviços se comunicam pelo <strong>nome do serviço</strong> via DNS interno (ex.: a API acessa o banco no host <code>db</code> na porta <code>5432</code>), sem expor portas internas ao host sem necessidade.</li>
+                <li><strong>Volumes e Persistência:</strong> Dados de banco de dados devem ficar em <strong>volumes</strong> gerenciados ou montagens dedicadas para não serem perdidos quando o contêiner for recriado.</li>
+                <li><strong>Logs:</strong> Aplicações conteinerizadas devem escrever logs estruturados em <strong><code>stdout</code> e <code>stderr</code></strong>, permitindo acompanhar o comportamento com <code>docker compose logs -f</code> e centralizar a coleta em ferramentas de observabilidade.</li>
+            </ul>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo Prático: <code>compose.yaml</code> para API + Banco de Dados</span>
+                <pre>
+services:
+  api:
+    build: .
+    ports:
+      - "8080:3000"
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+    depends_on:
+      - db
+    networks:
+      - app-net
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_DB=appdb
+      - POSTGRES_USER=appuser
+      - POSTGRES_PASSWORD=appsecret
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - app-net
+
+networks:
+  app-net:
+    driver: bridge
+
+volumes:
+  pgdata:</pre>
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 23</h3>
+            <p>Resolva as questões abaixo para consolidar fundamentos de Docker, namespaces, cgroups, multi-stage builds e Compose:</p>
+            
+            <ol>
+                <li>
+                    <strong>Namespaces vs. cgroups:</strong> Explique a diferença entre o papel dos <strong>namespaces</strong> e o papel dos <strong>cgroups</strong> no isolamento de contêineres Linux e dê um exemplo concreto de cada um.
+                </li>
+                <li>
+                    <strong>Benefícios do Multi-stage Build e Distroless:</strong> Por que separar compilação e execução em um <em>Dockerfile multi-stage</em> e usar uma imagem base <em>Distroless</em> reduz tamanho, melhora o tempo de pipeline e aumenta a segurança da aplicação?
+                </li>
+                <li>
+                    <strong>Comunicação em Rede no Docker Compose:</strong> Em uma stack com os serviços <code>api</code> e <code>db</code> na mesma rede do Docker Compose, como a aplicação consegue alcançar o banco de dados sem depender de um IP fixo configurado manualmente?
+                </li>
+                <li>
+                    <strong>Logs e Persistência de Dados:</strong> Por que não é boa prática salvar dados críticos de um banco de dados apenas dentro do sistema de arquivos efêmero do contêiner e por que aplicações em contêiner devem enviar logs para <code>stdout</code> e <code>stderr</code>?
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana22.html">&larr; Anterior: Semana 22</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="semana24.html">Próxima: Semana 24 &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

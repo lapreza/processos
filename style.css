@@ -1,0 +1,512 @@
+/* ==========================================================================
+   VARIABLES & PALETA (Cinza Arquitetônico + Marrom Café / Bronze)
+   ========================================================================== */
+:root {
+    /* Tons de Cinza */
+    --gray-bg: #f4f3f1;           /* Fundo principal (cinza muito leve e quente) */
+    --gray-surface: #ffffff;      /* Fundo de cards e áreas de leitura */
+    --gray-subtle: #e8e6e3;       /* Fundos secundários / headers de tabela */
+    --gray-border: #d1cdc7;       /* Bordas sutis */
+    --gray-text-muted: #5c5852;   /* Textos secundários / legendas */
+    --gray-text-main: #2b2927;    /* Texto principal (chumbo escuro para leitura) */
+    --gray-dark: #232220;         /* Cabeçalho principal e rodapé */
+
+    /* Tons de Marrom */
+    --brown-primary: #5d4037;     /* Marrom Café principal (títulos, botões) */
+    --brown-dark: #3e2723;        /* Marrom Espresso (hover, destaques fortes) */
+    --brown-accent: #8d6e63;      /* Marrom Médio / Bronze (tags, bordas ativas) */
+    --brown-light-bg: #f7f3f0;    /* Fundo suave amadeirado para caixas de destaque */
+    --brown-border: #d7ccc8;      /* Borda suave marrom */
+
+    /* Tipografia e Medidas */
+    --font-sans: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'Consolas', 'Courier New', monospace;
+    --radius: 6px;
+    --shadow: 0 2px 6px rgba(35, 34, 32, 0.08);
+}
+
+/* ==========================================================================
+   RESET E BASE
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--gray-bg);
+    color: var(--gray-text-main);
+    line-height: 1.65;
+    font-size: 16px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   CABEÇALHO E NAVEGAÇÃO ENTRE BIMESTRES
+   ========================================================================== */
+.site-header {
+    background-color: var(--gray-dark);
+    color: #f5f5f4;
+    padding: 2.2rem 0 1.5rem 0;
+    border-bottom: 5px solid var(--brown-primary);
+}
+
+.badge-disciplina {
+    display: inline-block;
+    background-color: var(--brown-primary);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+}
+
+.site-header h1 {
+    font-size: 1.95rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 0.4rem;
+    color: #ffffff;
+}
+
+.site-header .subtitle {
+    color: #c7c3bd;
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Navegação de Bimestres */
+.bimestre-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 1rem;
+    border-top: 1px solid #3f3d3a;
+}
+
+.bimestre-nav a {
+    text-decoration: none;
+    color: #e0ddd8;
+    background-color: #32302d;
+    padding: 8px 18px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.92rem;
+    border: 1px solid #4a4743;
+    transition: all 0.2s ease;
+}
+
+.bimestre-nav a:hover {
+    background-color: var(--brown-dark);
+    border-color: var(--brown-accent);
+    color: #ffffff;
+}
+
+.bimestre-nav a.active {
+    background-color: var(--brown-primary);
+    border-color: var(--brown-accent);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   CONTEÚDO PRINCIPAL (INDEX)
+   ========================================================================== */
+main {
+    padding: 2rem 0 3.5rem 0;
+}
+
+.intro-box {
+    background-color: var(--gray-surface);
+    border: 1px solid var(--gray-border);
+    border-left: 5px solid var(--brown-primary);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.8rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+}
+
+.intro-box h2 {
+    color: var(--brown-primary);
+    font-size: 1.35rem;
+    margin-bottom: 0.6rem;
+}
+
+.intro-box p {
+    margin-bottom: 0.8rem;
+}
+
+.intro-box p:last-child {
+    margin-bottom: 0;
+}
+
+.aviso-estrutura {
+    background-color: var(--brown-light-bg);
+    border: 1px solid var(--brown-border);
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    font-size: 0.94rem;
+    color: var(--brown-dark);
+}
+
+/* Grid de Cards das Semanas */
+.semanas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 1.5rem;
+}
+
+.semana-card {
+    background-color: var(--gray-surface);
+    border: 1px solid var(--gray-border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.semana-card:hover {
+    border-color: var(--brown-accent);
+    transform: translateY(-2px);
+}
+
+.card-header {
+    background-color: var(--gray-subtle);
+    padding: 1.1rem 1.3rem;
+    border-bottom: 1px solid var(--gray-border);
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.semana-tag {
+    display: inline-block;
+    background-color: var(--gray-dark);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+}
+
+.card-header h3 {
+    color: var(--brown-dark);
+    font-size: 1.15rem;
+    line-height: 1.3;
+}
+
+.semana-desc {
+    padding: 1rem 1.3rem 0.5rem 1.3rem;
+    font-size: 0.94rem;
+    color: var(--gray-text-muted);
+}
+
+.aulas-lista {
+    list-style: none;
+    padding: 0.5rem 1.3rem 1.2rem 1.3rem;
+    margin-top: auto;
+}
+
+.aulas-lista li {
+    font-size: 0.92rem;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--gray-border);
+    color: var(--gray-text-main);
+}
+
+.aulas-lista li:last-child {
+    border-bottom: none;
+}
+
+.aulas-lista li strong {
+    color: var(--brown-primary);
+}
+
+.card-footer {
+    padding: 0.9rem 1.3rem;
+    background-color: #faf9f8;
+    border-top: 1px solid var(--gray-border);
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.btn-acessar {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background-color: var(--brown-primary);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.94rem;
+    padding: 10px 14px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-acessar:hover {
+    background-color: var(--brown-dark);
+}
+
+/* ==========================================================================
+   ESTILOS PARA AS PÁGINAS DE CONTEÚDO SEMANAL (semana1.html ... semana7.html)
+   ========================================================================== */
+.breadcrumb {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background-color: var(--gray-surface);
+    padding: 0.8rem 1.2rem;
+    border: 1px solid var(--gray-border);
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+    font-size: 0.92rem;
+}
+
+.breadcrumb a {
+    color: var(--brown-primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+/* Índice rápido das 3 aulas no topo da semana */
+.sumario-semana {
+    background-color: var(--brown-light-bg);
+    border: 1px solid var(--brown-border);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.sumario-semana h2 {
+    font-size: 1.1rem;
+    color: var(--brown-dark);
+    margin-bottom: 0.6rem;
+}
+
+.sumario-semana ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sumario-semana a {
+    display: inline-block;
+    background-color: var(--gray-surface);
+    color: var(--brown-primary);
+    border: 1px solid var(--brown-border);
+    padding: 6px 14px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.sumario-semana a:hover {
+    background-color: var(--brown-primary);
+    color: #ffffff;
+}
+
+/* Bloco de cada Aula dentro da Semana */
+.aula-section {
+    background-color: var(--gray-surface);
+    border: 1px solid var(--gray-border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+    box-shadow: var(--shadow);
+}
+
+.aula-header {
+    border-bottom: 2px solid var(--brown-primary);
+    padding-bottom: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.aula-numero {
+    display: inline-block;
+    background-color: var(--brown-primary);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+}
+
+.aula-header h2 {
+    font-size: 1.55rem;
+    color: var(--gray-dark);
+}
+
+.aula-section h3 {
+    color: var(--brown-primary);
+    font-size: 1.2rem;
+    margin: 1.6rem 0 0.7rem 0;
+}
+
+.aula-section p {
+    margin-bottom: 1rem;
+    text-align: justify;
+}
+
+.aula-section ul, .aula-section ol {
+    margin: 0.8rem 0 1.2rem 1.6rem;
+}
+
+.aula-section li {
+    margin-bottom: 0.5rem;
+}
+
+/* Caixas Didáticas (Exemplo, Atenção, Conceito-Chave) */
+.box-didatico {
+    background-color: var(--gray-bg);
+    border-left: 4px solid var(--gray-dark);
+    padding: 1.1rem 1.4rem;
+    margin: 1.4rem 0;
+    border-radius: 0 4px 4px 0;
+}
+
+.box-exemplo {
+    background-color: var(--brown-light-bg);
+    border-left: 4px solid var(--brown-primary);
+    padding: 1.1rem 1.4rem;
+    margin: 1.4rem 0;
+    border-radius: 0 4px 4px 0;
+}
+
+.box-titulo {
+    font-weight: 700;
+    color: var(--brown-dark);
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.98rem;
+}
+
+/* Tabelas Comparativas */
+.tabela-wrapper {
+    overflow-x: auto;
+    margin: 1.5rem 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+}
+
+th {
+    background-color: var(--gray-dark);
+    color: #ffffff;
+    text-align: left;
+    padding: 10px 14px;
+    border: 1px solid var(--gray-dark);
+}
+
+td {
+    padding: 10px 14px;
+    border: 1px solid var(--gray-border);
+    vertical-align: top;
+}
+
+tr:nth-child(even) td {
+    background-color: #faf9f8;
+}
+
+/* Código / Artefatos */
+pre {
+    background-color: #262523;
+    color: #f2efeb;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    padding: 1.1rem;
+    border-radius: 4px;
+    overflow-x: auto;
+    margin: 1.2rem 0;
+    border-left: 4px solid var(--brown-accent);
+}
+
+/* Bloco de Exercícios / Fixação */
+.exercicios-box {
+    background-color: #f9f8f6;
+    border: 1px solid var(--brown-border);
+    border-top: 4px solid var(--brown-dark);
+    border-radius: var(--radius);
+    padding: 1.8rem;
+    margin-top: 2rem;
+}
+
+.exercicios-box h3 {
+    color: var(--brown-dark);
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   RODAPÉ E IMPRESSÃO
+   ========================================================================== */
+.site-footer {
+    background-color: var(--gray-dark);
+    color: #d6d3ce;
+    padding: 1.8rem 0;
+    text-align: center;
+    font-size: 0.92rem;
+    border-top: 4px solid var(--brown-primary);
+}
+
+.site-footer a {
+    color: #e6ccb2;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+.footer-note {
+    font-size: 0.84rem;
+    color: #9e9a93;
+    margin-top: 0.4rem;
+}
+
+@media print {
+    body {
+        background-color: #ffffff;
+        color: #000000;
+    }
+    .site-header {
+        background-color: #ffffff;
+        color: #000000;
+        border-bottom: 2px solid #000000;
+        padding: 1rem 0;
+    }
+    .site-header h1 {
+        color: #000000;
+    }
+    .bimestre-nav, .breadcrumb, .btn-acessar {
+        display: none;
+    }
+    .aula-section, .semana-card {
+        box-shadow: none;
+        border: 1px solid #999999;
+        break-inside: avoid;
+    }
+}

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 9: Métricas de Teste &amp; Cobertura Funcional - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">2º Bimestre &bull; Semana 9 (S9)</span>
+            <h1>Métricas de Teste &amp; Cobertura Funcional</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="../index.html">1º Bimestre</a>
+                <a href="index.html" class="active">2º Bimestre</a>
+                <a href="../3b/index.html">3º Bimestre</a>
+                <a href="../4b/index.html">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana8.html">&larr; Anterior: Semana 8</a>
+            <span><strong>Semana 9 de 14</strong></span>
+            <a href="semana10.html">Próxima: Semana 10 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: Indicadores de qualidade em testes</a></li>
+                <li><a href="#aula2">Aula 2: Ferramentas de métricas – Relatórios automatizados</a></li>
+                <li><a href="#aula3">Aula 3: Revisão de plano de teste com base em métricas</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>Indicadores de qualidade em testes</h2>
+            </div>
+
+            <p>
+                Na gestão de qualidade de software, frases vagas como <em>"acho que testamos bastante"</em> ou <em>"o sistema parece estável"</em> não oferecem base segura para decidir se uma versão está pronta para ir ao ar. As <strong>métricas e indicadores de teste</strong> transformam a execução de testes em dados objetivos, permitindo acompanhar o progresso, avaliar riscos e tomar decisões embasadas.
+            </p>
+
+            <p>
+                Um bom indicador não serve apenas para "cobrar números" de pessoas, mas sim para <strong>enxergar gargalos, medir cobertura e reduzir incertezas</strong>. Métricas isoladas ou distorcidas (como premiar quem abre mais bugs irrelevantes ou quem cria casos de teste superficiais) podem gerar efeitos contraproducentes.
+            </p>
+
+            <h3>Principais Indicadores de Qualidade e Cobertura</h3>
+            <ul>
+                <li><strong>Cobertura de Requisitos (<em>Requirements Coverage</em>):</strong> Indica qual percentual dos requisitos funcionais, regras de negócio ou histórias de usuário possui casos de teste associados e executados. Se um requisito crítico não tem caso de teste, ele está "no escuro".</li>
+                <li><strong>Taxa de Execução de Testes:</strong> Mede o andamento do plano de testes em relação ao total planejado para o ciclo ou release.</li>
+                <li><strong>Taxa de Aprovação / Falha (<em>Pass / Fail Rate</em>):</strong> Mostra a proporção de casos de teste aprovados, reprovados ou bloqueados. Um pico repentino de falhas ou bloqueios sinaliza instabilidade na versão (<em>build</em>) ou necessidade de reavaliar o escopo do teste.</li>
+                <li><strong>Densidade de Defeitos:</strong> Relaciona a quantidade de defeitos encontrados a um módulo, funcionalidade ou tamanho do componente (ex.: bugs por módulo ou por 100 pontos de função/história), ajudando a identificar áreas mais frágeis do sistema.</li>
+                <li><strong>Eficácia de Detecção de Defeitos (DRE - <em>Defect Removal Efficiency</em>):</strong> Avalia a proporção de defeitos encontrados <em>antes</em> da entrega em produção em comparação ao total de defeitos encontrados antes + defeitos relatados pelos usuários em produção.</li>
+            </ul>
+
+            <h3>Fórmulas Fundamentais na Prática</h3>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Indicador</th>
+                            <th>Fórmula / Cálculo Básico</th>
+                            <th>Interpretação Gerencial</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Cobertura de Requisitos (%)</strong></td>
+                            <td><code>(Requisitos cobertos por testes / Total de requisitos) &times; 100</code></td>
+                            <td>Valores baixos indicam risco de funcionalidades críticas irem para produção sem verificação adequada.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Percentual de Execução (%)</strong></td>
+                            <td><code>(Casos executados / Total de casos planejados) &times; 100</code></td>
+                            <td>Acompanha o ritmo de avanço da equipe de testes em relação ao prazo do ciclo.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Taxa de Falha nos Testes (%)</strong></td>
+                            <td><code>(Casos reprovados / Casos executados) &times; 100</code></td>
+                            <td>Ajuda a medir a estabilidade da versão testada e a maturidade do código entregue.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo Prático: Por que "85% de Casos Aprovados" Pode Esconder Risco?</span>
+                Imagine que um sistema possui 20 requisitos e 100 casos de teste. 85 casos foram aprovados, mas todos os 15 casos que falharam ou não foram executados pertencem ao módulo de <strong>pagamento e emissão de nota fiscal</strong> (requisito crítico). Olhar apenas para o número global de 85% daria falsa sensação de segurança; analisar a cobertura por módulo crítico revela o risco real antes do lançamento.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Ferramentas de métricas – Relatórios automatizados</h2>
+            </div>
+
+            <p>
+                Compilar planilhas manualmente todos os dias consome tempo precioso da equipe e aumenta o risco de erros de fórmula ou versões desatualizadas. Em ambientes modernos, tanto ferramentas de gestão de testes quanto frameworks de automação geram <strong>relatórios automatizados</strong> com gráficos, logs, tempos de execução e histórico de versões.
+            </p>
+
+            <h3>Onde Surgem os Relatórios Automatizados?</h3>
+            <ul>
+                <li><strong>Ferramentas de Gestão de Testes e Ciclo de Vida:</strong> Plataformas integradas a sistemas de tarefas (como Jira + Xray/Zephyr, Azure DevOps Test Plans ou TestRail) vinculam requisitos, casos de teste e bugs automaticamente, atualizando painéis de cobertura e status em tempo real.</li>
+                <li><strong>Frameworks de Testes Automatizados e Pipelines CI/CD:</strong> Ferramentas de automação web, API ou unitária (como Selenium WebDriver, Cypress, Playwright, JUnit/Pytest) e pipelines de Integração Contínua (GitHub Actions, GitLab CI, Jenkins) produzem relatórios estruturados (HTML, XML/JUnit, Allure) a cada execução automática.</li>
+            </ul>
+
+            <h3>O que Observar em um Relatório de Teste?</h3>
+            <p>
+                Um relatório automatizado eficiente deve ir além de apenas mostrar "verde" ou "vermelho". Os elementos mais úteis incluem:
+            </p>
+            <ol>
+                <li><strong>Resumo Executivo do Ciclo:</strong> Total de testes, aprovados, falhos, bloqueados, pendentes e taxa de sucesso.</li>
+                <li><strong>Detalhamento de Falhas e Logs:</strong> Mensagem de erro, stack trace, tempo gasto em cada passo e evidências (capturas de tela ou vídeos quando disponível).</li>
+                <li><strong>Tendência Histórica (Evolução entre Execuções):</strong> Comparação entre a execução de ontem e a de hoje — fundamental para verificar se a estabilidade está melhorando ou se novas regressões surgiram.</li>
+                <li><strong>Rastreabilidade por Módulo / Funcionalidade:</strong> Quais áreas concentram mais falhas recorrentes ou testes instáveis (<em>flaky tests</em>).</li>
+            </ol>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Cuidado com os "Flaky Tests" (Testes Instáveis)</span>
+                Um <em>flaky test</em> é um teste automatizado que ora passa, ora falha sem que o código da aplicação tenha sido alterado — geralmente por causa de esperas mal configuradas (<em>timeouts</em>), dependência de rede externa ou dados compartilhados entre testes. Se não forem investigados e estabilizados, testes instáveis fazem a equipe perder confiança nos relatórios automatizados.
+            </div>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo de Leitura de Relatório Consolidado de Ciclo</span>
+                <pre>
+Relatório de Execução - Release 2.4 (Ambiente: Homologação)
+----------------------------------------------------------------
+Requisitos no escopo: 25  |  Requisitos com testes: 23 (92% cobertura)
+Casos planejados:     120 |  Casos executados:       108 (90% execução)
+Aprovados:             94 |  Reprovados:              10 (9,2% de falha)
+Bloqueados:             4 |  Não executados:          12
+Módulo com mais falhas: Pagamentos &amp; Cupons (6 dos 10 defeitos)</pre>
+                Esse resumo mostra com clareza que a execução está avançada (90%), mas o módulo de <strong>Pagamentos &amp; Cupons</strong> concentra 60% dos defeitos e ainda há 2 requisitos sem cobertura de testes.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Revisão de plano de teste com base em métricas</h2>
+            </div>
+
+            <p>
+                Métricas coletadas e não utilizadas são apenas números decorativos. O grande valor da mensuração está em <strong>revisar e ajustar o plano de teste</strong> ao longo do projeto, realocando esforços onde o risco é maior e corrigindo falhas de planejamento antes que o prazo expire.
+            </p>
+
+            <h3>Como as Métricas Guiam Ajustes no Plano de Teste</h3>
+            <ul>
+                <li><strong>Baixa cobertura em requisitos críticos:</strong> Se métricas apontam que funcionalidades essenciais (ex.: autenticação, estoque ou cálculo de frete) têm pouca ou nenhuma cobertura, o plano de teste deve ser revisado para priorizar a criação e execução imediata de casos de teste nesses pontos, adiando cenários de baixa relevância se o tempo for curto.</li>
+                <li><strong>Concentração elevada de bugs em um módulo:</strong> Quando um módulo apresenta alta densidade de defeitos, vale ampliar os testes de regressão nessa área, revisar requisitos ambíguos ligados a ele e solicitar atenção extra da equipe de desenvolvimento antes de seguir para outras partes.</li>
+                <li><strong>Alto número de testes bloqueados:</strong> Se muitos casos estão bloqueados por uma mesma falha (ex.: tela de cadastro de produto não salva, bloqueando 8 testes seguintes de edição, busca e carrinho), a prioridade imediata passa a ser destravar o defeito bloqueador e reorganizar a ordem de execução.</li>
+                <li><strong>Atraso na taxa de execução frente ao cronograma:</strong> Se restam poucos dias para o fim do ciclo e apenas 55% dos casos manuais foram executados, revisa-se o plano aplicando <strong>teste baseado em risco</strong>: foca nos fluxos de maior impacto para o negócio e automatiza ou agrupa verificações repetitivas.</li>
+            </ul>
+
+            <h3>Ciclo Contínuo: Medir &rarr; Analisar &rarr; Ajustar</h3>
+            <div class="box-didatico">
+                <span class="box-titulo">Plano de Teste como Documento Vivo</span>
+                Um plano de teste não é uma peça imutável escrita no primeiro dia e esquecida na gaveta. À medida que o software evolui, novas mudanças entram no escopo e as métricas mostram onde estão os gargalos reais, a equipe revisa prioridades, massas de dados, ambientes e critérios de saída (condições mínimas para aprovar uma release).
+            </div>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Estudo de Caso: Revisão de Plano no Meio de um Ciclo</span>
+                Faltando 4 dias para a entrega de uma versão de um sistema escolar, o painel mostra: 70% dos testes executados, 18% de taxa de falha nos módulos de <em>Diário de Classe</em> e <em>Boletim</em>, e 0% dos testes executados no módulo de <em>Temas Escuros/Acessibilidade</em>.<br>
+                <strong>Revisão do plano:</strong> A equipe mantém a execução completa e a retestagem rigorosa em <em>Diário de Classe</em> e <em>Boletim</em> (risco alto e impacto direto no fechamento de notas), executa apenas os cenários essenciais de acessibilidade e transfere ajustes estéticos não críticos para a próxima versão planejada.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 9</h3>
+            <p>Resolva as questões abaixo aplicando indicadores de teste, relatórios e revisão de planos:</p>
+            
+            <ol>
+                <li>
+                    <strong>Cálculo de Indicadores:</strong> Em um ciclo de testes de um aplicativo de entregas, foram planejados <strong>80 casos de teste</strong> para cobrir <strong>20 requisitos</strong>. Até o momento, <strong>17 requisitos</strong> possuem casos de teste vinculados, <strong>60 casos de teste</strong> foram executados, <strong>48 foram aprovados</strong>, <strong>9 reprovaram</strong> e <strong>3 ficaram bloqueados</strong>. Calcule:
+                    <ul>
+                        <li>a) A <strong>Cobertura de Requisitos (%)</strong>;</li>
+                        <li>b) O <strong>Percentual de Execução (%)</strong>;</li>
+                        <li>c) A <strong>Taxa de Falha (%)</strong> entre os casos executados (considerando aprovados + reprovados ou o total executado conforme explicar).</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Relatórios Automatizados e <em>Flaky Tests</em>:</strong> Explique qual é a utilidade dos relatórios gerados automaticamente por ferramentas de teste e o que é um <em>flaky test</em> (teste instável), indicando por que ele prejudica a confiança da equipe.
+                </li>
+                <li>
+                    <strong>Revisão do Plano de Teste com Base em Métricas:</strong> Suponha que as métricas de um projeto mostrem que o módulo de <em>Cadastro de Clientes</em> concentra <strong>70% de todos os bugs encontrados</strong> e que <strong>10 casos de teste</strong> estão <strong>bloqueados</strong> aguardando a correção de um erro na tela inicial. Quais ações práticas você proporia na revisão do plano de teste?
+                </li>
+                <li>
+                    <strong>Análise Crítica de Indicador:</strong> Por que depender de apenas um único indicador (como "porcentagem total de casos aprovados") pode levar a uma decisão errada sobre liberar ou não um software para os usuários?
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana8.html">&larr; Anterior: Semana 8</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="semana10.html">Próxima: Semana 10 &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

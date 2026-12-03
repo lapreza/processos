@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 8: Casos de Teste Funcional &amp; Automação Básica - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">2º Bimestre &bull; Semana 8 (S8)</span>
+            <h1>Casos de Teste Funcional &amp; Automação Básica</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="../index.html">1º Bimestre</a>
+                <a href="index.html" class="active">2º Bimestre</a>
+                <a href="../3b/index.html">3º Bimestre</a>
+                <a href="../4b/index.html">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="index.html">&larr; Voltar para o Índice do 2º Bimestre</a>
+            <span><strong>Semana 8 de 14</strong></span>
+            <a href="semana9.html">Próxima: Semana 9 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: Estrutura de um caso de teste (cenário, dados, resultado esperado)</a></li>
+                <li><a href="#aula2">Aula 2: Introdução à automação com Selenium IDE</a></li>
+                <li><a href="#aula3">Aula 3: Análise de resultados e registro de defeitos</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>Estrutura de um caso de teste (cenário, dados, resultado esperado)</h2>
+            </div>
+
+            <p>
+                Para que uma equipe de qualidade consiga testar um sistema de forma organizada, repetível e auditável, não basta "clicar nas telas aleatoriamente". É necessário transformar os requisitos e critérios de aceitação em roteiros objetivos chamados <strong>Casos de Teste</strong>.
+            </p>
+
+            <p>
+                De acordo com normas como a <em>ISO/IEC/IEEE 29119-3</em>, um caso de teste especifica um conjunto de condições de teste, entradas, ações de execução e resultados esperados desenvolvidos para atingir um objetivo particular — como verificar um requisito funcional ou validar o tratamento de uma exceção.
+            </p>
+
+            <h3>Anatomia Completa de um Caso de Teste Profissional</h3>
+            <p>
+                Embora diferentes ferramentas (como Jira/Xray, Azure DevOps, TestRail ou planilhas estruturadas) organizem os campos à sua maneira, todo caso de teste bem especificado contém os seguintes elementos:
+            </p>
+            <ul>
+                <li><strong>Identificador (ID):</strong> Código único para rastreabilidade (ex.: <code>CT-001</code>, <code>CT-LOGIN-02</code>).</li>
+                <li><strong>Título / Objetivo:</strong> Frase curta e direta descrevendo o que o teste valida (ex.: <em>"Validar bloqueio de login após 3 tentativas consecutivas com senha inválida"</em>).</li>
+                <li><strong>Requisito Vinculado:</strong> Referência ao requisito funcional, regra de negócio ou história de usuário coberta (ex.: <code>RF01 / RN03</code>).</li>
+                <li><strong>Pré-condições:</strong> Estado inicial obrigatório do sistema antes de iniciar os passos (ex.: <em>"Usuário 'aluno@escola.edu' cadastrado e ativo no banco de dados; navegador na tela inicial de login"</em>).</li>
+                <li><strong>Cenário / Passos de Execução:</strong> Sequência numerada, atômica e sem ambiguidade das ações que o testador ou robô deve realizar.</li>
+                <li><strong>Massa de Dados (Dados de Entrada):</strong> Valores concretos utilizados em cada passo (e-mails, senhas, CPFs, quantidades, datas), evitando instruções vagas como "digite um valor qualquer".</li>
+                <li><strong>Resultado Esperado:</strong> O comportamento exato, verificável e observável que o software deve apresentar ao final da execução (ex.: <em>"Exibir mensagem 'Conta bloqueada temporariamente por 15 minutos' e não redirecionar para o painel"</em>).</li>
+                <li><strong>Pós-condições (opcional):</strong> Estado em que o sistema deve permanecer após o teste (ex.: limpeza de registros temporários criados durante o teste).</li>
+            </ul>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Boas Práticas na Escrita de Casos de Teste</span>
+                <ul>
+                    <li><strong>Independência:</strong> Sempre que possível, um caso de teste não deve depender de outro ter rodado antes para funcionar; use as <em>Pré-condições</em> para preparar o estado inicial.</li>
+                    <li><strong>Clareza Imperativa:</strong> Escreva passos com verbos no imperativo ou infinitivo direto (<em>"1. Preencher o campo E-mail com..."</em>, <em>"2. Clicar no botão Entrar"</em>).</li>
+                    <li><strong>Foco Único:</strong> Cada caso de teste deve validar uma condição específica. Misturar cinco validações diferentes em um único caso dificulta saber exatamente o que falhou.</li>
+                </ul>
+            </div>
+
+            <h3>Exemplo Prático Estruturado</h3>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Campo</th>
+                            <th>Especificação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>ID / Título</strong></td>
+                            <td><code>CT-014</code> — Cálculo de frete grátis para compras acima de R$ 200,00</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Requisito / Regra</strong></td>
+                            <td><code>RF08</code> (Cálculo de Frete) e <code>RN05</code> (Isenção de frete acima de R$ 200,00)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pré-condições</strong></td>
+                            <td>Cliente autenticado com endereço cadastrado na região Sudeste; produto <em>"Teclado Mecânico"</em> (R$ 220,00) disponível em estoque.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dados de Entrada</strong></td>
+                            <td>Produto: <code>Teclado Mecânico</code> | Quantidade: <code>1</code> | CEP: <code>13170-000</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Passos de Execução</strong></td>
+                            <td>
+                                1. Acessar a página do produto <em>Teclado Mecânico</em>.<br>
+                                2. Clicar no botão <strong>"Adicionar ao Carrinho"</strong>.<br>
+                                3. Acessar o <strong>Carrinho de Compras</strong>.<br>
+                                4. Informar o CEP <code>13170-000</code> e clicar em <strong>"Calcular Frete"</strong>.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Resultado Esperado</strong></td>
+                            <td>O sistema deve exibir o valor do frete padrão como <strong>R$ 0,00 (Grátis)</strong> e manter o total do pedido em <strong>R$ 220,00</strong>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Introdução à automação com Selenium IDE</h2>
+            </div>
+
+            <p>
+                Quando um sistema web cresce e recebe atualizações semanais, executar manualmente dezenas de casos de teste de regressão torna-se lento e sujeito a falhas humanas. Para iniciar na <strong>automação de testes funcionais de interface web</strong> sem precisar configurar imediatamente ambientes complexos de programação, uma das ferramentas didáticas e práticas mais conhecidas é o <strong>Selenium IDE</strong>.
+            </p>
+
+            <p>
+                O <strong>Selenium IDE (Integrated Development Environment)</strong> é uma extensão oficial de código aberto para navegadores (como Google Chrome, Microsoft Edge e Mozilla Firefox) baseada no conceito de <strong>Record and Playback (Gravar e Reproduzir)</strong>. Ele grava as interações reais que você faz em uma página web e as transforma em uma sequência estruturada de comandos reproduzíveis.
+            </p>
+
+            <h3>Como Funciona um Script no Selenium IDE?</h3>
+            <p>
+                Cada linha gravada ou editada no Selenium IDE é composta por três colunas fundamentais:
+            </p>
+            <ul>
+                <li><strong>Command (Comando):</strong> A ação ou verificação que o navegador deve executar (ex.: <code>open</code>, <code>click</code>, <code>type</code>, <code>assert text</code>).</li>
+                <li><strong>Target (Alvo / Localizador):</strong> Como o Selenium encontra o elemento HTML na página. Os principais seletores são:
+                    <ul>
+                        <li><code>id=email</code> (mais recomendado e estável quando existe);</li>
+                        <li><code>name=usuario</code>;</li>
+                        <li><code>css=button.btn-login</code> (seletores CSS);</li>
+                        <li><code>xpath=//form[@id='login']/button</code> (caminho na árvore DOM).</li>
+                    </ul>
+                </li>
+                <li><strong>Value (Valor):</strong> O dado de entrada usado no comando (como o texto digitado em um campo) ou o texto esperado em uma validação.</li>
+            </ul>
+
+            <h3>Comandos Essenciais e Asserções (<em>Assertions</em>)</h3>
+            <p>
+                Um erro comum de iniciantes é apenas gravar cliques e digitações sem incluir <strong>asserções</strong>. Sem uma verificação explícita do resultado esperado, o robô apenas navega pela tela, mas não testa de fato se a regra funcionou.
+            </p>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Comando</th>
+                            <th>Função</th>
+                            <th>Exemplo de Uso (Target / Value)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>open</code></td>
+                            <td>Abre uma URL relativa ou completa no navegador.</td>
+                            <td>Target: <code>/login.html</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>type</code></td>
+                            <td>Digita um texto dentro de um campo de formulário (<code>&lt;input&gt;</code>).</td>
+                            <td>Target: <code>id=campoEmail</code> | Value: <code>aluno@escola.edu</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>click</code></td>
+                            <td>Clica em um botão, link, checkbox ou elemento interativo.</td>
+                            <td>Target: <code>id=btnEntrar</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>assert text</code></td>
+                            <td>Verifica se o texto de um elemento é <strong>exatamente igual</strong> ao esperado. Se divergir, interrompe o teste com falha.</td>
+                            <td>Target: <code>id=mensagemBoasVindas</code> | Value: <code>Olá, Rafael!</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>verify text</code></td>
+                            <td>Semelhante ao <code>assert text</code>, porém registra a falha no log e continua executando os próximos passos.</td>
+                            <td>Target: <code>css=.alerta-status</code> | Value: <code>Salvo com sucesso</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo de Roteiro Automatizado no Selenium IDE (Login Válido)</span>
+                <pre>
+Passo | Command     | Target              | Value
+------+-------------+---------------------+---------------------------
+  1   | open        | /sistema/login.html |
+  2   | type        | id=usuario          | secretaria@escola.sp.gov
+  3   | type        | id=senha            | Turma2026#
+  4   | click       | id=btnAcessar       |
+  5   | assert text | css=h1.titulo-painel| Painel Administrativo</pre>
+            </div>
+
+            <h3>Vantagens e Limitações do Selenium IDE</h3>
+            <ul>
+                <li><strong>Vantagens:</strong> Curva de aprendizado muito rápida; excelente para prototipar testes de fumaça e regressão; permite exportar scripts gravados para linguagens como Python, Java, C# ou JavaScript (Selenium WebDriver).</li>
+                <li><strong>Limitações:</strong> Dependência forte da estrutura HTML da tela (se um desenvolvedor mudar o <code>id</code> ou a classe de um botão, o seletor pode quebrar); menos flexível que frameworks baseados em código para lógicas complexas de dados ou integração direta com bancos de dados.</li>
+            </ul>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Análise de resultados e registro de defeitos</h2>
+            </div>
+
+            <p>
+                Ao executar uma suíte de testes — seja manualmente ou via Selenium IDE — nem toda falha vermelha no relatório significa automaticamente um defeito no sistema em produção. Antes de acionar a equipe de desenvolvimento, o analista de qualidade realiza a <strong>análise de resultados (triagem)</strong>.
+            </p>
+
+            <h3>Triagem: Bug Real vs. Falso Positivo</h3>
+            <p>
+                Quando um teste automatizado falha, existem três causas possíveis que precisam ser investigadas:
+            </p>
+            <ol>
+                <li><strong>Defeito Real no Software (<em>True Positive</em>):</strong> O sistema realmente violou um requisito ou regra de negócio (ex.: permitiu finalizar compra sem preencher o endereço).</li>
+                <li><strong>Falha no Script de Teste (<em>Falso Positivo</em>):</strong> O software funciona corretamente, mas o seletor HTML mudou na última atualização ou o script clicou rápido demais antes de a página terminar de carregar.</li>
+                <li><strong>Problema de Ambiente ou Massa de Dados:</strong> O servidor de testes estava fora do ar, o banco de homologação estava sem dados ou a senha de teste havia expirado.</li>
+            </ol>
+
+            <h3>Severidade vs. Prioridade na Gestão de Defeitos</h3>
+            <p>
+                Confirmado que se trata de um defeito real, é essencial classificá-lo corretamente para que a equipe saiba o que atacar primeiro. Dois conceitos frequentemente confundidos precisam ser distinguidos:
+            </p>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dimensão</th>
+                            <th>O que avalia?</th>
+                            <th>Exemplos Práticos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Severidade (Impacto Técnico)</strong></td>
+                            <td>O grau de dano técnico ou operacional que o defeito causa no funcionamento do sistema.</td>
+                            <td>
+                                <strong>Crítica:</strong> Sistema trava ou perde dados ao salvar.<br>
+                                <strong>Alta:</strong> Não calcula imposto na nota fiscal.<br>
+                                <strong>Baixa:</strong> Erro de ortografia em uma página secundária.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Prioridade (Urgência de Negócio)</strong></td>
+                            <td>A ordem de urgência em que o defeito deve ser corrigido conforme o momento do negócio.</td>
+                            <td>
+                                <strong>Alta Prioridade / Baixa Severidade:</strong> O logotipo da empresa está invertido na tela inicial na véspera do lançamento oficial.<br>
+                                <strong>Baixa Prioridade / Alta Severidade:</strong> Falha em um módulo de exportação usado apenas uma vez por ano no fechamento fiscal.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Ciclo de Vida de um Defeito (Bug Lifecycle)</h3>
+            <div class="box-didatico">
+                <span class="box-titulo">Fluxo Padrão de Acompanhamento de Bugs</span>
+                <pre>
+[ Novo / Aberto ] ──► [ Em Análise / Triagem ] ──► [ Em Correção (Dev) ]
+                                                           │
+[ Fechado (Closed) ] ◄── [ Reteste Aprovado (QA) ] ◄── [ Pronto para Teste ]</pre>
+                <p style="margin-top: 0.6rem; margin-bottom: 0;">
+                    <em>Nota:</em> Caso o reteste falhe novamente, o defeito recebe o status <strong>Reaberto (Reopened)</strong> e retorna para o desenvolvedor com as novas evidências.
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 8</h3>
+            <p>Aplique os conhecimentos desta semana na resolução das atividades abaixo:</p>
+            
+            <ol>
+                <li>
+                    <strong>Elaboração Estruturada de Caso de Teste:</strong> Considere o seguinte requisito de um sistema acadêmico: <em>"RF06 — O sistema deve permitir que o professor lance notas de 0,0 a 10,0 para cada aluno da turma, exibindo alerta caso o valor seja menor que 0 ou maior que 10."</em> Crie <strong>dois casos de teste completos</strong> (<code>CT-01</code> para valor válido e <code>CT-02</code> para valor inválido acima do limite), preenchendo: <em>ID, Título, Pré-condições, Dados de Entrada, Passos de Execução e Resultado Esperado</em>.
+                </li>
+                <li>
+                    <strong>Comandos do Selenium IDE:</strong> Observe a tabela abaixo de um teste automatizado para cadastro de tarefa em um sistema web e complete os campos ausentes (<code>Command</code>, <code>Target</code> ou <code>Value</code>) de forma coerente:
+                    <ul>
+                        <li>Passo 1: <code>open</code> | Target: <code>/tarefas/nova</code> | Value: <em>(vazio)</em></li>
+                        <li>Passo 2: <code>________</code> | Target: <code>id=tituloTarefa</code> | Value: <code>Entregar trabalho de Engenharia</code></li>
+                        <li>Passo 3: <code>click</code> | Target: <code>________________</code> | Value: <em>(vazio)</em> (considere um botão com <code>id="btnSalvar"</code>)</li>
+                        <li>Passo 4: <code>________</code> | Target: <code>css=.msg-sucesso</code> | Value: <code>Tarefa cadastrada com sucesso!</code></li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Por que usar Asserções?</strong> Explique por que gravar apenas uma sequência de comandos <code>open</code>, <code>type</code> e <code>click</code> no Selenium IDE, sem utilizar <code>assert</code> ou <code>verify</code>, não garante a validação funcional de uma tela.
+                </li>
+                <li>
+                    <strong>Severidade vs. Prioridade:</strong> Classifique cada situação abaixo indicando o nível de <strong>Severidade</strong> (Alta/Baixa) e o nível de <strong>Prioridade</strong> (Alta/Baixa), justificando sua resposta:
+                    <ul>
+                        <li>a) O botão "Finalizar Compra" de uma loja virtual retorna erro 500 durante a Black Friday.</li>
+                        <li>b) O nome da empresa patrocinadora de um evento está escrito errado no banner principal do site, 2 horas antes da abertura das inscrições.</li>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="index.html">&larr; Voltar para o Índice do 2º Bimestre</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="semana9.html">Próxima: Semana 9 &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

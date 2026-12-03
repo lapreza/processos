@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 17: Eventos e Artefatos do Scrum - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">3º Bimestre &bull; Semana 17 (S17)</span>
+            <h1>Eventos e Artefatos do Scrum</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="../index.html">1º Bimestre</a>
+                <a href="../2b/index.html">2º Bimestre</a>
+                <a href="index.html" class="active">3º Bimestre</a>
+                <a href="../4b/index.html">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana16.html">&larr; Anterior: Semana 16</a>
+            <span><strong>Semana 17 de 20</strong></span>
+            <a href="semana18.html">Próxima: Semana 18 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: Sprint Planning e Sprint Goal</a></li>
+                <li><a href="#aula2">Aula 2: Daily Scrum e gestão de impedimentos</a></li>
+                <li><a href="#aula3">Aula 3: Review &amp; Retrospective</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>Sprint Planning e Sprint Goal</h2>
+            </div>
+
+            <p>
+                No Scrum, a <strong>Sprint</strong> é o contêiner de tempo fixo (de 1 a 4 semanas) onde todas as ideias se transformam em valor concreto. Para que a iteração comece com foco, alinhamento e ritmo sustentável, o time realiza o <strong>Sprint Planning (Planejamento da Sprint)</strong> — evento limitado a no máximo 8 horas para Sprints de 1 mês (proporcionalmente menor para Sprints de 1 ou 2 semanas).
+            </p>
+
+            <h3>Os Três Tópicos do Sprint Planning</h3>
+            <ol>
+                <li><strong>Tópico 1 — Por que esta Sprint é valiosa? (<em>Sprint Goal</em>):</strong> O Product Owner propõe como o produto pode aumentar seu valor e utilidade na iteração atual. Todo o Scrum Team colabora para definir uma <strong>Meta da Sprint (<em>Sprint Goal</em>)</strong> — um objetivo único, coerente e mensurável que dá propósito ao trabalho e orienta decisões quando surgem imprevistos técnicos.</li>
+                <li><strong>Tópico 2 — O que pode ser feito nesta Sprint?:</strong> Por meio de diálogo entre o PO e os Developers, selecionam-se itens ordenados do <strong>Product Backlog</strong> para incluir na Sprint. Os Developers avaliam sua capacidade real, o desempenho passado (<em>Velocity</em>) e a <em>Definição de Pronto</em> para assumir um compromisso realista, sem sobrecarga.</li>
+                <li><strong>Tópico 3 — Como o trabalho escolhido será realizado?:</strong> Para cada item selecionado, os Developers planejam o trabalho necessário para criar um incremento que atenda à Definição de Pronto, frequentemente decompondo histórias em tarefas menores de até um dia de duração.</li>
+            </ol>
+
+            <h3>Os Três Artefatos do Scrum e seus Compromissos</h3>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Artefato Scrum</th>
+                            <th>O que Representa</th>
+                            <th>Compromisso Associado (Transparência)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Product Backlog</strong></td>
+                            <td>Lista ordenada e emergente de tudo o que é necessário para melhorar o produto.</td>
+                            <td><strong>Product Goal (Meta do Produto):</strong> Descreve o estado futuro desejado do produto que serve de alvo de longo prazo.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sprint Backlog</strong></td>
+                            <td>Composto pela Meta da Sprint (por quê), pelos itens selecionados do Product Backlog (o quê) e pelo plano acionável de entrega (como).</td>
+                            <td><strong>Sprint Goal (Meta da Sprint):</strong> Objetivo único da iteração, que cria coerência e flexibilidade tática durante a Sprint.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Incremento (Increment)</strong></td>
+                            <td>Degrau concreto em direção à Meta do Produto; cada incremento se soma aos anteriores e é rigorosamente verificado.</td>
+                            <td><strong>Definition of Done (Definição de Pronto):</strong> Descrição formal do estado de qualidade exigido para que o incremento seja considerado concluído.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo de Sprint Goal Bem Definida</span>
+                <strong>Ruim (lista solta de tarefas):</strong> <em>"Fazer as histórias #12, #14 e #19."</em><br>
+                <strong>Boa (objetivo de valor claro):</strong> <em>"Permitir que alunos consultem suas notas e faltas do bimestre pelo celular com autenticação segura."</em><br>
+                Observe que, se um detalhe secundário de layout atrasar, o time ainda sabe exatamente qual resultado precisa preservar para atingir a meta da Sprint.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Daily Scrum e gestão de impedimentos</h2>
+            </div>
+
+            <p>
+                A <strong>Daily Scrum (Reunião Diária)</strong> é um evento curto de <strong>15 minutos</strong> realizado todos os dias úteis no mesmo horário e local, voltado aos <strong>Developers</strong> para inspecionar o progresso em direção à <em>Sprint Goal</em> e adaptar o plano de trabalho das próximas 24 horas.
+            </p>
+
+            <h3>O que a Daily Scrum É — e o que Não É</h3>
+            <ul>
+                <li><strong>É um momento de sincronização e replanejamento rápido:</strong> Os desenvolvedores observam o quadro da Sprint, identificam dependências entre si (<em>"Vou terminar a API de login até o almoço para você conectar a tela à tarde"</em>) e ajustam prioridades diárias.</li>
+                <li><strong>NÃO é um relatório de prestação de contas para um chefe:</strong> O foco não é justificar horas gastas para o Scrum Master ou gerente, mas sim alinhar o time para atingir o objetivo comum.</li>
+                <li><strong>NÃO é uma reunião longa de resolução técnica profunda:</strong> Se dois desenvolvedores precisam depurar um erro complexo ou discutir arquitetura por 30 minutos, eles apenas sinalizam na Daily e marcam uma conversa paralela logo após o encerramento dos 15 minutos (o chamado <em>"estacionamento"</em> ou <em>after-party</em>).</li>
+            </ul>
+
+            <h3>Gestão Eficaz de Impedimentos</h3>
+            <p>
+                Um <strong>impedimento</strong> é qualquer obstáculo que bloqueia ou reduz drasticamente a capacidade do time de avançar em direção à Meta da Sprint — como falta de credenciais de acesso, servidor de homologação fora do ar, dúvida de regra de negócio sem resposta ou dependência externa parada.
+            </p>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Fluxo Prático para Tratar Impedimentos</span>
+                <ol>
+                    <li><strong>Sinalizar Cedo:</strong> Não espere dias em silêncio tentando "se virar sozinho" em um bloqueio externo; levante o impedimento imediatamente no quadro e na Daily Scrum.</li>
+                    <li><strong>Tornar Visível no Quadro:</strong> Marque o cartão bloqueado com etiqueta vermelha/alerta e registre o motivo e desde quando está parado.</li>
+                    <li><strong>Agir na Causa:</strong> O time resolve o que está sob seu controle técnico; quando o bloqueio envolve outras áreas ou infraestrutura organizacional, o <strong>Scrum Master</strong> atua ativamente para destravar o caminho.</li>
+                </ol>
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Review &amp; Retrospective</h2>
+            </div>
+
+            <p>
+                No encerramento da Sprint ocorrem dois eventos distintos com focos complementares — um voltado para o <strong>Produto</strong> e outro voltado para o <strong>Processo e Pessoas</strong>. Confundir ou fundir os dois eventos em uma única reunião costuma enfraquecer ambos.
+            </p>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Critério</th>
+                            <th>Sprint Review (Revisão da Sprint)</th>
+                            <th>Sprint Retrospective (Retrospectiva)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Foco Principal</strong></td>
+                            <td><strong>O Produto (O Quê):</strong> Inspecionar o incremento entregue e adaptar o Product Backlog.</td>
+                            <td><strong>O Processo e o Time (Como):</strong> Inspecionar pessoas, interações, processos, ferramentas e Definição de Pronto.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Participantes</strong></td>
+                            <td>Scrum Team (PO, SM, Developers) + <strong>Stakeholders / Clientes convidados</strong>.</td>
+                            <td>Apenas o <strong>Scrum Team</strong> (ambiente seguro e confidencial para franqueza).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time-box Máximo</strong></td>
+                            <td>Até 4 horas para Sprints de 1 mês (ex.: até 2h para Sprints de 2 semanas).</td>
+                            <td>Até 3 horas para Sprints de 1 mês (ex.: até 1h30 para Sprints de 2 semanas).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Saída Esperada</strong></td>
+                            <td>Feedback real sobre o software funcionando e Product Backlog atualizado/repriorizado.</td>
+                            <td>Plano concreto com 1 a 3 ações de melhoria priorizadas para a próxima Sprint.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Fechando o Ciclo Empírico do Scrum</span>
+                Planejamento (<em>Sprint Planning</em>) &rarr; Execução e Sincronização Diária (<em>Daily Scrum</em>) &rarr; Inspeção do Produto com Stakeholders (<em>Sprint Review</em>) &rarr; Inspeção do Processo Interno (<em>Sprint Retrospective</em>) &rarr; Início imediato da próxima Sprint com aprendizado incorporado.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 17</h3>
+            <p>Resolva as questões abaixo para consolidar os eventos e artefatos do Scrum:</p>
+            
+            <ol>
+                <li>
+                    <strong>Artefatos e Compromissos:</strong> Associe cada artefato do Scrum (<em>Product Backlog</em>, <em>Sprint Backlog</em> e <em>Incremento</em>) ao seu respectivo compromisso (<em>Product Goal</em>, <em>Sprint Goal</em> e <em>Definition of Done</em>), explicando em uma frase o papel de cada compromisso.
+                </li>
+                <li>
+                    <strong>Importância da Sprint Goal:</strong> Por que definir uma <em>Sprint Goal</em> coerente é melhor do que apenas entregar ao time uma lista desconexa de tarefas isoladas para fazer durante duas semanas?
+                </li>
+                <li>
+                    <strong>Corrigindo uma Daily Scrum Disfuncional:</strong> Em um time de alunos, a Daily Scrum está durando 45 minutos porque dois integrantes ficam discutindo detalhes de sintaxe SQL enquanto os demais ficam entediados olhando o celular. Que ajuste você aplicaria para que a Daily volte a ser eficaz em 15 minutos?
+                </li>
+                <li>
+                    <strong>Sprint Review vs. Sprint Retrospective:</strong> Explique por que stakeholders externos são convidados para a <em>Sprint Review</em>, mas normalmente <strong>não participam</strong> da <em>Sprint Retrospective</em>.
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana16.html">&larr; Anterior: Semana 16</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="semana18.html">Próxima: Semana 18 &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

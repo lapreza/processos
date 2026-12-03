@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 4: Introdução aos Testes de Software e Tipos de Testes - Processos de Desenvolvimento de Software</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <span class="badge-disciplina">1º Bimestre &bull; Semana 4 (S4)</span>
+            <h1>Introdução aos Testes de Software e Tipos de Testes</h1>
+            <p class="subtitle">Processos de Desenvolvimento de Software e Metodologias Ágeis</p>
+            
+            <nav class="bimestre-nav" aria-label="Navegação entre bimestres">
+                <a href="index.html" class="active">1º Bimestre</a>
+                <a href="2b/index.html">2º Bimestre</a>
+                <a href="3b/index.html">3º Bimestre</a>
+                <a href="4b/index.html">4º Bimestre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Navegação Superior -->
+        <nav class="breadcrumb" aria-label="Navegação da semana">
+            <a href="semana3.html">&larr; Anterior: Semana 3</a>
+            <span><strong>Semana 4 de 7</strong></span>
+            <a href="semana5.html">Próxima: Semana 5 &rarr;</a>
+        </nav>
+
+        <!-- Sumário Rápido das 3 Aulas -->
+        <section class="sumario-semana">
+            <h2>Roteiro de Estudos desta Semana (3 Aulas)</h2>
+            <ul>
+                <li><a href="#aula1">Aula 1: O que são testes de software?</a></li>
+                <li><a href="#aula2">Aula 2: Tipos de testes</a></li>
+                <li><a href="#aula3">Aula 3: Testes manuais x automatizados</a></li>
+                <li><a href="#exercicios">Atividades de Fixação e Estudo de Caso</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================================================================
+             AULA 1
+             ================================================================== -->
+        <article id="aula1" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 1 de 3</span>
+                <h2>O que são testes de software?</h2>
+            </div>
+
+            <p>
+                Todo software criado por seres humanos está sujeito a falhas. Isso não significa incompetência da equipe de desenvolvimento, mas sim uma característica natural de sistemas complexos: um requisito mal interpretado, um cálculo com borda esquecida, uma conexão de rede instável ou um dado inesperado digitado pelo usuário podem provocar comportamentos indesejados.
+            </p>
+
+            <p>
+                <strong>Testar um software</strong> significa executar o sistema (ou partes dele) de forma intencional e controlada, com entradas definidas e condições conhecidas, para observar e avaliar seu comportamento real em comparação com o comportamento esperado, buscando identificar falhas e riscos de qualidade antes que o produto chegue ao usuário final.
+            </p>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Conceito-Chave: Erro, Defeito (Bug) e Falha</span>
+                Na engenharia de qualidade de software (como na base conceitual da ISTQB), é importante distinguir três termos relacionados:
+                <ul>
+                    <li><strong>Erro (Engano humano):</strong> Uma ação humana incorreta que produz um equívoco no código, na lógica ou na especificação (ex.: o programador digita <code>&lt;</code> em vez de <code>&lt;=</code> ao calcular desconto).</li>
+                    <li><strong>Defeito ou Bug:</strong> A manifestação desse erro dentro de um artefato do software (no código-fonte, em uma regra de consulta ou em um arquivo de configuração). Ele fica "latente" ali até ser acionado.</li>
+                    <li><strong>Falha:</strong> O comportamento incorreto observado quando o software é executado sob certas condições (ex.: o sistema cobra valor errado no carrinho quando a quantidade é exatamente 10).</li>
+                </ul>
+            </div>
+
+            <h3>O que os testes provam e o que eles NÃO provam?</h3>
+            <p>
+                Edsger Dijkstra, um dos grandes nomes da ciência da computação, sintetizou uma verdade fundamental: <em>"Testes de programa podem ser usados para mostrar a presença de bugs, mas nunca para mostrar sua ausência."</em>
+            </p>
+            <p>
+                Em sistemas reais, testar absolutamente todas as combinações possíveis de entradas, estados, dispositivos e cenários é matematicamente inviável (fenômeno conhecido como <strong>explosão combinatória</strong>). Portanto, o objetivo dos testes não é "garantir zero defeitos em qualquer hipótese", mas sim <strong>reduzir riscos, aumentar a confiança na entrega e fornecer informações objetivas sobre a qualidade do produto</strong>.
+            </p>
+
+            <h3>Princípios Fundamentais de Teste</h3>
+            <ul>
+                <li><strong>Testar mostra a presença de defeitos, não a ausência:</strong> A ausência de falhas em um conjunto de testes não garante que o software esteja livre de problemas em outros cenários.</li>
+                <li><strong>Testes exaustivos são impossíveis:</strong> Em vez de tentar testar tudo, priorizamos cenários críticos, de maior risco e mais usados pelos clientes.</li>
+                <li><strong>Teste antecipado (<em>Shift Left</em>):</strong> Quanto mais cedo as atividades de teste e revisão começam (ainda nos requisitos e no design), menor o custo e mais rápido o feedback.</li>
+                <li><strong>Agrupamento de defeitos (Princípio de Pareto):</strong> Uma pequena quantidade de módulos ou funcionalidades costuma concentrar a maior parte dos defeitos encontrados.</li>
+                <li><strong>Testes dependem do contexto:</strong> Um aplicativo de entretenimento e um sistema de controle de voo ou de pagamentos médicos exigem níveis de rigor e estratégias de teste bem diferentes.</li>
+            </ul>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Exemplo Prático: O "Bug" Oculto até o Fim do Mês</span>
+                Em um sistema de folha de pagamento ou faturamento, uma função de cálculo de multa por atraso pode funcionar perfeitamente em testes com datas normais, mas falhar apenas quando o vencimento cai em 31 de janeiro e o pagamento ocorre em fevereiro (ano bissexto ou não). Sem casos de teste voltados a datas limites e regras de calendário, o defeito só seria percebido em produção.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 2
+             ================================================================== -->
+        <article id="aula2" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 2 de 3</span>
+                <h2>Tipos de testes</h2>
+            </div>
+
+            <p>
+                Na prática profissional, não existe "um único tipo de teste". Os testes são classificados de acordo com aquilo que desejam verificar (funcionalidades, desempenho, segurança, integração) e com o nível de abrangência do sistema (uma pequena função isolada ou o sistema completo rodando).
+            </p>
+
+            <h3>1. Testes Funcionais vs. Testes Não Funcionais</h3>
+            <ul>
+                <li><strong>Testes Funcionais:</strong> Verificam <strong>o que</strong> o sistema faz — ou seja, se cada funcionalidade, fluxo de tela, regra de negócio e integração entrega o resultado esperado diante de entradas válidas e inválidas (ex.: realizar login, emitir pedido, aplicar cupom de desconto).</li>
+                <li><strong>Testes Não Funcionais:</strong> Verificam <strong>como</strong> o sistema se comporta sob determinados atributos de qualidade:
+                    <ul>
+                        <li><strong>Teste de Desempenho / Carga / Estresse:</strong> Avalia tempo de resposta, estabilidade e limites do sistema quando muitos usuários acessam ao mesmo tempo ou há grande volume de dados.</li>
+                        <li><strong>Teste de Segurança:</strong> Busca vulnerabilidades como falhas de autenticação, exposição de dados sensíveis ou injeção de comandos.</li>
+                        <li><strong>Teste de Usabilidade:</strong> Observa o quão intuitivo, claro e eficiente é para pessoas reais utilizarem a interface.</li>
+                        <li><strong>Teste de Compatibilidade:</strong> Verifica o funcionamento em diferentes navegadores, resoluções de tela, sistemas operacionais e dispositivos.</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>2. Níveis de Teste (Escala de Integração)</h3>
+            <p>
+                Além do tipo de qualidade avaliada, organizamos os testes por níveis conforme o software vai sendo montado:
+            </p>
+            <ol>
+                <li><strong>Teste Unitário (Componente):</strong> Testa a menor parte isolada do código (uma função, método ou classe) de forma independente, geralmente escrita pelo próprio desenvolvedor.</li>
+                <li><strong>Teste de Integração:</strong> Verifica a comunicação e troca de dados entre dois ou mais módulos ou serviços (ex.: o módulo de carrinho de compras enviando dados para o banco de dados ou para um serviço de pagamento).</li>
+                <li><strong>Teste de Sistema:</strong> Avalia o sistema completo e integrado como um todo, em um ambiente o mais próximo possível do real, verificando requisitos funcionais e não funcionais ponta a ponta.</li>
+                <li><strong>Teste de Aceitação:</strong> Valida se o sistema atende às expectativas do negócio e aos critérios acordados com o cliente/usuário final antes da liberação definitiva para produção.</li>
+            </ol>
+
+            <h3>3. Teste de Regressão e Teste de Fumaça (<em>Smoke Test</em>)</h3>
+            <ul>
+                <li><strong>Teste de Regressão:</strong> Executado após alterações no código (correção de bug, nova funcionalidade ou refatoração) para garantir que <strong>o que já funcionava antes não quebrou</strong>.</li>
+                <li><strong>Teste de Fumaça (<em>Smoke Test</em>):</strong> Uma verificação rápida e básica das funções mais críticas logo após gerar uma nova versão (<em>build</em>). Se o sistema nem abre ou a tela de login quebra logo de cara, não vale a pena gastar tempo rodando uma bateria longa de testes até estabilizar o básico.</li>
+            </ul>
+
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Classificação / Tipo</th>
+                            <th>Foco Principal</th>
+                            <th>Exemplo Prático em um E-commerce</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Teste Unitário</strong></td>
+                            <td>Uma função ou regra isolada no código.</td>
+                            <td>Testar a função <code>calcularDesconto(valor, percentual)</code> com 0%, 15% e valores negativos.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Teste de Integração</strong></td>
+                            <td>Interação entre componentes, APIs ou banco de dados.</td>
+                            <td>Verificar se ao concluir a compra, o estoque é decrementado no banco e o pedido é registrado.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Teste de Desempenho</strong></td>
+                            <td>Tempo de resposta e capacidade sob carga.</td>
+                            <td>Simular 1.000 usuários buscando produtos simultaneamente durante uma promoção relâmpago.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Teste de Regressão</strong></td>
+                            <td>Evitar que novidades quebrem recursos antigos.</td>
+                            <td>Após adicionar pagamento por PIX, retestar o checkout com cartão e o cálculo de frete.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             AULA 3
+             ================================================================== -->
+        <article id="aula3" class="aula-section">
+            <div class="aula-header">
+                <span class="aula-numero">Aula 3 de 3</span>
+                <h2>Testes manuais x automatizados</h2>
+            </div>
+
+            <p>
+                Uma dúvida muito comum entre quem começa na área de desenvolvimento e qualidade é: <em>"Os testes automatizados vão substituir os testes manuais?"</em>. Na prática profissional, eles não são concorrentes excludentes, mas sim <strong>abordagens complementares</strong> que respondem a necessidades diferentes ao longo do ciclo de desenvolvimento.
+            </p>
+
+            <h3>O que são Testes Manuais?</h3>
+            <p>
+                Nos <strong>testes manuais</strong>, uma pessoa (testador, analista ou desenvolvedor) executa os passos do caso de teste diretamente na aplicação — clicando, preenchendo formulários, navegando por fluxos e observando visualmente a tela, os comportamentos e as respostas do sistema.
+            </p>
+            <p>
+                A grande vantagem do teste manual está na <strong>capacidade humana de observação, intuição e julgamento</strong>: perceber um botão desalinhado, um texto confuso, uma mensagem de erro pouco amigável ou explorar caminhos inesperados (<em>teste exploratório</em>) que ninguém havia imaginado escrever num roteiro formal.
+            </p>
+
+            <h3>O que são Testes Automatizados?</h3>
+            <p>
+                Nos <strong>testes automatizados</strong>, escrevemos scripts ou programas de teste (usando frameworks e ferramentas específicas) que executam ações automaticamente, comparam o resultado obtido com o resultado esperado e geram relatórios rápidos e repetíveis.
+            </p>
+            <p>
+                A automação brilha quando precisamos repetir os mesmos testes dezenas ou centenas de vezes com rapidez e consistência — especialmente em <strong>testes unitários</strong>, <strong>integrações/APIs</strong> e <strong>testes de regressão</strong> a cada nova alteração no código.
+            </p>
+
+            <div class="box-didatico">
+                <span class="box-titulo">Atenção ao Custo da Automação</span>
+                Automatizar um teste não é "mágica gratuita": exige tempo inicial para escrever o código do teste, configurar ambiente e, principalmente, <strong>manter os scripts atualizados</strong> quando a interface ou as regras do sistema mudam. Automatizar um teste que será rodado apenas uma única vez em uma funcionalidade provisória costuma custar mais caro do que executá-lo manualmente.
+            </div>
+
+            <h3>Comparativo: Testes Manuais vs. Testes Automatizados</h3>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Critério</th>
+                            <th>Testes Manuais</th>
+                            <th>Testes Automatizados</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Execução</strong></td>
+                            <td>Feita por pessoa operando o software.</td>
+                            <td>Feita por scripts/ferramentas de teste.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Repetibilidade e Velocidade</strong></td>
+                            <td>Mais lentos e sujeitos a cansaço ou distração em tarefas repetitivas.</td>
+                            <td>Muito rápidos e consistentes em execuções frequentes (ex.: regressão diária).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Percepção Visual e UX</strong></td>
+                            <td>Excelente — avalia layout, clareza e experiência do usuário.</td>
+                            <td>Limitada — verifica o que foi programado para checar.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Testes Exploratórios</strong></td>
+                            <td>Altamente indicados — permitem investigar hipóteses na hora.</td>
+                            <td>Pouco adequados — seguem roteiros pré-codificados.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Investimento Inicial e Manutenção</strong></td>
+                            <td>Baixo custo inicial para começar imediatamente.</td>
+                            <td>Exige investimento inicial e manutenção contínua dos scripts.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="box-exemplo">
+                <span class="box-titulo">Combinação Inteligente no Dia a Dia</span>
+                Imagine um sistema de reservas de passagens. Os cálculos de tarifa, disponibilidade de assentos e regras de cancelamento podem ter <strong>testes automatizados</strong> rodando a cada alteração de código. Ao mesmo tempo, um testador realiza <strong>testes manuais exploratórios</strong> no celular e no computador para verificar se a escolha de poltronas está confortável, se o resumo antes do pagamento está claro e se não há falhas visuais em diferentes tamanhos de tela.
+            </div>
+        </article>
+
+        <!-- ==================================================================
+             EXERCÍCIOS DE FIXAÇÃO
+             ================================================================== -->
+        <section id="exercicios" class="exercicios-box">
+            <h3>Atividades de Fixação — Semana 4</h3>
+            <p>Responda às questões abaixo para consolidar os conceitos de testes de software desta semana:</p>
+            
+            <ol>
+                <li>
+                    <strong>Erro, Defeito e Falha:</strong> Explique a diferença entre <em>erro</em>, <em>defeito (bug)</em> e <em>falha</em> usando um exemplo prático do cotidiano de um software (por exemplo, um sistema de caixa de supermercado ou um aplicativo de notas).
+                </li>
+                <li>
+                    <strong>Limites dos Testes:</strong> Por que não é possível provar, apenas por meio de testes, que um software está 100% livre de defeitos em qualquer situação? Relacione sua resposta à quantidade de combinações possíveis de entradas e estados.
+                </li>
+                <li>
+                    <strong>Identificação de Tipos e Níveis de Teste:</strong> Classifique cada cenário abaixo indicando o tipo ou nível de teste mais adequado (<em>Teste Unitário, Teste de Integração, Teste de Desempenho, Teste de Regressão</em> ou <em>Teste de Usabilidade</em>) e justifique brevemente:
+                    <ul>
+                        <li>a) Testar isoladamente uma função que valida se um CPF tem formato válido.</li>
+                        <li>b) Verificar se um formulário de cadastro de alunos está confuso para novos usuários que nunca usaram o sistema.</li>
+                        <li>c) Após alterar a tela de perfil do usuário, rodar novamente os testes de login e recuperação de senha para ter certeza de que nada parou de funcionar.</li>
+                        <li>d) Medir o tempo de resposta do servidor quando 2.000 acessos simultâneos ocorrem no início do período de matrícula.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Manual vs. Automatizado:</strong> Cite <strong>duas situações</strong> em que o teste manual é mais indicado e <strong>duas situações</strong> em que a automação de testes traz maior vantagem, explicando o porquê em cada caso.
+                </li>
+            </ol>
+        </section>
+
+        <!-- Navegação Inferior -->
+        <nav class="breadcrumb" style="margin-top: 2rem;" aria-label="Navegação inferior da semana">
+            <a href="semana3.html">&larr; Anterior: Semana 3</a>
+            <a href="#">Topo da Página &uarr;</a>
+            <a href="semana5.html">Próxima: Semana 5 &rarr;</a>
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>Prof. Rafael Vainisckas Lapreza</strong> &bull; Contato: <a href="mailto:lapreza@gmail.com">lapreza@gmail.com</a></p>
+            <p class="footer-note">Material didático desenvolvido para a disciplina de Processos de Desenvolvimento de Software e Metodologias Ágeis.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
